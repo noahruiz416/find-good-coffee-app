@@ -1,0 +1,380 @@
+// Local vector sheets use Web Mercator, with 512 map units per source tile at z13.
+const WORLD = 512 * 2 ** 13;
+const cities = {
+  Portland: { slug: "portland", origin: [1302, 2928], size: [2560, 2560], center: [45.522, -122.667] },
+  "San Francisco": { slug: "san-francisco", origin: [1308, 3164], size: [2560, 2560], center: [37.773, -122.427] },
+  "New York": { slug: "new-york", origin: [2410, 3075], size: [3072, 4096], center: [40.731, -73.98] },
+};
+
+const waterways = {
+  Portland: [["Willamette River", 45.5232, -122.6691, -83]],
+  "San Francisco": [["San Francisco Bay", 37.805, -122.375, -45], ["Pacific Ocean", 37.759, -122.521, -80]],
+  "New York": [["East River", 40.7187, -73.9659, -66], ["Hudson River", 40.7426, -74.0183, -70]],
+};
+
+const icons = {
+  plus: '<path d="M5 12h14M12 5v14"/>',
+  minus: '<path d="M5 12h14"/>',
+  fit: '<circle cx="12" cy="12" r="6.5"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/><circle cx="12" cy="12" r="1.2" fill="currentColor" stroke="none"/>',
+};
+const pinShape = '<svg aria-hidden="true" viewBox="0 0 36 45"><path d="M18 1.8C9.5 1.8 3.2 8 3.2 16.4c0 8.9 10.2 20.1 13.5 24.4.7.9 1.9.9 2.6 0 3.2-4.3 13.5-15.5 13.5-24.4C32.8 8 26.5 1.8 18 1.8Z"/></svg>';
+const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
+const localAsset = path => new URL(path, import.meta.url).href;
+
+function project(lat, lng, sheet) {
+  const radians = clamp(lat, -85, 85) * Math.PI / 180;
+  return [
+    ((lng + 180) / 360) * WORLD - sheet.origin[0] * 512,
+    ((1 - Math.asinh(Math.tan(radians)) / Math.PI) / 2) * WORLD - sheet.origin[1] * 512,
+  ];
+}
+
+function element(tag, className, parent) {
+  const el = document.createElement(tag);
+  if (className) el.className = className;
+  if (parent) parent.append(el);
+  return el;
+}
+
+function mapButton(parent, title, icon, action) {
+  const button = element("button", "", parent);
+  button.type = "button";
+  button.title = title;
+  button.setAttribute("aria-label", title);
+  button.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + icons[icon] + "</svg>";
+  button.addEventListener("click", action);
+  return button;
+}
+
+const labelCache = new Map();
+function loadLabels(slug) {
+  if (!labelCache.has(slug)) {
+    const data = fetch(localAsset("./maps/" + slug + ".json")).then(response => {
+      if (!response.ok) throw new Error("Map labels unavailable");
+      return response.json();
+    }).catch(error => {
+      labelCache.delete(slug);
+      throw error;
+    });
+    labelCache.set(slug, data);
+  }
+  return labelCache.get(slug);
+}
+
+export function createMap(container, { onSelect } = {}) {
+  if (!document.querySelector("link[data-coffee-carto]")) {
+    const css = element("link", "", document.head);
+    css.rel = "stylesheet";
+    css.dataset.coffeeCarto = "";
+    css.href = localAsset("./map.css");
+  }
+
+  const map = element("div", "coffee-carto", container);
+  map.setAttribute("role", "region");
+  map.tabIndex = 0;
+  map.setAttribute("aria-label", "Café street map. Use arrow keys to pan, plus and minus to zoom, or Home to fit cafés.");
+  const base = element("img", "coffee-carto-sheet", map);
+  base.alt = "";
+  base.draggable = false;
+  const canvas = element("canvas", "coffee-carto-labels", map);
+  canvas.setAttribute("aria-hidden", "true");
+  const ctx = canvas.getContext("2d");
+  const markers = element("div", "coffee-carto-markers", map);
+  const dot = element("span", "coffee-carto-location", map);
+  dot.hidden = true;
+  dot.title = "Your location";
+
+  const compass = element("div", "coffee-carto-compass", map);
+  compass.setAttribute("aria-hidden", "true");
+  compass.innerHTML = '<span>N</span><svg width="13" height="22" viewBox="0 0 13 22"><path d="m6.5 1 5.2 17.7-5.2-3.4-5.2 3.4Z" fill="#4a5045"/><path d="M6.5 1v14.3l5.2 3.4Z" fill="#a1a293"/></svg>';
+
+  const controls = element("div", "coffee-carto-controls", map);
+  const zoomGroup = element("div", "coffee-carto-zoom", controls);
+  const plus = mapButton(zoomGroup, "Zoom in", "plus", () => zoomAt(scale * Math.SQRT2));
+  const minus = mapButton(zoomGroup, "Zoom out", "minus", () => zoomAt(scale / Math.SQRT2));
+  mapButton(controls, "Fit cafés on map", "fit", resetView);
+
+  const ruler = element("div", "coffee-carto-scale", map);
+  ruler.setAttribute("aria-hidden", "true");
+  const rulerText = element("span", "", ruler);
+  const rulerLine = element("i", "", ruler);
+  const attribution = element("div", "coffee-carto-attribution", map);
+  attribution.innerHTML = '<a href="https://openfreemap.org/" target="_blank" rel="noopener noreferrer">OpenFreeMap</a> · <a href="https://www.openmaptiles.org/" target="_blank" rel="noopener noreferrer">© OpenMapTiles</a> · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">© OpenStreetMap</a>';
+  const message = element("div", "coffee-carto-status", map);
+  message.setAttribute("role", "status");
+  message.hidden = true;
+  base.addEventListener("error", () => {
+    message.textContent = "Street map unavailable";
+    message.hidden = false;
+  });
+  base.addEventListener("load", () => { message.hidden = true; });
+
+  let city = "Portland", sheet = cities[city], initialized = false;
+  let activePlaces = [], labels = [], userPoint = null, selectedId = null;
+  let width = 0, height = 0, scale = 1, center = project(...sheet.center, sheet);
+  let pendingFrame = 0, destroyed = false, userMoved = false;
+  const markerNodes = new Map(), pointers = new Map();
+
+  function minScale() {
+    return Math.max(0.24, width / sheet.size[0], height / sheet.size[1]);
+  }
+
+  function constrain() {
+    scale = clamp(scale, minScale(), Math.max(minScale(), 3.8));
+    center[0] = clamp(center[0], width / (2 * scale), sheet.size[0] - width / (2 * scale));
+    center[1] = clamp(center[1], height / (2 * scale), sheet.size[1] - height / (2 * scale));
+  }
+
+  function screenPoint([x, y]) {
+    return [(x - center[0]) * scale + width / 2, (y - center[1]) * scale + height / 2];
+  }
+
+  function requestDraw() {
+    if (!pendingFrame && !destroyed) pendingFrame = requestAnimationFrame(draw);
+  }
+
+  function resetView() {
+    userMoved = false;
+    const all = activePlaces.map(p => p.point);
+    if (!all.length || !width || !height) {
+      center = project(...sheet.center, sheet);
+      scale = 0.75;
+    } else {
+      const xs = all.map(p => p[0]), ys = all.map(p => p[1]);
+      const left = Math.min(...xs), right = Math.max(...xs), top = Math.min(...ys), bottom = Math.max(...ys);
+      const padX = width < 440 ? 36 : 54;
+      const padY = height < 390 ? 48 : 68;
+      scale = Math.min((width - 2 * padX) / Math.max(1, right - left), (height - 2 * padY) / Math.max(1, bottom - top), 1.25);
+      center = [(left + right) / 2, (top + bottom) / 2 - 9 / Math.max(0.3, scale)];
+    }
+    constrain();
+    requestDraw();
+  }
+
+  function zoomAt(next, x = width / 2, y = height / 2) {
+    const newScale = clamp(next, minScale(), Math.max(minScale(), 3.8));
+    const factor = 1 / scale - 1 / newScale;
+    center[0] += (x - width / 2) * factor;
+    center[1] += (y - height / 2) * factor;
+    scale = newScale;
+    userMoved = true;
+    constrain();
+    requestDraw();
+  }
+
+  function drawLabels(blocked) {
+    ctx.clearRect(0, 0, width, height);
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.lineJoin = "round";
+    function paint(name, point, type, degrees) {
+      const [x,y] = screenPoint(point);
+      if (x < -60 || y < -20 || x > width + 60 || y > height + 20) return;
+      const area = type === "area", water = type === "water";
+      ctx.font = water ? 'italic 14px Georgia, serif' : (area ? '600 9px Arial, sans-serif' : '500 9px Arial, sans-serif');
+      const text = area ? name.toLocaleUpperCase("en-US") : name;
+      const spacing = area ? 1.1 : water ? 0.9 : 0;
+      const textWidth = ctx.measureText(text).width + spacing * (text.length - 1);
+      const rad = degrees * Math.PI / 180;
+      const boxW = Math.abs(Math.cos(rad)) * textWidth + Math.abs(Math.sin(rad)) * 11;
+      const boxH = Math.abs(Math.sin(rad)) * textWidth + Math.abs(Math.cos(rad)) * 11;
+      const dx = boxW / 2 + (area ? 9 : 5), dy = boxH / 2 + (area ? 8 : 4);
+      if (blocked.some(([bx, by, bw, bh]) => Math.abs(x - bx) < dx + bw && Math.abs(y - by) < dy + bh)) return;
+      blocked.push([x, y, dx, dy]);
+      ctx.save();
+      ctx.translate(x,y);
+      ctx.rotate(rad);
+      ctx.fillStyle = water ? "#54777c" : area ? "#67685b" : "#858273";
+      ctx.strokeStyle = water ? "rgba(183,209,208,.8)" : "rgba(245,243,234,.88)";
+      ctx.lineWidth = area ? 2.8 : 2.1;
+      if (spacing) {
+        ctx.textAlign = "left";
+        let offset = -textWidth / 2;
+        for (const char of text) {
+          ctx.strokeText(char, offset, 0);
+          ctx.fillText(char, offset, 0);
+          offset += ctx.measureText(char).width + spacing;
+        }
+      } else {
+        ctx.strokeText(text, 0, 0);
+        ctx.fillText(text, 0, 0);
+      }
+      ctx.restore();
+    }
+    for (const [name, lat, lng, degrees] of waterways[city]) paint(name, project(lat, lng, sheet), "water", degrees);
+    for (const [name,x,y,type,degrees] of labels) {
+      if (type === "area" || scale >= 0.83) paint(name, [x,y], type, degrees);
+    }
+  }
+
+  function draw() {
+    pendingFrame = 0;
+    if (!width || !height || destroyed) return;
+    const [x, y] = screenPoint([0,0]);
+    base.style.transform = 'translate(' + x + 'px,' + y + 'px) scale(' + scale + ')';
+    const blocked = [];
+    for (const place of activePlaces) {
+      const [px, py] = screenPoint(place.point);
+      const node = markerNodes.get(place.id);
+      node.style.left = px + "px";
+      node.style.top = py + "px";
+      node.hidden = px < -20 || py < -5 || px > width + 20 || py > height + 45;
+      if (!node.hidden) blocked.push([px, py-20, 15, 19]);
+    }
+    if (userPoint) {
+      const [ux,uy] = screenPoint(userPoint);
+      dot.style.left = ux + "px"; dot.style.top = uy + "px";
+      dot.hidden = ux < 0 || uy < 0 || ux > width || uy > height;
+    }
+    drawLabels(blocked);
+    const worldY = (center[1] + sheet.origin[1] * 512) / WORLD;
+    const latRadians = Math.atan(Math.sinh(Math.PI * (1 - 2 * worldY)));
+    const metersPerPx = 40075016.69 * Math.cos(latRadians) / (WORLD * scale);
+    const widths = [0.05, 0.1, 0.25, 0.5, 1, 2, 5, 10];
+    const miles = widths.filter(v => v * 1609.344 / metersPerPx <= 85).pop() || widths[0];
+    rulerText.textContent = miles + " mi";
+    rulerLine.style.width = (miles * 1609.344 / metersPerPx) + "px";
+    minus.disabled = scale <= minScale() + 0.001;
+    plus.disabled = scale >= 3.799;
+  }
+
+  function resize() {
+    const w = map.clientWidth, h = map.clientHeight;
+    if (!w || !h || w === width && h === height) return;
+    width = w; height = h;
+    const dpr = Math.min(devicePixelRatio || 1, 3);
+    canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    if (!userMoved) resetView();
+    else { constrain(); requestDraw(); }
+  }
+
+  function updateSelection() {
+    for (const [id, node] of markerNodes) node.setAttribute("aria-pressed", String(id === selectedId));
+  }
+
+  function setPlaces(places, cityName) {
+    const nextCity = Object.keys(cities).find(name => name === cityName || cities[name].slug === cityName) || city;
+    const changed = nextCity !== city || !initialized;
+    city = nextCity; sheet = cities[city]; initialized = true;
+    if (changed) {
+      base.src = localAsset("./maps/" + sheet.slug + ".svg");
+      base.style.width = sheet.size[0] + "px"; base.style.height = sheet.size[1] + "px";
+      labels = []; userPoint = null; dot.hidden = true; selectedId = null;
+      const requestedCity = city;
+      loadLabels(sheet.slug).then(data => {
+        if (!destroyed && requestedCity === city) {
+          labels = [...data.labels].sort((a, b) => Number(b[3] === "area") - Number(a[3] === "area"));
+          requestDraw();
+        }
+      }).catch(() => {}); // The street sheet and café pins still work without labels.
+    }
+    activePlaces = places.filter(p => Number.isFinite(p.lat) && Number.isFinite(p.lng)).map(p => ({ ...p, point: project(p.lat, p.lng, sheet) }));
+    for (const [id,node] of markerNodes) {
+      if (!activePlaces.some(p => p.id === id)) { node.remove(); markerNodes.delete(id); }
+    }
+    activePlaces.forEach((place, index) => {
+      let pin = markerNodes.get(place.id);
+      if (!pin) {
+        pin = element("button", "coffee-carto-pin", markers);
+        pin.type = "button";
+        pin.innerHTML = pinShape + "<span></span>";
+        pin.addEventListener("click", () => {
+          select(place.id);
+          onSelect?.(place.id);
+        });
+        markerNodes.set(place.id, pin);
+      }
+      pin.lastElementChild.textContent = place.mapNumber ?? index + 1;
+      pin.setAttribute("aria-label", place.name);
+      pin.title = place.name;
+    });
+    if (!markerNodes.has(selectedId)) selectedId = null;
+    updateSelection();
+    if (changed || !userMoved) resetView();
+    else requestDraw();
+  }
+
+  function select(id) {
+    selectedId = markerNodes.has(id) ? id : null;
+    updateSelection();
+    const place = activePlaces.find(p => p.id === selectedId);
+    if (!place) return;
+    const [px,py] = screenPoint(place.point);
+    if (px < 20 || py < 46 || px > width - 20 || py > height - 20) {
+      center = [...place.point];
+      constrain(); requestDraw();
+    }
+  }
+
+  function locate(lat, lng) {
+    if (!Number.isFinite(lat) || !Number.isFinite(lng)) return false;
+    const point = project(lat, lng, sheet);
+    if (point.some((v, i) => v < 0 || v > sheet.size[i])) return false;
+    userPoint = point;
+    center = [...point];
+    userMoved = true;
+    constrain(); requestDraw();
+    return true;
+  }
+
+  map.addEventListener("keydown", event => {
+    if (event.target !== map) return;
+    const step = (event.shiftKey ? 160 : 52) / scale;
+    switch (event.key) {
+      case "ArrowUp": center[1] -= step; break;
+      case "ArrowDown": center[1] += step; break;
+      case "ArrowLeft": center[0] -= step; break;
+      case "ArrowRight": center[0] += step; break;
+      case "+": case "=": zoomAt(scale * Math.SQRT2); break;
+      case "-": zoomAt(scale / Math.SQRT2); break;
+      case "Home": resetView(); event.preventDefault(); return;
+      default: return;
+    }
+    event.preventDefault(); userMoved = true; constrain(); requestDraw();
+  });
+  map.addEventListener("wheel", event => {
+    if (!event.ctrlKey && !event.metaKey && document.activeElement !== map) return;
+    event.preventDefault();
+    const rect = map.getBoundingClientRect();
+    const ticks = event.deltaY * (event.deltaMode === 1 ? 16 : 1);
+    zoomAt(scale * Math.exp(-clamp(ticks, -180, 180) * 0.004), event.clientX - rect.left, event.clientY - rect.top);
+  }, { passive: false });
+
+  function gesture() {
+    const [a,b] = [...pointers.values()];
+    if (!b) return [a[0],a[1],0];
+    return [(a[0]+b[0])/2, (a[1]+b[1])/2, Math.hypot(a[0]-b[0], a[1]-b[1])];
+  }
+  map.addEventListener("pointerdown", event => {
+    if (event.button !== 0 || event.target.closest("button,a") || pointers.size >= 2) return;
+    map.setPointerCapture(event.pointerId);
+    pointers.set(event.pointerId, [event.clientX, event.clientY]);
+    map.classList.add("is-panning");
+    map.focus({ preventScroll: true });
+  });
+  map.addEventListener("pointermove", event => {
+    if (!pointers.has(event.pointerId)) return;
+    const [x,y,distance] = gesture();
+    pointers.set(event.pointerId, [event.clientX, event.clientY]);
+    const [nx,ny,nd] = gesture(), rect = map.getBoundingClientRect();
+    if (distance > 2 && nd > 2) zoomAt(scale * nd / distance, x - rect.left, y - rect.top);
+    center[0] -= (nx - x) / scale;
+    center[1] -= (ny - y) / scale;
+    userMoved = true; constrain(); requestDraw();
+  });
+  function endPointer(event) {
+    pointers.delete(event.pointerId);
+    if (!pointers.size) map.classList.remove("is-panning");
+  }
+  map.addEventListener("pointerup", endPointer);
+  map.addEventListener("pointercancel", endPointer);
+  map.addEventListener("lostpointercapture", endPointer);
+  const observer = new ResizeObserver(resize);
+  observer.observe(map);
+  resize();
+
+  return { setPlaces, select, locate, destroy() {
+    destroyed = true; observer.disconnect(); cancelAnimationFrame(pendingFrame); map.remove();
+  } };
+}

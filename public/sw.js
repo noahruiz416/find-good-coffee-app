@@ -1,0 +1,37 @@
+/* global GOOD_GROUNDS_RELEASE, GOOD_GROUNDS_FILES */
+importScripts("./precache.js");
+
+const scope = self.registration.scope;
+const cachePrefix = "good-grounds:" + scope + ":";
+const cacheName = cachePrefix + GOOD_GROUNDS_RELEASE;
+
+self.addEventListener("install", (event) => {
+  event.waitUntil((async () => {
+    const cache = await caches.open(cacheName);
+    const requests = GOOD_GROUNDS_FILES.map((file) =>
+      new Request(new URL(file, scope), { cache: "reload" })
+    );
+    await cache.addAll(requests);
+  })());
+});
+
+self.addEventListener("activate", (event) => {
+  event.waitUntil((async () => {
+    for (const key of await caches.keys()) {
+      if (key.startsWith(cachePrefix) && key !== cacheName) await caches.delete(key);
+    }
+    await self.clients.claim();
+  })());
+});
+
+self.addEventListener("fetch", (event) => {
+  const request = event.request;
+  if (request.method !== "GET" || !request.url.startsWith(scope)) return;
+  event.respondWith((async () => {
+    const cache = await caches.open(cacheName);
+    const url = new URL(request.url);
+    const isHome = request.mode === "navigate" && url.pathname === new URL(scope).pathname;
+    const key = isHome ? new URL("./index.html", scope).href : request;
+    return (await cache.match(key)) || fetch(request);
+  })());
+});

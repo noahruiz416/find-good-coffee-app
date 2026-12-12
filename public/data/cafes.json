@@ -1,0 +1,404 @@
+[
+  {
+    "id": "heart-burnside",
+    "name": "Heart Coffee Roasters",
+    "city": "Portland",
+    "state": "OR",
+    "neighborhood": "Kerns",
+    "address": "2211 E Burnside St",
+    "lat": 45.523022,
+    "lng": -122.643192,
+    "website": "https://www.heartroasters.com",
+    "source": "https://www.heartroasters.com/pages/locations",
+    "additionalSources": [
+      "https://www.heartroasters.com/pages/about"
+    ],
+    "tags": [
+      "Espresso"
+    ],
+    "description": "Heart roasts for sweetness and clear fruit flavors. The Burnside bar stocks the whole bean lineup, so you can take home the coffee you came for.",
+    "highlights": [
+      "Ask for a coffee with the most pronounced fruit notes; that’s the starting point for Heart’s roasting style."
+    ],
+    "checkedOn": "2026-12-12"
+  },
+  {
+    "id": "coava-brew-bar",
+    "name": "Coava Coffee Roasters",
+    "city": "Portland",
+    "state": "OR",
+    "neighborhood": "Central Eastside",
+    "address": "1015 SE Main St",
+    "lat": 45.513701,
+    "lng": -122.655493,
+    "website": "https://coavacoffee.com",
+    "source": "https://coavacoffee.com/locations",
+    "tags": [
+      "Pour-over",
+      "Roasts on-site",
+      "Espresso",
+      "Food"
+    ],
+    "description": "The Public Brew Bar sits inside Coava’s working roastery. Go for a hand-poured single origin from the seasonal selection.",
+    "highlights": [
+      "Pick a pour-over and ask what the grower or processing method brings to that cup."
+    ],
+    "checkedOn": "2026-12-12"
+  },
+  {
+    "id": "proud-mary-alberta",
+    "name": "Proud Mary Coffee",
+    "city": "Portland",
+    "state": "OR",
+    "neighborhood": "Alberta Arts District",
+    "address": "2012 NE Alberta St",
+    "lat": 45.559015,
+    "lng": -122.644654,
+    "website": "https://proudmarycoffee.com",
+    "source": "https://proudmarycoffee.com/pages/portland-cafe",
+    "additionalSources": [
+      "https://proudmarycoffee.com/menus/pdx-coffee"
+    ],
+    "tags": [
+      "Pour-over",
+      "Espresso",
+      "Decaf",
+      "Food"
+    ],
+    "description": "Melbourne-style flat whites meet a dedicated pour-over menu on Alberta. The coffee flights make it easy to taste what changes from farm to farm.",
+    "highlights": [
+      "Check the showcase pour-over flight if you want to compare multiple coffees side by side."
+    ],
+    "checkedOn": "2026-12-12"
+  },
+  {
+    "id": "good-coffee-slabtown",
+    "name": "Good Coffee",
+    "city": "Portland",
+    "state": "OR",
+    "neighborhood": "Slabtown",
+    "address": "2175 NW Raleigh St",
+    "lat": 45.534169,
+    "lng": -122.696344,
+    "website": "https://goodwith.us",
+    "source": "https://goodwith.us/pages/locations",
+    "tags": [
+      "Espresso"
+    ],
+    "description": "Pull up a chair on the Raleigh Street patio for a cortado. The seasonal latte menu is the other reason to stop here.",
+    "highlights": [
+      "Compare the seasonal drinks with the straight espresso menu; they’re two very different ways into the same bar."
+    ],
+    "checkedOn": "2026-12-12"
+  },
+  {
+    "id": "stumptown-division",
+    "name": "Stumptown Coffee Roasters",
+    "city": "Portland",
+    "state": "OR",
+    "neighborhood": "Richmond",
+    "address": "4525 SE Division St",
+    "lat": 45.505342,
+    "lng": -122.615863,
+    "website": "https://www.stumptowncoffee.com",
+    "source": "https://www.stumptowncoffee.com/pages/portland-division-cafe",
+    "tags": [
+      "Espresso",
+      "Food"
+    ],
+    "description": "Stumptown’s original café occupies the old Hair Bender beauty parlor. Order an espresso where the house blend got its name.",
+    "highlights": [
+      "Go for the coffee history, but leave room for a pastry from a local bakery."
+    ],
+    "checkedOn": "2026-12-12"
+  },
+  {
+    "id": "push-x-pull-stark",
+    "name": "Push X Pull Coffee",
+    "city": "Portland",
+    "state": "OR",
+    "neighborhood": "Buckman",
+    "address": "821 SE Stark St",
+    "lat": 45.519411,
+    "lng": -122.656754,
+    "website": "https://pushxpullcoffee.com",
+    "source": "https://pushxpullcoffee.com/pages/locations",
+    "additionalSources": [
+      "https://pushxpullcoffee.com/pages/about"
+    ],
+    "tags": [
+      "Espresso"
+    ],
+    "description": "If your favorite coffees taste more like fruit than chocolate, start here. This Portland roaster seeks out naturals, honeys, and experimental processes.",
+    "highlights": [
+      "Ask for the fruitiest natural on the current lineup."
+    ],
+    "checkedOn": "2026-12-12"
+  },
+  {
+    "id": "upper-left-clay",
+    "name": "Upper Left Roasters",
+    "city": "Portland",
+    "state": "OR",
+    "neighborhood": "Ladd’s Addition",
+    "address": "1204 SE Clay St",
+    "lat": 45.511438,
+    "lng": -122.653572,
+    "website": "https://upperleftroasters.com",
+    "source": "https://upperleftroasters.com/pages/visit",
+    "tags": [
+      "Espresso",
+      "Decaf",
+      "Food"
+    ],
+    "description": "The espresso menu lets you choose a blend, a rotating single origin, or decaf. Come hungry for Turkish eggs and toast on locally baked bread.",
+    "highlights": [
+      "Try the rotating single-origin espresso alongside a café breakfast."
+    ],
+    "checkedOn": "2026-12-12"
+  },
+  {
+    "id": "nossa-familia-seven-corners",
+    "name": "Nossa Familia Coffee",
+    "city": "Portland",
+    "state": "OR",
+    "neighborhood": "Seven Corners",
+    "address": "2007 SE Division St",
+    "lat": 45.50488,
+    "lng": -122.645166,
+    "website": "https://www.nossacoffee.com",
+    "source": "https://www.nossacoffee.com/pages/seven-corners",
+    "tags": [
+      "Espresso",
+      "Food"
+    ],
+    "description": "A Brazilian café tradition sets this counter apart: the cafezinho is a small, sweet espresso with hot water and raw sugar.",
+    "highlights": [
+      "Pair a cafezinho with pão de queijo, the café’s Brazilian cheese bread."
+    ],
+    "checkedOn": "2026-12-12"
+  },
+  {
+    "id": "sightglass-soma",
+    "name": "Sightglass Coffee",
+    "city": "San Francisco",
+    "state": "CA",
+    "neighborhood": "SoMa",
+    "address": "270 7th St",
+    "lat": 37.777075,
+    "lng": -122.408357,
+    "website": "https://sightglasscoffee.com",
+    "source": "https://sightglasscoffee.com/pages/sightglass-san-francisco-soma",
+    "tags": [
+      "Roasts on-site",
+      "Espresso"
+    ],
+    "description": "At the Seventh Street flagship, an open coffee bar shares space with the production roastery. You can see where the beans in your cup are roasted.",
+    "highlights": [
+      "Look for the Probat roaster behind the bar; this is a working production site."
+    ],
+    "checkedOn": "2026-12-12"
+  },
+  {
+    "id": "ritual-valencia",
+    "name": "Ritual Coffee Roasters",
+    "city": "San Francisco",
+    "state": "CA",
+    "neighborhood": "Mission District",
+    "address": "1026 Valencia St",
+    "lat": 37.756469,
+    "lng": -122.421149,
+    "website": "https://ritualcoffee.com",
+    "source": "https://ritualcoffee.com/location/mission/",
+    "tags": [
+      "Espresso"
+    ],
+    "description": "Ritual’s original café is a former furniture store on Valencia. This is where the team once roasted and packed its coffees before the roastery moved.",
+    "highlights": [
+      "Make this the starting point for a walk along Valencia; Four Barrel is farther north on the same street."
+    ],
+    "checkedOn": "2026-12-12"
+  },
+  {
+    "id": "andytown-lawton",
+    "name": "Andytown Coffee Roasters",
+    "city": "San Francisco",
+    "state": "CA",
+    "neighborhood": "Outer Sunset",
+    "address": "3655 Lawton St",
+    "lat": 37.756799,
+    "lng": -122.501956,
+    "website": "https://www.andytownsf.com",
+    "source": "https://www.andytownsf.com/pages/locations",
+    "additionalSources": [
+      "https://www.andytownsf.com/pages/about-us"
+    ],
+    "tags": [
+      "Espresso",
+      "Food"
+    ],
+    "description": "Andytown began on this Outer Sunset corner. The original café doubles as a bakery, so it’s a good pick for an espresso and something warm from the oven.",
+    "highlights": [
+      "Ask about the bakery counter before you order your drink."
+    ],
+    "checkedOn": "2026-12-12"
+  },
+  {
+    "id": "saint-frank-polk",
+    "name": "Saint Frank Coffee",
+    "city": "San Francisco",
+    "state": "CA",
+    "neighborhood": "Russian Hill",
+    "address": "2340 Polk St",
+    "lat": 37.798227,
+    "lng": -122.422156,
+    "website": "https://www.saintfrankcoffee.com",
+    "source": "https://www.saintfrankcoffee.com/pages/our-locations",
+    "additionalSources": [
+      "https://www.saintfrankcoffee.com/pages/our-story"
+    ],
+    "tags": [
+      "Espresso"
+    ],
+    "description": "Saint Frank builds its lineup through long-term relationships with growers. The Polk Street shop is a good place to ask who produced the coffee in your cup.",
+    "highlights": [
+      "Ask which producer the baristas have been working with the longest."
+    ],
+    "checkedOn": "2026-12-12"
+  },
+  {
+    "id": "four-barrel-valencia",
+    "name": "Four Barrel Coffee",
+    "city": "San Francisco",
+    "state": "CA",
+    "neighborhood": "Mission District",
+    "address": "375 Valencia St",
+    "lat": 37.767006,
+    "lng": -122.421885,
+    "website": "https://www.fourbarrelcoffee.com",
+    "source": "https://www.fourbarrelcoffee.com/pages/visit-us",
+    "additionalSources": [
+      "https://www.fourbarrelcoffee.com/pages/about-us"
+    ],
+    "tags": [
+      "Espresso"
+    ],
+    "description": "An independent San Francisco roaster that sources most of its coffees directly. Stop at the Valencia bar to explore the lineup one espresso at a time.",
+    "highlights": [
+      "Ask what’s new from a producer the roasting team works with directly."
+    ],
+    "checkedOn": "2026-12-12"
+  },
+  {
+    "id": "sey-grattan",
+    "name": "SEY Coffee",
+    "city": "New York",
+    "state": "NY",
+    "neighborhood": "Bushwick",
+    "address": "18 Grattan St",
+    "lat": 40.70542,
+    "lng": -73.932787,
+    "website": "https://www.seycoffee.com",
+    "source": "https://www.seycoffee.com/pages/cafe",
+    "additionalSources": [
+      "https://www.seycoffee.com/pages/about"
+    ],
+    "tags": [
+      "Espresso"
+    ],
+    "description": "SEY seeks out small lots and roasts for clarity. Its airy Brooklyn café is a place to slow down and taste the differences between producers.",
+    "highlights": [
+      "Look up the producer notes on the bag; SEY publishes details about how it buys its coffees."
+    ],
+    "checkedOn": "2026-12-12"
+  },
+  {
+    "id": "devocion-williamsburg",
+    "name": "Devoción",
+    "city": "New York",
+    "state": "NY",
+    "neighborhood": "Williamsburg",
+    "address": "148 Grand St",
+    "lat": 40.714651,
+    "lng": -73.961816,
+    "website": "https://www.devocion.com",
+    "source": "https://www.devocion.com/pages/new-york-coffee-shop-williamsburg-brooklyn",
+    "additionalSources": [
+      "https://www.devocion.com/pages/cafes"
+    ],
+    "tags": [
+      "Pour-over",
+      "Espresso",
+      "Food"
+    ],
+    "description": "Colombian coffee is the whole focus here. Compare a house espresso with a single-estate pour-over at the Grand Street café and training lab.",
+    "highlights": [
+      "Check the current pour-over bar for a Colombian lot outside the house blends."
+    ],
+    "checkedOn": "2026-12-12"
+  },
+  {
+    "id": "grumpy-greenpoint",
+    "name": "Café Grumpy",
+    "city": "New York",
+    "state": "NY",
+    "neighborhood": "Greenpoint",
+    "address": "193 Meserole Ave",
+    "lat": 40.728634,
+    "lng": -73.948753,
+    "website": "https://cafegrumpy.com",
+    "source": "https://cafegrumpy.com/locations/greenpoint/",
+    "tags": [
+      "Espresso"
+    ],
+    "description": "Grumpy’s first café opened on Meserole Avenue in 2005. Its roomy neighborhood shop is still right next door to the roastery.",
+    "highlights": [
+      "Choose this branch if you want to linger; Grumpy calls it the most spacious of its cafés."
+    ],
+    "checkedOn": "2026-12-12"
+  },
+  {
+    "id": "la-cabra-east-village",
+    "name": "La Cabra",
+    "city": "New York",
+    "state": "NY",
+    "neighborhood": "East Village",
+    "address": "152 2nd Ave",
+    "lat": 40.729507,
+    "lng": -73.986924,
+    "website": "https://www.lacabra.com",
+    "source": "https://www.lacabra.com/pages/east-village",
+    "tags": [
+      "Espresso",
+      "Food"
+    ],
+    "description": "The Danish roaster’s East Village bakery pairs its coffees with hand-laminated croissants and naturally leavened sourdough.",
+    "highlights": [
+      "Pick a pastry first, then ask which coffee on the bar would go with it."
+    ],
+    "checkedOn": "2026-12-12"
+  },
+  {
+    "id": "variety-chelsea",
+    "name": "Variety Coffee Roasters",
+    "city": "New York",
+    "state": "NY",
+    "neighborhood": "Chelsea",
+    "address": "261 7th Ave",
+    "lat": 40.745189,
+    "lng": -73.994764,
+    "website": "https://varietycoffeeroasters.com",
+    "source": "https://varietycoffeeroasters.com/pages/locations",
+    "additionalSources": [
+      "https://varietycoffeeroasters.com/pages/about"
+    ],
+    "tags": [
+      "Espresso"
+    ],
+    "description": "A Chelsea stop for coffees roasted daily in Brooklyn. Variety follows harvest seasons rather than keeping the same origins on the menu all year.",
+    "highlights": [
+      "Ask what has just arrived from the newest harvest."
+    ],
+    "checkedOn": "2026-12-12"
+  }
+]
