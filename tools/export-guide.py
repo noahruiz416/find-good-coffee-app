@@ -38,10 +38,12 @@ def export_guide():
     # Data URLs have no parent directory. Give the modules a common namespace
     # so the browser can resolve their imports without a web server.
     imports = {}
-    for name in ("app", "assets", "icons", "map", "directory", "discovery"):
-        source = (PUBLIC / f"{name}.js").read_text(encoding="utf-8")
+    for path in sorted(PUBLIC.glob("*.js")):
+        if path.name in {"sw.js", "register-sw.js", "precache.js"}:
+            continue
+        source = path.read_text(encoding="utf-8")
         source = source.replace('from "./', 'from "guide/')
-        imports[f"guide/{name}.js"] = data_url("text/javascript", source.encode())
+        imports[f"guide/{path.name}"] = data_url("text/javascript", source.encode())
 
     resources = [PUBLIC / "data/cafes.json", PUBLIC / "map.css", *sorted((PUBLIC / "maps").glob("*.*"))]
     assets = {"./" + path.relative_to(PUBLIC).as_posix(): asset(path) for path in resources}

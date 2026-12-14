@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 import { checkDirectory, isSignal, reviewReason, sources } from "../public/directory.js";
-import { cityForArea, covers, inBayArea, inCalifornia } from "../public/map.js";
+import { cityForArea, covers, inBayArea, inCalifornia } from "../public/geography.js";
 
 const entries = JSON.parse(readFileSync(new URL("../public/data/cafes.json", import.meta.url), "utf8"));
 const [first, second] = entries;

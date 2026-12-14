@@ -1,8 +1,10 @@
 import { localAsset } from "./assets.js";
 import { icon } from "./icons.js";
-import { createMap, cityForArea, covers, inBayArea, inCalifornia } from "./map.js";
+import { createMap } from "./map.js";
+import { cityForArea, covers, inBayArea, inCalifornia } from "./geography.js";
+import { preferences } from "./preferences.js";
 import { checkDirectory, isSignal, reviewReason, sources, tagIcons } from "./directory.js";
-import { collectListings, mapListing, normalize, radiusMiles, searchCafes, searchOpenStreetMap } from "./discovery.js";
+import { collectListings, normalize, radiusMiles, searchCafes, searchOpenStreetMap } from "./discovery.js";
 
 const byId = id => document.getElementById(id);
 const search = byId("search");
@@ -17,8 +19,7 @@ const regions = new Map([
   ["Bay Area", inBayArea],
 ]);
 const smallScreen = matchMedia("(max-width: 620px)");
-const storageKey = "good-grounds.saved";
-const cityKey = "good-grounds.city";
+const settings = preferences(notify);
 const pageSize = 12;
 const html = text => text.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll('"', "&quot;");
 
@@ -84,12 +85,8 @@ function toggleSaved(id) {
   panel.close();
   toggle(saved, id);
 
-  try {
-    localStorage.setItem("good-grounds.community", JSON.stringify(bookmarks().filter(c => c.osm).map(c => c.osm)));
-    localStorage.setItem(storageKey, JSON.stringify([...saved]));
+  if (settings.saveBookmarks(saved, community)) {
     notify(saved.has(id) ? "Saved to your guide" : "Removed from saved cafés");
-  } catch {
-    notify("Browser storage unavailable. Changes only last until reload.");
   }
   const index = [...cards.children].findIndex(card => card.dataset.id === id);
   render(page);
@@ -163,11 +160,7 @@ function selectCity(name) {
   city = name;
   if (savedOnly) return;
   exploreCity = name;
-  try {
-    localStorage.setItem(cityKey, name);
-  } catch {
-    notify("Your city selection will last until reload.");
-  }
+  settings.saveCity(name);
 }
 
 function chooseCity() {
@@ -232,11 +225,7 @@ function chooseTags(personal = false) {
     if (personal) {
       tastes = tags;
       sort.value = tastes.size ? "personal" : "guide";
-      try {
-        localStorage.setItem("good-grounds.tastes", JSON.stringify([...tastes]));
-      } catch {
-        notify("Your taste settings will last until reload.");
-      }
+      settings.saveTastes(tastes);
     } else {
       filters = tags;
       signalsOnly = data.has("signals");
@@ -443,19 +432,8 @@ function compactLabels() {
 function start() {
   cities = [...new Set(cafes.map(cafe => cafe.city))].sort();
   cities.unshift("", ...[...regions.keys()].filter(name => cafes.some(regions.get(name))));
-  try {
-    const lastCity = localStorage.getItem(cityKey);
-    if (cities.includes(lastCity)) exploreCity = lastCity;
-    // Keep bookmarks even if a directory update temporarily omits a café.
-    saved = new Set(JSON.parse(localStorage.getItem(storageKey) || "[]"));
-    community = JSON.parse(localStorage.getItem("good-grounds.community") || "[]")
-      .map(mapListing).filter(cafe => cafe && saved.has(cafe.id));
-    tastes = new Set(JSON.parse(localStorage.getItem("good-grounds.tastes") || "[]")
-      .filter(tag => Object.hasOwn(tagIcons, tag)));
-    if (tastes.size) sort.value = "personal";
-  } catch {
-    notify("Couldn’t read saved cafés in this browser.");
-  }
+  ({ saved, community, tastes, exploreCity } = settings.load(cities, cafes[0].city));
+  if (tastes.size) sort.value = "personal";
 
   byId("guide-button").onclick = () => openPanel("Guide notes", `
     <p>Choose All cities to search the whole guide. Combine places, flavors and brewing methods, like “pandan San Jose” or “Sacramento pour over”. Pick one city to see the map. The guide remembers your last city or region on this device.</p>
@@ -531,7 +509,6 @@ try {
     if (!cafes.length) throw new Error("No usable café entries");
     byId("data-warning").hidden = false;
   }
-  exploreCity = cafes[0].city;
   start();
 } catch (error) {
   console.error(error);

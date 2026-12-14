@@ -21,8 +21,16 @@
 <li><strong>Load.</strong> <code>index.html</code> loads <code>app.js</code>. The asset resolver in <code>assets.js</code> points to local resources or data embedded in a portable export.</li>
 <li><strong>Validate.</strong> <code>directory.js</code> reads the records supplied by the app, checks them and separates invalid rows. The browser can show valid rows with a warning. The command-line checker fails the batch if any row is invalid.</li>
 <li><strong>Find.</strong> <code>app.js</code> chooses the guide, nearby listings or bookmarks. <code>searchCafes</code> in <code>discovery.js</code> applies the text, scope, filters and sort. The renderer uses the resulting page for both cards and pins.</li>
-<li><strong>Project.</strong> <code>map.js</code> converts latitude and longitude to Web Mercator coordinates relative to a local sheet. Each sheet pairs an SVG street drawing with JSON labels. The browser draws labels on a canvas and places selectable buttons over it.</li>
+<li><strong>Project.</strong> <code>geography.js</code> converts latitude and longitude to Web Mercator coordinates relative to a local sheet. Each sheet pairs an SVG street drawing with JSON labels. <code>map.js</code> draws labels on a canvas and places selectable buttons over it.</li>
 </ol>
+<h2>Where to make a change</h2>
+<p>Two books inform the engineering rules. <em>The Pragmatic Programmer</em> encourages keeping knowledge in one place and making changes reversible. <em>A Philosophy of Software Design</em> explains how a small interface can hide complex decisions. Here’s how those ideas shape the guide.</p>
+<ul>
+<li><strong>Add a city.</strong> Put the sheet definition in <code>geography.js</code> and its assets in <code>maps/</code>. Both the validator and the map use the same projection. Neither needs a second list of cities.</li>
+<li><strong>Change a recommendation.</strong> Work in <code>discovery.js</code>. Test the ordering there. The handbook and app call the same function, so you can try the result in the Discovery chapter.</li>
+<li><strong>Change how bookmarks are saved.</strong> Work in <code>preferences.js</code>. The UI asks to save bookmarks without knowing the browser keys or snapshot format. A damaged community snapshot leaves taste settings intact. Keep older saved IDs readable.</li>
+</ul>
+<p>After editing, run <code>node tools/garden.mjs --write</code>. The gardener recalculates coverage and refreshes the offline inventory. Review the changed behavior and the release draft before committing. Automated checks cannot tell whether an explanation still makes sense to a reader.</p>
 <h2>Two ways to go offline</h2>
 <p><strong>Served guide.</strong> The launcher hashes the public files into <code>precache.js</code>. On localhost or HTTPS, <code>sw.js</code> installs the inventory into a versioned browser cache. Open the app or any handbook chapter online first. Once installation finishes, both are available offline, including bookmarked chapters with query parameters. Close other guide tabs to let a pending update activate.</p>
 <p><strong>Portable copy.</strong> <code>tools/export-guide.py</code> embeds the app, directory, images, fonts and maps in one file. Rebuild it after a change. This standalone copy omits the handbook and service worker. A viewer with scripts disabled can still show the text directory.</p>

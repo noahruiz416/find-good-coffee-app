@@ -1,5 +1,17 @@
 # Good Grounds release notes
 
+## Iteration 10 — Design rules and automatic documentation checks
+
+**December 14, 2026 · Draft for review**
+
+- Codified the project’s engineering rules in [AGENTS.md](AGENTS.md). The [architecture chapter](public/docs/architecture.html) shows how they apply to maps, recommendations and browser settings.
+- Separated map coverage and projection from drawing. Isolated browser preferences so corrupt community data no longer hides unrelated taste settings. Existing keys and bookmark IDs stay the same. Portable exports now pick up new app modules automatically.
+- Added a [Codex docs gardener](.codex/agents/docs-gardener.toml) for editorial review. A local pre-commit hook refreshes coverage and the offline inventory from staged files and asks for review when they change. Enable it per checkout as described in the [README](README.md#design-and-documentation). GitHub Actions checks pushes and pull requests without editing the branch.
+
+**Checks.** All 21 Node tests and two Python export tests passed. Chromium passed offline checks at 320, 390 and 1360 pixels. The exported HTML retained a bookmark after reload using an offline browser test route. Browser policy blocked direct file navigation. A temporary repository test confirmed the gardener detected stale counts and broken links, regenerated output and preserved unstaged edits.
+
+**Owner review.** Open Saved and My taste in an existing browser profile. Confirm your preferences survived and compare a city map with the previous release. Run `node tools/garden.mjs --check` and read the engineering examples. Review prose and business sources separately. Automation checks local files and cannot verify live café offerings.
+
 ## Iteration 9 — Offline handbook bookmarks
 
 **December 14, 2026 · Draft for review**

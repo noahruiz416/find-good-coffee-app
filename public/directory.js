@@ -1,4 +1,4 @@
-import { fitsMap } from "./map.js";
+import { fitsMap } from "./geography.js";
 
 export const specialtyTags = {
   "Pour-over": "pour", "Roasts on-site": "bean", "Single origin": "globe",

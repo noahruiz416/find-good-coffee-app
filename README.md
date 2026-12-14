@@ -2,13 +2,15 @@
 
 A desktop and mobile field guide to specialty coffee. Browse cafés across California and in Portland and New York, then save places you want to visit. Café entries link to the business, so you can check current hours and offerings before a trip.
 
-The [directory](public/data/cafes.json) covers **145 cafés in 65 cities**. California accounts for 132 locations in 63 cities, including 37 in the Bay Area. Portland has eight and New York has five.
+<!-- garden:coverage -->
+The [directory](public/data/cafes.json) covers **145 cafés in 65 cities** with 61 offline street maps. California accounts for 132 locations in 63 cities, including 37 in the Bay Area.
+<!-- /garden:coverage -->
 
 See [release notes](RELEASE_NOTES.md) for changes, test results, and review checklists.
 
 ## Read the illustrated handbook
 
-[Start the app](#run-on-desktop), then open **Guide notes → How we find cafés and build the guide** or visit [the local handbook](http://127.0.0.1:8765/docs/index.html). The chapters work offline after the app finishes caching. The single-file app export covers the café directory and maps only.
+[Start the app](#run-on-desktop), then open **Guide notes → How we find cafés and build the guide** or visit [the local handbook](http://127.0.0.1:8765/docs/index.html). The chapters work offline after the app finishes caching. The single-file export includes the interactive guide and maps but omits the handbook.
 
 1. [How cafés make the guide](public/docs/index.html) follows Temple at 2200 K Street from a map pin to a published listing. Select any branch to inspect its sources, tags and review date.
 2. [Why this café came first](public/docs/discovery.html) lets you try the app’s recommendation code without changing your preferences.
@@ -100,7 +102,7 @@ The [launcher](app.py) refreshes [the offline inventory](public/precache.js) on 
 
 The guide reads [cafes.json](public/data/cafes.json). Keep each location’s `id` stable so bookmarks survive changes. Check the address, pin, tags, and recommendations against the business’s own sources before changing `checkedOn`. Use a calendar date in `YYYY-MM-DD` format. The app flags entries after 90 days and dates in the future.
 
-The California additions in iterations 4, 6, 7 and 8 use café points and street maps from [OpenFreeMap](https://openfreemap.org/) planet snapshot `20261122_124456_pt`, using [OpenMapTiles](https://openmaptiles.org/) and © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) under the [ODbL](https://opendatacommons.org/licenses/odbl/1-0/). Pins are rounded to six decimal places from the zoom 14 place data. The street maps use zoom 13. The 61 street maps include shared coverage for Oakland and Berkeley, Menlo Park and Palo Alto, and the group of San Jose, Santa Clara and Campbell. Map coverage checks only confirm that a point fits on its map. The café’s address determines the city.
+The California additions in iterations 4, 6, 7 and 8 use café points and street maps from [OpenFreeMap](https://openfreemap.org/) planet snapshot `20261122_124456_pt`, using [OpenMapTiles](https://openmaptiles.org/) and © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) under the [ODbL](https://opendatacommons.org/licenses/odbl/1-0/). Pins are rounded to six decimal places from the zoom 14 place data. The street maps use zoom 13. The street maps include shared coverage for Oakland and Berkeley, Menlo Park and Palo Alto, and the group of San Jose, Santa Clara and Campbell. Map coverage checks only confirm that a point fits on its map. The café’s address determines the city.
 
 To review edits, make a copy of the full directory outside `public/`. Run these optional checks with Node.js 22.12 or newer. They use built-in modules and work offline.
 
@@ -113,6 +115,19 @@ node --test
 The first command checks the bundled directory. The second checks a proposed replacement and prints additions, field changes, and removed IDs without writing files. An invalid directory produces a nonzero exit code. Review reminders are advisory. A pin inside the city map can still be on the wrong block, and a well-formed link may be out of date.
 
 After reviewing the changes, update `public/data/cafes.json`, run the checks again, and refresh the offline inventory with `uv run --locked app.py --prepare-static`. Include the changes and any unresolved questions in the release notes.
+
+## Design and documentation
+
+Read the [engineering rules](AGENTS.md) and [architecture chapter](public/docs/architecture.html) before making changes. Keep each decision in one place and protect callers from the details. For example, adding a city changes the sheet catalog in `public/geography.js` and its assets. The renderer and directory validator share that catalog.
+
+The [docs gardener](.codex/agents/docs-gardener.toml) reviews changed behavior, examples and release notes during Codex iterations. Its deterministic companion derives the marked README and handbook coverage blocks from validated listings, checks local links and refreshes the offline inventory. Requires Node.js 22.12+ and Python 3.11+.
+
+```sh
+node tools/garden.mjs --write
+node tools/garden.mjs --check
+```
+
+Enable the [pre-commit hook](.githooks/pre-commit) in a new checkout with `git config --local core.hooksPath .githooks` if you have no existing hook manager. Review and stage any refreshed files before retrying a commit. The hook works from a temporary copy of staged files and leaves unstaged edits untouched. GitHub Actions runs read-only checks on pushes and pull requests. Neither the hook nor CI runs an AI model or approves release notes.
 
 ## Verify locally
 

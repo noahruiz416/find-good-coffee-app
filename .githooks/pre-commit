@@ -1,0 +1,27 @@
+#!/usr/bin/env python3
+"""Garden the staged snapshot without mixing in unrelated working-tree edits."""
+
+import subprocess
+import tempfile
+from pathlib import Path
+
+
+with tempfile.TemporaryDirectory() as directory:
+    subprocess.run(["git", "checkout-index", "--all", f"--prefix={directory}/"], check=True)
+    root = Path(directory)
+    outputs = ["README.md", "public/docs/index.html", "public/precache.js"]
+    before = {name: (root / name).read_bytes() for name in outputs}
+    subprocess.run(["node", "tools/garden.mjs", "--write"], cwd=root, check=True)
+    changed = False
+    for name, original in before.items():
+        updated = (root / name).read_bytes()
+        if updated == original:
+            continue
+        changed = True
+        path = Path(name)
+        if path.exists() and path.read_bytes() == original:
+            path.write_bytes(updated)
+        else:
+            print(f"Preserved unstaged changes in {name}.")
+    if changed:
+        raise SystemExit("Docs gardener found stale files. Review, stage updates and retry.")
