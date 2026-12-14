@@ -14,6 +14,7 @@
       "https://www.heartroasters.com/pages/about"
     ],
     "tags": [
+      "Roast profile",
       "Espresso"
     ],
     "description": "Heart roasts for sweetness and clear fruit flavors. The Burnside bar stocks the whole bean lineup, so you can take home the coffee you came for.",
@@ -34,6 +35,7 @@
     "website": "https://coavacoffee.com",
     "source": "https://coavacoffee.com/locations",
     "tags": [
+      "Single origin",
       "Pour-over",
       "Roasts on-site",
       "Espresso",
@@ -60,6 +62,7 @@
       "https://proudmarycoffee.com/menus/pdx-coffee"
     ],
     "tags": [
+      "Coffee flights",
       "Pour-over",
       "Espresso",
       "Decaf",
@@ -127,6 +130,7 @@
       "https://pushxpullcoffee.com/pages/about"
     ],
     "tags": [
+      "Experimental processing",
       "Espresso"
     ],
     "description": "If your favorite coffees taste more like fruit than chocolate, start here. This Portland roaster seeks out naturals, honeys, and experimental processes.",
@@ -147,6 +151,7 @@
     "website": "https://upperleftroasters.com",
     "source": "https://upperleftroasters.com/pages/visit",
     "tags": [
+      "Single origin",
       "Espresso",
       "Decaf",
       "Food"
@@ -258,6 +263,7 @@
       "https://www.saintfrankcoffee.com/pages/our-story"
     ],
     "tags": [
+      "Producer sourcing",
       "Espresso"
     ],
     "description": "Saint Frank builds its lineup through long-term relationships with growers. The Polk Street shop is a good place to ask who produced the coffee in your cup.",
@@ -281,6 +287,7 @@
       "https://www.fourbarrelcoffee.com/pages/about-us"
     ],
     "tags": [
+      "Producer sourcing",
       "Espresso"
     ],
     "description": "An independent San Francisco roaster that sources most of its coffees directly. Stop at the Valencia bar to explore the lineup one espresso at a time.",
@@ -304,6 +311,8 @@
       "https://www.seycoffee.com/pages/about"
     ],
     "tags": [
+      "Producer sourcing",
+      "Roast profile",
       "Espresso"
     ],
     "description": "SEY seeks out small lots and roasts for clarity. Its airy Brooklyn café is a place to slow down and taste the differences between producers.",
@@ -327,6 +336,7 @@
       "https://www.devocion.com/pages/cafes"
     ],
     "tags": [
+      "Single origin",
       "Pour-over",
       "Espresso",
       "Food"
@@ -393,6 +403,7 @@
       "https://varietycoffeeroasters.com/pages/about"
     ],
     "tags": [
+      "Seasonal sourcing",
       "Espresso"
     ],
     "description": "A Chelsea stop for coffees roasted daily in Brooklyn. Variety follows harvest seasons rather than keeping the same origins on the menu all year.",
@@ -400,5 +411,2168 @@
       "Ask what has just arrived from the newest harvest."
     ],
     "checkedOn": "2026-12-12"
+  },
+  {
+    "id": "temple-k",
+    "name": "Temple Coffee Roasters",
+    "city": "Sacramento",
+    "state": "CA",
+    "neighborhood": "Midtown",
+    "address": "2200 K St",
+    "lat": 38.574718,
+    "lng": -121.477579,
+    "website": "https://templecoffee.com/",
+    "source": "https://templecoffee.com/pages/k-street",
+    "tags": [
+      "Pour-over",
+      "Single origin",
+      "Espresso",
+      "Decaf"
+    ],
+    "description": "The K Street bar offers pour-over and a single-origin espresso option. There’s a patio at the corner of 22nd and K.",
+    "highlights": [
+      "Ask which beans are on espresso and pour-over today. For something cold, try the espresso tonic."
+    ],
+    "checkedOn": "2026-12-12"
+  },
+  {
+    "id": "pachamama-midtown",
+    "name": "Pachamama Coffee",
+    "city": "Sacramento",
+    "state": "CA",
+    "neighborhood": "Midtown",
+    "address": "919 20th St",
+    "lat": 38.577087,
+    "lng": -121.479473,
+    "website": "https://pachamamacoffee.com/",
+    "source": "https://pachamamacoffee.com/pages/pachamamacoffeelocations",
+    "additionalSources": [
+      "https://pachamamacoffee.com/"
+    ],
+    "tags": [
+      "Producer sourcing",
+      "Single origin",
+      "Espresso"
+    ],
+    "description": "Farmer cooperatives own Pachamama. Its Midtown café hosts coffee tastings in the Quality Lab, and oat milk is the default for espresso drinks.",
+    "highlights": [
+      "Check the class schedule for a guided tasting, or ask which farmer cooperative grew today’s coffee."
+    ],
+    "checkedOn": "2026-12-12"
+  },
+  {
+    "id": "chocolate-fish-folsom",
+    "name": "Chocolate Fish Coffee Roasters",
+    "city": "Sacramento",
+    "state": "CA",
+    "neighborhood": "East Sacramento",
+    "address": "4749 Folsom Blvd",
+    "lat": 38.56185,
+    "lng": -121.446315,
+    "website": "https://chocolatefishcoffee.com/",
+    "source": "https://chocolatefishcoffee.com/locations/",
+    "tags": [
+      "Roasts on-site"
+    ],
+    "description": "The Folsom Boulevard café shares its East Sacramento space with the Chocolate Fish roastery.",
+    "highlights": [
+      "Ask which coffee from the latest roast is ready to brew and how long the team likes to rest it."
+    ],
+    "checkedOn": "2026-12-12"
+  },
+  {
+    "id": "camellia-r",
+    "name": "Camellia Coffee Roasters",
+    "city": "Sacramento",
+    "state": "CA",
+    "neighborhood": "R Street Corridor",
+    "address": "1200 R St, Suite 130",
+    "lat": 38.570494,
+    "lng": -121.494257,
+    "website": "https://camelliacoffeeroasters.com/",
+    "source": "https://camelliacoffeeroasters.com/contact/",
+    "additionalSources": [
+      "https://camelliacoffeeroasters.com/about/",
+      "https://camelliacoffeeroasters.com/menu/"
+    ],
+    "tags": [
+      "Roasts on-site",
+      "Espresso",
+      "Food"
+    ],
+    "description": "Camellia brought its roastery and café together on R Street. The menu pairs espresso drinks and horchata cold brew with breakfast sandwiches.",
+    "highlights": [
+      "Order a cortado with the two-egg breakfast sandwich, or try the horchata cold brew over ice."
+    ],
+    "checkedOn": "2026-12-12"
+  },
+  {
+    "id": "scorpio-16th",
+    "name": "Scorpio Coffee",
+    "city": "Sacramento",
+    "state": "CA",
+    "neighborhood": "Midtown",
+    "address": "1905 16th St",
+    "lat": 38.56786,
+    "lng": -121.489391,
+    "website": "https://www.scorpio.coffee/",
+    "source": "https://www.scorpio.coffee/",
+    "tags": [
+      "Multi-roaster",
+      "Food"
+    ],
+    "description": "Scorpio works with multiple coffee roasters. The 16th Street shop also serves a small seasonal food menu and low-intervention wines.",
+    "highlights": [
+      "Ask for two coffees from different roasters and compare the flavors as they cool."
+    ],
+    "checkedOn": "2026-12-12"
+  },
+  {
+    "id": "coffee-works-folsom",
+    "name": "Coffee Works",
+    "city": "Sacramento",
+    "state": "CA",
+    "neighborhood": "East Sacramento",
+    "address": "3418 Folsom Blvd",
+    "lat": 38.566656,
+    "lng": -121.463422,
+    "website": "https://coffeeworks.com/",
+    "source": "https://coffeeworks.com/in-the-works/jump-start-cafe/",
+    "additionalSources": [
+      "https://coffeeworks.com/in-the-works/roasting/"
+    ],
+    "tags": [
+      "Roast profile",
+      "Food"
+    ],
+    "description": "Coffee Works uses a fluid-bed roaster that moves the beans with hot air to bring out their natural flavors. Its Jump Start café has an in-house bakery.",
+    "highlights": [
+      "Try the Jump Start cold brew, drawn from an antique copper tap with nitrogen."
+    ],
+    "checkedOn": "2026-12-12"
+  },
+  {
+    "id": "milka-g-street",
+    "name": "Milka Coffee Roasters",
+    "city": "Sacramento",
+    "state": "CA",
+    "neighborhood": "Mansion Flats",
+    "address": "1501 G St",
+    "lat": 38.581859,
+    "lng": -121.484821,
+    "website": "https://www.milkacoffee.com/",
+    "source": "https://www.milkacoffee.com/location",
+    "additionalSources": [
+      "https://www.milkacoffee.com/about"
+    ],
+    "tags": [
+      "Roast profile"
+    ],
+    "description": "Milka aims for balance in the cup. Its flagship occupies a restored 1861 house with Queen Anne bay windows in Mansion Flats.",
+    "highlights": [
+      "Tell the barista which flavors you like and ask how the roast balances sweetness and acidity."
+    ],
+    "checkedOn": "2026-12-12"
+  },
+  {
+    "id": "world-traveler-24th",
+    "name": "World Traveler Coffee Roasters",
+    "city": "Sacramento",
+    "state": "CA",
+    "neighborhood": "Midtown",
+    "address": "1111 24th St",
+    "lat": 38.573992,
+    "lng": -121.474934,
+    "website": "https://worldtravelercoffee.com/",
+    "source": "https://worldtravelercoffee.com/",
+    "additionalSources": [
+      "https://worldtravelercoffee.com/collections/coffee/products/guatemala-fraijanes"
+    ],
+    "tags": [
+      "Single origin",
+      "Espresso"
+    ],
+    "description": "World Traveler roasts in small batches. Its lineup includes coffee from Fraijanes in Guatemala and an espresso blend with African and Latin American coffees.",
+    "highlights": [
+      "Ask if the Fraijanes is available and look for toasted almond and orange zest as it cools."
+    ],
+    "checkedOn": "2026-12-12"
+  },
+  {
+    "id": "coffee-movement-washington",
+    "name": "The Coffee Movement",
+    "city": "San Francisco",
+    "state": "CA",
+    "neighborhood": "Chinatown",
+    "address": "1030 Washington St",
+    "lat": 37.794754,
+    "lng": -122.410301,
+    "website": "https://www.thecoffeemovement.com/",
+    "source": "https://www.thecoffeemovement.com/",
+    "additionalSources": [
+      "https://www.thecoffeemovement.com/about-us"
+    ],
+    "tags": [
+      "Multi-roaster"
+    ],
+    "description": "The Coffee Movement started out of a 1969 Volkswagen bus. Its first permanent bar in Chinatown rotates coffees from roasters around the world.",
+    "highlights": [
+      "Ask which guest roaster arrived most recently and what the team likes about that coffee."
+    ],
+    "checkedOn": "2026-12-12"
+  },
+  {
+    "id": "linea-18th",
+    "name": "Linea Caffe",
+    "city": "San Francisco",
+    "state": "CA",
+    "neighborhood": "Mission District",
+    "address": "3417 18th St",
+    "lat": 37.761678,
+    "lng": -122.420027,
+    "website": "https://lineacaffe.com/",
+    "source": "https://lineacaffe.com/visit-us/",
+    "additionalSources": [
+      "https://lineacaffe.com/"
+    ],
+    "tags": [
+      "Producer sourcing",
+      "Espresso"
+    ],
+    "description": "Linea sources organic coffees with an emphasis on regenerative and biodynamic farming. Its Mission café serves straight espresso, cortados and a shakerato.",
+    "highlights": [
+      "Try a shakerato for a cold, shaken espresso or a cortado with a little steamed milk."
+    ],
+    "checkedOn": "2026-12-12"
+  },
+  {
+    "id": "highwire-rockridge",
+    "name": "Highwire Coffee Roasters",
+    "city": "Oakland",
+    "state": "CA",
+    "neighborhood": "Rockridge",
+    "address": "5615 College Ave",
+    "lat": 37.843559,
+    "lng": -122.251847,
+    "website": "https://www.highwirecoffee.com/",
+    "source": "https://www.highwirecoffee.com/pages/locations/rockridge",
+    "additionalSources": [
+      "https://www.highwirecoffee.com/pages/about-us"
+    ],
+    "tags": [
+      "Single origin",
+      "Roast profile"
+    ],
+    "description": "Inside Rockridge Market Hall near BART, Highwire offers a range of roasts from bright single origins to full-bodied, chocolatey coffees.",
+    "highlights": [
+      "Ask for a bright single origin or a deeper roast, depending on whether you prefer fruit or chocolate notes."
+    ],
+    "checkedOn": "2026-12-12"
+  },
+  {
+    "id": "timeless-piedmont",
+    "name": "Timeless Coffee",
+    "city": "Oakland",
+    "state": "CA",
+    "neighborhood": "Piedmont Avenue",
+    "address": "4252 Piedmont Ave",
+    "lat": 37.828235,
+    "lng": -122.249803,
+    "website": "https://timelesscoffee.com/",
+    "source": "https://timelesscoffee.com/",
+    "additionalSources": [
+      "https://timelesscoffee.com/pages/about"
+    ],
+    "tags": [
+      "Single origin",
+      "Espresso",
+      "Food"
+    ],
+    "description": "Timeless pairs a fully plant-based bakery with its own coffee roasting program. Its coffee lineup includes single origins and seasonal blends.",
+    "highlights": [
+      "Ask about the current single origin and pick a pastry from the plant-based bakery."
+    ],
+    "checkedOn": "2026-12-12"
+  },
+  {
+    "id": "coro-fifth",
+    "name": "CoRo Coffee Room",
+    "city": "Berkeley",
+    "state": "CA",
+    "neighborhood": "West Berkeley",
+    "address": "2322 Fifth St",
+    "lat": 37.862513,
+    "lng": -122.297283,
+    "website": "https://www.corocoffee.com/",
+    "source": "https://www.corocoffee.com/",
+    "additionalSources": [
+      "https://www.corocoffeeroom.com/"
+    ],
+    "tags": [
+      "Multi-roaster",
+      "Roasts on-site",
+      "Food"
+    ],
+    "description": "The Coffee Room rotates coffees from more than 30 brands that roast in the shared facility next door.",
+    "highlights": [
+      "Ask which member roasters are on the bar and try two different interpretations of the same origin if available."
+    ],
+    "checkedOn": "2026-12-12"
+  },
+  {
+    "id": "equator-downtown-mill-valley",
+    "name": "Equator Coffees",
+    "city": "Mill Valley",
+    "state": "CA",
+    "neighborhood": "Downtown",
+    "address": "2 Miller Ave",
+    "lat": 37.905898,
+    "lng": -122.548488,
+    "website": "https://www.equatorcoffees.com/",
+    "source": "https://www.equatorcoffees.com/pages/downtown-mill-valley",
+    "additionalSources": [
+      "https://www.equatorcoffees.com/pages/about"
+    ],
+    "tags": [
+      "Producer sourcing",
+      "Food"
+    ],
+    "description": "Equator’s flagship faces Lytton Square and the Depot. The roaster works with producers and cooperatives, including partners it has bought from for years.",
+    "highlights": [
+      "Ask for a coffee from a longtime producer partner and pair it with a waffle."
+    ],
+    "checkedOn": "2026-12-12"
+  },
+  {
+    "id": "black-oak-healdsburg",
+    "name": "Black Oak Coffee Roasters",
+    "city": "Healdsburg",
+    "state": "CA",
+    "neighborhood": "Downtown",
+    "address": "324 Center St",
+    "lat": 38.611501,
+    "lng": -122.869522,
+    "website": "https://blackoakcoffee.com/",
+    "source": "https://blackoakcoffee.com/pages/locations",
+    "additionalSources": [
+      "https://blackoakcoffee.com/"
+    ],
+    "tags": [
+      "Single origin",
+      "Roast profile"
+    ],
+    "description": "Black Oak’s Center Street café is a stop for exploring the roaster’s single origins. Its light roasts have included a naturally processed Ethiopian coffee from Wush Wush.",
+    "highlights": [
+      "Ask for a light roast with cherry or floral notes and taste it before adding milk."
+    ],
+    "checkedOn": "2026-12-12"
+  },
+  {
+    "id": "verve-university",
+    "name": "Verve Coffee Roasters",
+    "city": "Palo Alto",
+    "state": "CA",
+    "neighborhood": "Downtown",
+    "address": "162 University Ave",
+    "lat": 37.444203,
+    "lng": -122.163125,
+    "website": "https://www.vervecoffee.com/",
+    "source": "https://www.vervecoffee.com/pages/locations",
+    "additionalSources": [
+      "https://www.vervecoffee.com/pages/this-is-farmlevel"
+    ],
+    "tags": [
+      "Producer sourcing"
+    ],
+    "description": "Verve’s Farmlevel program connects its coffee buying with projects for smallholder producers. The University Avenue café is in downtown Palo Alto.",
+    "highlights": [
+      "Ask which producer grew today’s coffee and whether Verve has a Farmlevel story about that farm."
+    ],
+    "checkedOn": "2026-12-12"
+  },
+  {
+    "id": "voyager-stevens-creek",
+    "name": "Voyager Craft Coffee",
+    "city": "Santa Clara",
+    "state": "CA",
+    "neighborhood": "Stevens Creek",
+    "address": "3985 Stevens Creek Blvd",
+    "lat": 37.323596,
+    "lng": -121.972511,
+    "website": "https://voyagercraftcoffee.com/",
+    "source": "https://voyagercraftcoffee.com/",
+    "additionalSources": [
+      "https://voyagercraftcoffee.com/food-menu"
+    ],
+    "tags": [
+      "Roast profile",
+      "Espresso",
+      "Food"
+    ],
+    "description": "Voyager’s original Santa Clara shop serves pastries and creative coffee drinks. The group’s menu lists a medium-roasted Cascade cold brew and a Manila espresso drink with ube, mango and vanilla.",
+    "highlights": [
+      "Ask whether the Manila is available by the cup, or try the Cascade cold brew."
+    ],
+    "checkedOn": "2026-12-12"
+  },
+  {
+    "id": "chromatic-lincoln",
+    "name": "Chromatic Coffee",
+    "city": "San Jose",
+    "state": "CA",
+    "neighborhood": "Midtown",
+    "address": "460 Lincoln Ave",
+    "lat": 37.320751,
+    "lng": -121.908068,
+    "website": "https://www.chromaticcoffee.com/",
+    "source": "https://www.chromaticcoffee.com/pages/visit",
+    "additionalSources": [
+      "https://www.chromaticcoffee.com/pages/about-us"
+    ],
+    "tags": [
+      "Roasts on-site",
+      "Single origin"
+    ],
+    "description": "Chromatic roasts and serves coffee in the Arts Mercantile Building. The team explores styles ranging from fruit-forward natural coffees to clean, washed geshas.",
+    "highlights": [
+      "Ask which new release the team is serving and how the processing method affects its flavor."
+    ],
+    "checkedOn": "2026-12-12"
+  },
+  {
+    "id": "academic-second",
+    "name": "Academic Coffee",
+    "city": "San Jose",
+    "state": "CA",
+    "neighborhood": "SoFA District",
+    "address": "499 S 2nd St",
+    "lat": 37.329121,
+    "lng": -121.884089,
+    "website": "https://www.academiccoffee.com/",
+    "source": "https://www.sanjose.org/listings/academic-coffee",
+    "additionalSources": [
+      "https://www.academiccoffee.com/pages/pandan-coffee-day",
+      "https://www.academiccoffee.com/products/decaf-peru"
+    ],
+    "tags": [
+      "Roast profile",
+      "Espresso",
+      "Decaf"
+    ],
+    "description": "Academic is known for its pandan latte and cold brew. The roaster also offers a medium-dark Colombian decaf with cocoa and toasted marshmallow notes.",
+    "highlights": [
+      "Ask for the pandan latte or check whether the Colombian decaf is available on the bar."
+    ],
+    "checkedOn": "2026-12-12"
+  },
+  {
+    "id": "barefoot-campbell",
+    "name": "Barefoot Coffee Roasters",
+    "city": "Campbell",
+    "state": "CA",
+    "neighborhood": "South Bascom",
+    "address": "1819 S Bascom Ave",
+    "lat": 37.290861,
+    "lng": -121.932036,
+    "website": "https://www.barefootcoffee.com/",
+    "source": "https://www.barefootcoffee.com/pages/campbell",
+    "additionalSources": [
+      "https://www.barefootcoffee.com/pages/direct-trade"
+    ],
+    "tags": [
+      "Producer sourcing",
+      "Food"
+    ],
+    "description": "Barefoot and its importing partners visit small farms to source coffee. The Campbell café serves cold brew alongside pastries and craft chocolate.",
+    "highlights": [
+      "Try the cold brew with a piece of chocolate and ask which farm supplied the beans."
+    ],
+    "checkedOn": "2026-12-12"
+  },
+  {
+    "id": "cafe-brio-arcata",
+    "name": "Cafe Brio",
+    "city": "Arcata",
+    "state": "CA",
+    "neighborhood": "Arcata Plaza",
+    "address": "791 G St",
+    "lat": 40.867887,
+    "lng": -124.086376,
+    "website": "https://www.cafebrioarcata.com/",
+    "source": "https://www.cafebrioarcata.com/",
+    "additionalSources": [
+      "https://www.cafebrioarcata.com/menu/coffee-beverage-menu/"
+    ],
+    "tags": [
+      "Single origin",
+      "Espresso",
+      "Food"
+    ],
+    "description": "Across from Arcata Plaza, Brio serves a single origin alongside its house coffee. The menu also includes espresso drinks and weekend brunch.",
+    "highlights": [
+      "Ask which single origin is brewing, or try the iced New Orleans coffee."
+    ],
+    "checkedOn": "2026-12-13"
+  },
+  {
+    "id": "theory-mount-shasta",
+    "name": "Theory Coffee Roasters",
+    "city": "Mount Shasta",
+    "state": "CA",
+    "neighborhood": "Downtown",
+    "address": "228 N Mt Shasta Blvd",
+    "lat": 41.313233,
+    "lng": -122.311998,
+    "website": "https://theorycoffee.com/",
+    "source": "https://theorycoffee.com/pages/location-and-hours",
+    "additionalSources": [
+      "https://theorycoffee.com/"
+    ],
+    "tags": [
+      "Single origin",
+      "Experimental processing"
+    ],
+    "description": "Theory roasts in small batches in Redding. Its range has included an Ethiopian Gori Gesha processed with carbonic maceration.",
+    "highlights": [
+      "Ask the Mount Shasta team what’s available from Ethiopia and how the coffee was processed."
+    ],
+    "checkedOn": "2026-12-13"
+  },
+  {
+    "id": "theory-redding",
+    "name": "Theory Coffee Roasters",
+    "city": "Redding",
+    "state": "CA",
+    "neighborhood": "Downtown",
+    "address": "1250 California St",
+    "lat": 40.586464,
+    "lng": -122.393516,
+    "website": "https://theorycoffee.com/",
+    "source": "https://theorycoffee.com/pages/location-and-hours",
+    "additionalSources": [
+      "https://theorycoffee.com/"
+    ],
+    "tags": [
+      "Roasts on-site",
+      "Single origin",
+      "Experimental processing"
+    ],
+    "description": "Theory’s downtown café shares its space with the roastery. The team has offered a natural coffee from La Yerba in Mexico and a washed coffee from La Poza in Guatemala.",
+    "highlights": [
+      "Ask the barista to compare a washed coffee with a natural from the current lineup."
+    ],
+    "checkedOn": "2026-12-13"
+  },
+  {
+    "id": "stoble-broadway",
+    "name": "Stoble Coffee Roasters",
+    "city": "Chico",
+    "state": "CA",
+    "neighborhood": "Downtown",
+    "address": "418 Broadway St",
+    "lat": 39.727921,
+    "lng": -121.83957,
+    "website": "https://stoblecoffee.com/",
+    "source": "https://stoblecoffee.com/pages/contact",
+    "additionalSources": [
+      "https://stoblecoffee.com/"
+    ],
+    "tags": [
+      "Producer sourcing",
+      "Single origin"
+    ],
+    "description": "Stoble names the producers behind its coffees. Its Flagship blend combines washed and natural coffees with notes of chocolate, almond and berry.",
+    "highlights": [
+      "Ask whether La Nueva Montaña Natural is available and look for green grape and caramel as the coffee cools."
+    ],
+    "checkedOn": "2026-12-13"
+  },
+  {
+    "id": "carolines-grass-valley",
+    "name": "Carolines Coffee Roasters",
+    "city": "Grass Valley",
+    "state": "CA",
+    "neighborhood": "Downtown",
+    "address": "128 S Auburn St",
+    "lat": 39.218182,
+    "lng": -121.062174,
+    "website": "https://carolinescoffee.com/",
+    "source": "https://carolinescoffee.com/about-us/",
+    "additionalSources": [
+      "https://carolinescoffee.com/menu/",
+      "https://carolinescoffee.com/shop/coffee/premium/kona-prime-cancino-family-farm/"
+    ],
+    "tags": [
+      "Single origin",
+      "Roast profile",
+      "Espresso",
+      "Food"
+    ],
+    "description": "The Fike family began roasting in 1984. Its coffees have included a light roast of washed Kona beans from Cancino Family Farm on the slopes of Mauna Loa.",
+    "highlights": [
+      "Try the four-ounce cortado or ask whether the Kona is available to take home."
+    ],
+    "checkedOn": "2026-12-13"
+  },
+  {
+    "id": "dark-horse-truckee",
+    "name": "Dark Horse Coffee Roasters",
+    "city": "Truckee",
+    "state": "CA",
+    "neighborhood": "Historic Downtown",
+    "address": "10009 W River St",
+    "lat": 39.326957,
+    "lng": -120.183735,
+    "website": "https://www.darkhorsetruckee.com/",
+    "source": "https://www.darkhorsetruckee.com/about",
+    "additionalSources": [
+      "https://www.darkhorsetruckee.com/coffee"
+    ],
+    "tags": [
+      "Producer sourcing",
+      "Roast profile",
+      "Decaf"
+    ],
+    "description": "Dark Horse works directly with farmers on selected lots. Its whole-bean lineup ranges from a medium-dark Brazilian coffee to the Night Rider half-caf blend and a decaf.",
+    "highlights": [
+      "Ask which farm-direct coffee is on the bar or pick up a bag of Night Rider for a lower-caffeine brew."
+    ],
+    "checkedOn": "2026-12-13"
+  },
+  {
+    "id": "drink-coffee-do-stuff-truckee",
+    "name": "Drink Coffee Do Stuff",
+    "city": "Truckee",
+    "state": "CA",
+    "neighborhood": "Downtown",
+    "address": "10115 Donner Pass Rd",
+    "lat": 39.327119,
+    "lng": -120.187055,
+    "website": "https://drinkcoffeedostuff.com/",
+    "source": "https://drinkcoffeedostuff.com/pages/locations",
+    "additionalSources": [
+      "https://drinkcoffeedostuff.com/"
+    ],
+    "tags": [
+      "Single origin",
+      "Roast profile"
+    ],
+    "description": "This Tahoe roaster works at 6,000 feet and aims to bring out sweetness and the character of each origin. The downtown Truckee café sits on Donner Pass Road.",
+    "highlights": [
+      "Ask for a single origin with pronounced sweetness and see how its flavor changes as it cools."
+    ],
+    "checkedOn": "2026-12-13"
+  },
+  {
+    "id": "coffeebar-jibboom",
+    "name": "Coffeebar",
+    "city": "Truckee",
+    "state": "CA",
+    "neighborhood": "Downtown",
+    "address": "10120 Jibboom St",
+    "lat": 39.328289,
+    "lng": -120.186546,
+    "website": "https://coffeebar.com/",
+    "source": "https://coffeebar.com/locations/",
+    "additionalSources": [
+      "https://coffeebar.com/"
+    ],
+    "tags": [
+      "Single origin",
+      "Espresso",
+      "Food"
+    ],
+    "description": "Coffeebar pairs Italian café traditions with a roasting program that includes blends, single origins and a reserve selection. The Jibboom Street café is downtown.",
+    "highlights": [
+      "Start with a straight espresso and ask how the blend compares with the current single origin."
+    ],
+    "checkedOn": "2026-12-13"
+  },
+  {
+    "id": "trail-lodi-school",
+    "name": "Trail Coffee Roasters",
+    "city": "Lodi",
+    "state": "CA",
+    "neighborhood": "Downtown",
+    "address": "217 N School St, Suite 1",
+    "lat": 38.137666,
+    "lng": -121.273661,
+    "website": "https://trailcoffeeroasters.com/",
+    "source": "https://trailcoffeeroasters.com/",
+    "additionalSources": [
+      "https://trailcoffeeroasters.com/products/trailblazer"
+    ],
+    "tags": [
+      "Producer sourcing",
+      "Single origin",
+      "Roast profile"
+    ],
+    "description": "Trail roasts in small batches each week and sources Arabica from its own farm. Its Trailblazer is a light roast from Nicaragua.",
+    "highlights": [
+      "Ask if Trailblazer is on the bar and look for peach and orange blossom as the cup cools."
+    ],
+    "checkedOn": "2026-12-13"
+  },
+  {
+    "id": "chocolate-fish-modesto",
+    "name": "Chocolate Fish Coffee Roasters",
+    "city": "Modesto",
+    "state": "CA",
+    "neighborhood": "Downtown",
+    "address": "1030 J St",
+    "lat": 37.641002,
+    "lng": -120.999443,
+    "website": "https://chocolatefishcoffee.com/",
+    "source": "https://chocolatefishcoffee.com/locations/",
+    "additionalSources": [
+      "https://chocolatefishcoffee.com/w-t-f/"
+    ],
+    "tags": [
+      "Producer sourcing",
+      "Roast profile"
+    ],
+    "description": "Chocolate Fish visits producers at origin and roasts to bring out sweetness and fruit acidity. Its Modesto café sits on J Street.",
+    "highlights": [
+      "Ask which coffee best shows the balance between ripe fruit sweetness and tartness."
+    ],
+    "checkedOn": "2026-12-13"
+  },
+  {
+    "id": "kuppa-joy-clovis",
+    "name": "Kuppa Joy Coffee House",
+    "city": "Clovis",
+    "state": "CA",
+    "neighborhood": "Old Town",
+    "address": "518 Clovis Ave",
+    "lat": 36.823487,
+    "lng": -119.700932,
+    "website": "https://kuppajoy.com/",
+    "source": "https://kuppajoy.com/pages/clovis-location",
+    "tags": [
+      "Pour-over",
+      "Single origin",
+      "Food"
+    ],
+    "description": "Kuppa Joy began in Old Town Clovis. The original coffeehouse serves V60 pour-overs and has both indoor and patio seating.",
+    "highlights": [
+      "Ask for a single origin on the V60 and take a pastry out to the patio."
+    ],
+    "checkedOn": "2026-12-13"
+  },
+  {
+    "id": "kuppa-joy-echo",
+    "name": "Kuppa Joy Coffee House",
+    "city": "Fresno",
+    "state": "CA",
+    "neighborhood": "Fresno High",
+    "address": "1900 N Echo Ave",
+    "lat": 36.767771,
+    "lng": -119.803854,
+    "website": "https://kuppajoy.com/",
+    "source": "https://kuppajoy.com/pages/echo",
+    "tags": [
+      "Pour-over",
+      "Single origin",
+      "Food"
+    ],
+    "description": "The Echo Avenue bar offers a choice of single origins and two house coffees, Roar and The Fire, for V60 pour-overs. It also sells brewing equipment.",
+    "highlights": [
+      "Ask how Roar and The Fire differ in the cup before choosing one for a pour-over."
+    ],
+    "checkedOn": "2026-12-13"
+  },
+  {
+    "id": "alchemist-wishon",
+    "name": "Alchemist Coffee Lab",
+    "city": "Fresno",
+    "state": "CA",
+    "neighborhood": "Tower District",
+    "address": "1306 N Wishon Ave",
+    "lat": 36.759499,
+    "lng": -119.80093,
+    "website": "https://alchemistcoffeelab.com/",
+    "source": "https://alchemistcoffeelab.com/pages/contact",
+    "additionalSources": [
+      "https://alchemistcoffeelab.com/pages/coffee-menu"
+    ],
+    "tags": [
+      "Pour-over",
+      "Espresso"
+    ],
+    "description": "Alchemist offers Turkish coffee alongside pour-over and cold brew. The espresso menu includes a Cubano and a traditional macchiato.",
+    "highlights": [
+      "Try the Turkish coffee, or compare it with a pour-over to see how the brewing method changes the texture."
+    ],
+    "checkedOn": "2026-12-13"
+  },
+  {
+    "id": "component-tower",
+    "name": "Component Coffee",
+    "city": "Fresno",
+    "state": "CA",
+    "neighborhood": "Tower District",
+    "address": "620 E Olive Ave",
+    "lat": 36.75753,
+    "lng": -119.803591,
+    "website": "https://component.coffee/",
+    "source": "https://component.coffee/pages/fresno-tower-district",
+    "additionalSources": [
+      "https://component.coffee/products/ethiopia-sidama-bochessa-natural"
+    ],
+    "tags": [
+      "Single origin",
+      "Food"
+    ],
+    "description": "Component opened its Tower District café in 2023. Its single origins have included a naturally processed coffee from the Bochessa community in Ethiopia’s Sidama region.",
+    "highlights": [
+      "Ask which coffee on the bar has the most pronounced berry notes."
+    ],
+    "checkedOn": "2026-12-13"
+  },
+  {
+    "id": "smitten-downtown",
+    "name": "Café Smitten",
+    "city": "Bakersfield",
+    "state": "CA",
+    "neighborhood": "Downtown",
+    "address": "909 18th St",
+    "lat": 35.375102,
+    "lng": -119.012157,
+    "website": "https://www.cafesmitten.com/",
+    "source": "https://www.cafesmitten.com/cafe-smitten-full",
+    "additionalSources": [
+      "https://www.cafesmitten.com/s/CafeSmitten_BrunchMenu_261030-1.pdf"
+    ],
+    "tags": [
+      "Pour-over",
+      "Espresso",
+      "Food"
+    ],
+    "description": "The downtown café pairs an all-day brunch menu with pour-over, espresso and iced Americanos.",
+    "highlights": [
+      "Try a pour-over with the Smitten waffle, which comes in sweet and savory versions."
+    ],
+    "checkedOn": "2026-12-13"
+  },
+  {
+    "id": "eleventh-hour-center",
+    "name": "11th Hour Coffee",
+    "city": "Santa Cruz",
+    "state": "CA",
+    "neighborhood": "Downtown",
+    "address": "1001 Center St, Suite 1",
+    "lat": 36.976068,
+    "lng": -122.028794,
+    "website": "https://www.11thhourcoffee.com/",
+    "source": "https://www.11thhourcoffee.com/pages/locations",
+    "additionalSources": [
+      "https://www.11thhourcoffee.com/collections/single-origins"
+    ],
+    "tags": [
+      "Single origin"
+    ],
+    "description": "The Center Street café is 11th Hour’s downtown stop. The roaster’s single origins have included La Joya from Nicaragua and a Geisha from Colombia’s El Diviso.",
+    "highlights": [
+      "Ask which single origin is brewing and whether you can take the same beans home."
+    ],
+    "checkedOn": "2026-12-13"
+  },
+  {
+    "id": "cat-cloud-portola",
+    "name": "Cat & Cloud Coffee",
+    "city": "Santa Cruz",
+    "state": "CA",
+    "neighborhood": "Pleasure Point",
+    "address": "3600 Portola Dr",
+    "lat": 36.963262,
+    "lng": -121.969324,
+    "website": "https://catandcloud.com/",
+    "source": "https://catandcloud.com/pages/locations",
+    "additionalSources": [
+      "https://catandcloud.com/collections/coffee"
+    ],
+    "tags": [
+      "Single origin"
+    ],
+    "description": "The original Cat & Cloud opened on Portola Drive in 2016. The roaster sells single origins alongside The Answer, a blend with notes of caramel, berries and chocolate.",
+    "highlights": [
+      "Ask how the day’s single origin compares with The Answer, especially if you like a sweeter cup."
+    ],
+    "checkedOn": "2026-12-13"
+  },
+  {
+    "id": "captain-stoker-franklin",
+    "name": "Captain + Stoker",
+    "city": "Monterey",
+    "state": "CA",
+    "neighborhood": "Downtown",
+    "address": "398 E Franklin St",
+    "lat": 36.599418,
+    "lng": -121.891809,
+    "website": "https://captainandstoker.com/",
+    "source": "https://captainandstoker.com/",
+    "additionalSources": [
+      "https://captainandstoker.com/pages/about-1",
+      "https://captainandstoker.com/collections/coffee"
+    ],
+    "tags": [
+      "Producer sourcing",
+      "Single origin"
+    ],
+    "description": "Captain + Stoker roasts in small batches and began visiting growers on sourcing trips in 2023. Its single origins have included coffees from Ethiopia and Colombia.",
+    "highlights": [
+      "Ask about a grower the team has met and what they learned about the way that coffee was processed."
+    ],
+    "checkedOn": "2026-12-13"
+  },
+  {
+    "id": "spearhead-twelfth",
+    "name": "Spearhead Coffee",
+    "city": "Paso Robles",
+    "state": "CA",
+    "neighborhood": "Downtown",
+    "address": "619 12th St",
+    "lat": 35.626775,
+    "lng": -120.692099,
+    "website": "https://www.spearheadcoffee.com/",
+    "source": "https://www.spearheadcoffee.com/",
+    "tags": [
+      "Producer sourcing",
+      "Roast profile"
+    ],
+    "description": "Spearhead works with coffee farmers and an import broker to source green beans. The Paso Robles team adjusts roast profiles for the coffees it buys.",
+    "highlights": [
+      "Ask which coffee took the most trial roasts to get right and what changed in the cup."
+    ],
+    "checkedOn": "2026-12-13"
+  },
+  {
+    "id": "scout-morro-bay",
+    "name": "Scout Coffee — Morro Bay",
+    "city": "Morro Bay",
+    "state": "CA",
+    "neighborhood": "Downtown",
+    "address": "390 Morro Bay Blvd",
+    "lat": 35.365733,
+    "lng": -120.849078,
+    "website": "https://scoutcoffeeco.com/",
+    "source": "https://scoutcoffeeco.com/pages/morro-bay",
+    "additionalSources": [
+      "https://scoutcoffeeco.com/pages/honeyco-our-coffee-roasting-company"
+    ],
+    "tags": [
+      "Roasts on-site",
+      "Producer sourcing",
+      "Food"
+    ],
+    "description": "Inside a converted bank, Scout’s HoneyCo roastery sits behind glass in full view of the café. The bakery here supplies all of Scout’s shops.",
+    "highlights": [
+      "Find a seat by the roastery window and ask which fresh-crop coffee the team is working on."
+    ],
+    "checkedOn": "2026-12-13"
+  },
+  {
+    "id": "scout-garden",
+    "name": "Scout Coffee — Garden Street",
+    "city": "San Luis Obispo",
+    "state": "CA",
+    "neighborhood": "Downtown",
+    "address": "1130 Garden St",
+    "lat": 35.278948,
+    "lng": -120.662928,
+    "website": "https://scoutcoffeeco.com/",
+    "source": "https://scoutcoffeeco.com/pages/garden-st",
+    "additionalSources": [
+      "https://scoutcoffeeco.com/pages/on-the-menu",
+      "https://scoutcoffeeco.com/pages/honeyco-our-coffee-roasting-company"
+    ],
+    "tags": [
+      "Pour-over",
+      "Espresso",
+      "Food"
+    ],
+    "description": "Scout’s original café has brick walls and tall windows on Garden Street. Its coffee comes from the company’s HoneyCo roastery in Morro Bay.",
+    "highlights": [
+      "Pair a pour-over with a Scout Cookie, or try a Gibraltar for a smaller espresso drink."
+    ],
+    "checkedOn": "2026-12-13"
+  },
+  {
+    "id": "dune-anacapa",
+    "name": "Dune Coffee Roasters",
+    "city": "Santa Barbara",
+    "state": "CA",
+    "neighborhood": "Downtown",
+    "address": "528 Anacapa St",
+    "lat": 34.418783,
+    "lng": -119.695176,
+    "website": "https://www.dunecoffee.com/",
+    "source": "https://www.dunecoffee.com/pages/locations",
+    "additionalSources": [
+      "https://www.dunecoffee.com/pages/about-our-coffee"
+    ],
+    "tags": [
+      "Producer sourcing",
+      "Espresso",
+      "Food"
+    ],
+    "description": "Dune buys coffee through long-term producer partnerships. Its Anacapa Street café serves espresso drinks, pastries and toast and stocks whole beans.",
+    "highlights": [
+      "Ask for a coffee from a returning producer and find out what the team noticed about the latest harvest."
+    ],
+    "checkedOn": "2026-12-13"
+  },
+  {
+    "id": "dart-yanonali",
+    "name": "Dart Coffee Co.",
+    "city": "Santa Barbara",
+    "state": "CA",
+    "neighborhood": "Funk Zone",
+    "address": "121 E Yanonali St",
+    "lat": 34.415765,
+    "lng": -119.689983,
+    "website": "https://www.dartcoffeeco.com/",
+    "source": "https://www.dartcoffeeco.com/",
+    "additionalSources": [
+      "https://www.dartcoffeeco.com/shop"
+    ],
+    "tags": [
+      "Roasts on-site",
+      "Single origin",
+      "Espresso"
+    ],
+    "description": "Dart’s Funk Zone location pairs a café and roastery with a coffee garden. The Yanonali espresso blend shares its name with the street, and Dart also sells coffees from individual farms.",
+    "highlights": [
+      "Try the Yanonali blend in the garden, or ask about a coffee from Ethiopia’s Kayon Mountain Farm."
+    ],
+    "checkedOn": "2026-12-13"
+  },
+  {
+    "id": "canyon-echo-park",
+    "name": "Canyon Coffee",
+    "city": "Los Angeles",
+    "state": "CA",
+    "neighborhood": "Echo Park",
+    "address": "1559 Echo Park Ave",
+    "lat": 34.081375,
+    "lng": -118.254744,
+    "website": "https://canyoncoffee.co/",
+    "source": "https://canyoncoffee.co/our-cafes",
+    "additionalSources": [
+      "https://canyoncoffee.co/canyon-coffee-roasting-and-sourcing"
+    ],
+    "tags": [
+      "Producer sourcing",
+      "Seasonal sourcing",
+      "Single origin",
+      "Roast profile"
+    ],
+    "description": "Canyon buys from longtime farm partners and rotates seasonal single origins alongside its year-round coffees. The team explores a range of medium roasts.",
+    "highlights": [
+      "Ask how the current seasonal coffee compares with Beachwood, a year-round coffee with milk chocolate notes."
+    ],
+    "checkedOn": "2026-12-13"
+  },
+  {
+    "id": "civil-highland-park",
+    "name": "Civil Coffee",
+    "city": "Los Angeles",
+    "state": "CA",
+    "neighborhood": "Highland Park",
+    "address": "5629 N Figueroa St",
+    "lat": 34.109486,
+    "lng": -118.193402,
+    "website": "https://civilcoffee.com/",
+    "source": "https://civilcoffee.com/pages/highland-park",
+    "additionalSources": [
+      "https://civilcoffee.com/pages/our-story"
+    ],
+    "tags": [
+      "Producer sourcing",
+      "Food"
+    ],
+    "description": "Civil grew from a cart into this Highland Park flagship on historic Route 66. The team sources exclusively from Mexico and visits producers on their farms and at the mills.",
+    "highlights": [
+      "Ask which region of Mexico is represented in today’s brew and how the producer prepared the coffee."
+    ],
+    "checkedOn": "2026-12-13"
+  },
+  {
+    "id": "cognoscenti-san-julian",
+    "name": "Cognoscenti Coffee",
+    "city": "Los Angeles",
+    "state": "CA",
+    "neighborhood": "Fashion District",
+    "address": "1118 San Julian St",
+    "lat": 34.035382,
+    "lng": -118.253354,
+    "website": "https://cogcoffee.com/",
+    "source": "https://cogcoffee.com/visit",
+    "additionalSources": [
+      "https://cogcoffee.com/"
+    ],
+    "tags": [
+      "Roasts on-site",
+      "Experimental processing"
+    ],
+    "description": "The City Market South café doubles as Cognoscenti’s roastery. Its releases have included Colombian coffees fermented with koji, a culture also used to make miso.",
+    "highlights": [
+      "Ask which fermentation method shaped the fruitiest cup on the bar today."
+    ],
+    "checkedOn": "2026-12-13"
+  },
+  {
+    "id": "dayglow-silver-lake",
+    "name": "Dayglow",
+    "city": "Los Angeles",
+    "state": "CA",
+    "neighborhood": "Silver Lake",
+    "address": "3206 W Sunset Blvd",
+    "lat": 34.08556,
+    "lng": -118.275118,
+    "website": "https://dayglow.coffee/",
+    "source": "https://dayglow.coffee/pages/locations-1",
+    "additionalSources": [
+      "https://dayglow.coffee/pages/our-stories"
+    ],
+    "tags": [
+      "Multi-roaster"
+    ],
+    "description": "Dayglow curates coffees from roasters in the United States and abroad. The Silver Lake shop is on Sunset Boulevard.",
+    "highlights": [
+      "Ask for a coffee from a roaster you’ve never tried and find out why the team chose it."
+    ],
+    "checkedOn": "2026-12-13"
+  },
+  {
+    "id": "gget-larchmont",
+    "name": "Go Get Em Tiger",
+    "city": "Los Angeles",
+    "state": "CA",
+    "neighborhood": "Larchmont Village",
+    "address": "230 N Larchmont Blvd",
+    "lat": 34.07563,
+    "lng": -118.323462,
+    "website": "https://gget.com/",
+    "source": "https://gget.com/",
+    "tags": [
+      "Producer sourcing",
+      "Food"
+    ],
+    "description": "The first Go Get Em Tiger opened here in 2013. The team now partners with producers to roast some coffees in the country where they were grown.",
+    "highlights": [
+      "Ask whether a coffee roasted at origin is available and how the grower helped shape its roast profile."
+    ],
+    "checkedOn": "2026-12-13"
+  },
+  {
+    "id": "groundwork-traction",
+    "name": "Groundwork Coffee",
+    "city": "Los Angeles",
+    "state": "CA",
+    "neighborhood": "Arts District",
+    "address": "811 Traction Ave",
+    "lat": 34.045157,
+    "lng": -118.235464,
+    "website": "https://www.groundworkcoffee.com/",
+    "source": "https://www.groundworkcoffee.com/pages/la-locations",
+    "additionalSources": [
+      "https://www.groundworkcoffee.com/pages/our-story-new"
+    ],
+    "tags": [
+      "Single origin",
+      "Roast profile",
+      "Food"
+    ],
+    "description": "Groundwork serves organic coffee and house-made baked goods on Traction Avenue. Its light roasts have included a Peruvian single origin from Finca Churupampa.",
+    "highlights": [
+      "Ask for a light roast with fruit and chocolate notes to pair with a pastry."
+    ],
+    "checkedOn": "2026-12-13"
+  },
+  {
+    "id": "intelligentsia-silver-lake",
+    "name": "Intelligentsia Coffee",
+    "city": "Los Angeles",
+    "state": "CA",
+    "neighborhood": "Silver Lake",
+    "address": "3922 W Sunset Blvd",
+    "lat": 34.092144,
+    "lng": -118.28037,
+    "website": "https://www.intelligentsia.com/",
+    "source": "https://www.intelligentsia.com/pages/silver-lake-coffeebar",
+    "additionalSources": [
+      "https://www.intelligentsia.com/pages/direct-trade"
+    ],
+    "tags": [
+      "Producer sourcing"
+    ],
+    "description": "Intelligentsia’s Direct Trade program builds long-term relationships with growers. Its Silver Lake coffeebar has a patio on Sunset Boulevard.",
+    "highlights": [
+      "Ask for a coffee from a returning grower and find out how this harvest compares with the last one."
+    ],
+    "checkedOn": "2026-12-13"
+  },
+  {
+    "id": "maru-hillhurst",
+    "name": "Maru Coffee",
+    "city": "Los Angeles",
+    "state": "CA",
+    "neighborhood": "Los Feliz",
+    "address": "1936 Hillhurst Ave",
+    "lat": 34.106563,
+    "lng": -118.287284,
+    "website": "https://www.marucoffee.com/",
+    "source": "https://www.marucoffee.com/pages/locations",
+    "additionalSources": [
+      "https://www.marucoffee.com/pages/about",
+      "https://www.marucoffee.com/products/limited-release-mexico-onesimo-ramirez"
+    ],
+    "tags": [
+      "Single origin"
+    ],
+    "description": "Maru roasts in Glassell Park for its cafés, including this Los Feliz bar. Its limited releases have included a washed coffee from Onésimo Ramírez in Chiapas, Mexico.",
+    "highlights": [
+      "Ask for a washed coffee with a bright citrus note and taste it again as it cools."
+    ],
+    "checkedOn": "2026-12-13"
+  },
+  {
+    "id": "stereoscope-echo-park",
+    "name": "Stereoscope Coffee",
+    "city": "Los Angeles",
+    "state": "CA",
+    "neighborhood": "Echo Park",
+    "address": "1501 W Sunset Blvd, Suite B",
+    "lat": 34.076017,
+    "lng": -118.255216,
+    "website": "https://www.stereoscopecoffee.com/",
+    "source": "https://www.stereoscopecoffee.com/connect/our-locations",
+    "additionalSources": [
+      "https://www.stereoscopecoffee.com/connect/about"
+    ],
+    "tags": [
+      "Producer sourcing"
+    ],
+    "description": "Stereoscope works with farmers on fermentation, processing and brewing. The team traces flavors back to growing conditions, from altitude to soil.",
+    "highlights": [
+      "Ask the barista to pick a coffee and explain one choice the farmer made during processing."
+    ],
+    "checkedOn": "2026-12-13"
+  },
+  {
+    "id": "bodhi-leaf-orange",
+    "name": "Bodhi Leaf Coffee Traders",
+    "city": "Orange",
+    "state": "CA",
+    "neighborhood": "Katella Avenue",
+    "address": "428 W Katella Ave, Suite B",
+    "lat": 33.808611,
+    "lng": -117.856924,
+    "website": "https://www.bodhileafcoffee.com/",
+    "source": "https://www.bodhileafcoffee.com/pages/locations",
+    "additionalSources": [
+      "https://www.bodhileafcoffee.com/pages/menu"
+    ],
+    "tags": [
+      "Pour-over",
+      "Single origin",
+      "Espresso"
+    ],
+    "description": "Bodhi Leaf rotates three single origins through its brew bar each week. The menu offers drip, V60 pour-over and French press, plus a single-origin espresso option.",
+    "highlights": [
+      "Choose a single origin and ask how it tastes in a French press compared with a V60."
+    ],
+    "checkedOn": "2026-12-13"
+  },
+  {
+    "id": "kean-westcliff",
+    "name": "Kéan Coffee",
+    "city": "Newport Beach",
+    "state": "CA",
+    "neighborhood": "Westcliff",
+    "address": "2043 Westcliff Dr, Suite 100",
+    "lat": 33.627601,
+    "lng": -117.908363,
+    "website": "https://keancoffee.com/",
+    "source": "https://keancoffee.com/locations-hours/",
+    "additionalSources": [
+      "https://keancoffee.com/"
+    ],
+    "tags": [
+      "Single origin",
+      "Espresso"
+    ],
+    "description": "Martin and Karen Diedrich’s coffeehouse draws on the family’s coffee farming roots in Guatemala. Kéan roasts daily, with offerings that have included washed coffee from Chiapas and natural coffee from Honduras.",
+    "highlights": [
+      "Ask which washed and natural coffees are available and how their fruit flavors compare."
+    ],
+    "checkedOn": "2026-12-13"
+  },
+  {
+    "id": "hidden-house-los-rios",
+    "name": "Hidden House Coffee",
+    "city": "San Juan Capistrano",
+    "state": "CA",
+    "neighborhood": "Los Rios Historic District",
+    "address": "31791 Los Rios St",
+    "lat": 33.500993,
+    "lng": -117.664347,
+    "website": "https://hiddenhousecoffee.com/",
+    "source": "https://hiddenhousecoffee.com/",
+    "additionalSources": [
+      "https://hiddenhousecoffee.com/pages/about"
+    ],
+    "tags": [
+      "Producer sourcing"
+    ],
+    "description": "Hidden House started in a century-old home on Los Rios Street. The team buys most of its coffee directly from farmers and roasts in Santa Ana.",
+    "highlights": [
+      "Ask for a coffee from a farm the team has visited and find out what drew them to that lot."
+    ],
+    "checkedOn": "2026-12-13"
+  },
+  {
+    "id": "jedidiah-north-coast",
+    "name": "Jedidiah Coffee",
+    "city": "Laguna Beach",
+    "state": "CA",
+    "neighborhood": "North Laguna",
+    "address": "397 N Coast Hwy",
+    "lat": 33.544314,
+    "lng": -117.790271,
+    "website": "https://jedidiahcoffee.com/",
+    "source": "https://jedidiahcoffee.com/pages/locations",
+    "additionalSources": [
+      "https://jedidiahcoffee.com/"
+    ],
+    "tags": [
+      "Producer sourcing",
+      "Single origin",
+      "Decaf"
+    ],
+    "description": "Jedidiah sources from farms and cooperatives and roasts in small batches in Laguna Canyon. The coffeehouse on North Coast Highway serves the neighborhood closer to the water.",
+    "highlights": [
+      "Ask whether the Mexican sugarcane decaf or a washed Costa Rican coffee is on the bar."
+    ],
+    "checkedOn": "2026-12-13"
+  },
+  {
+    "id": "moongoat-laguna",
+    "name": "MoonGoat Coffee",
+    "city": "Laguna Beach",
+    "state": "CA",
+    "neighborhood": "North Laguna",
+    "address": "980 N Pacific Coast Hwy",
+    "lat": 33.547618,
+    "lng": -117.797438,
+    "website": "https://moongoat.com/",
+    "source": "https://moongoat.com/pages/moongoat-laguna-beach-coffee-shop",
+    "additionalSources": [
+      "https://moongoat.com/collections/single-origin-coffee"
+    ],
+    "tags": [
+      "Single origin",
+      "Experimental processing"
+    ],
+    "description": "MoonGoat’s single-origin selection spans washed, natural, honey and experimental processing. The roaster has offered both washed and natural versions of Tulise from Ethiopia.",
+    "highlights": [
+      "Ask whether the two Tulise coffees are available together to compare what processing changes in the cup."
+    ],
+    "checkedOn": "2026-12-13"
+  },
+  {
+    "id": "arcade-chicago",
+    "name": "Arcade Coffee Roasters — Tasting Room",
+    "city": "Riverside",
+    "state": "CA",
+    "neighborhood": "Eastside",
+    "address": "3672 Chicago Ave, Unit A",
+    "lat": 33.977255,
+    "lng": -117.348189,
+    "website": "https://www.arcadecoffeeroasters.com/",
+    "source": "https://www.arcadecoffeeroasters.com/pages/tasting-room",
+    "tags": [
+      "Roasts on-site",
+      "Single origin",
+      "Food"
+    ],
+    "description": "Arcade roasts for all its cafés at the Chicago Avenue Tasting Room. Visitors can explore the full coffee lineup and join a Tuesday cupping.",
+    "highlights": [
+      "Check the cupping schedule before you go, or ask the team to pick two contrasting single origins."
+    ],
+    "checkedOn": "2026-12-13"
+  },
+  {
+    "id": "slow-bloom-colton",
+    "name": "Slow Bloom Coffee Cooperative",
+    "city": "Redlands",
+    "state": "CA",
+    "neighborhood": "West Colton Avenue",
+    "address": "420 W Colton Ave",
+    "lat": 34.063295,
+    "lng": -117.187815,
+    "website": "https://www.slowbloomcoffee.com/",
+    "source": "https://www.slowbloomcoffee.com/menu",
+    "additionalSources": [
+      "https://www.slowbloomcoffee.com/"
+    ],
+    "tags": [
+      "Pour-over",
+      "Single origin",
+      "Experimental processing",
+      "Espresso"
+    ],
+    "description": "Slow Bloom lists its current pour-overs in the shop. The cooperative has featured Colombian Tabi from Hacienda La Pradera fermented for 120 hours without oxygen.",
+    "highlights": [
+      "Ask about the latest anaerobic lot on pour-over, or try the espresso tonic for a cold drink."
+    ],
+    "checkedOn": "2026-12-13"
+  },
+  {
+    "id": "ernest-palm-canyon",
+    "name": "Ernest Coffee",
+    "city": "Palm Springs",
+    "state": "CA",
+    "neighborhood": "Uptown Design District",
+    "address": "1101 N Palm Canyon Dr",
+    "lat": 33.837467,
+    "lng": -116.547003,
+    "website": "https://www.ernestcoffee.com/",
+    "source": "https://www.ernestcoffee.com/",
+    "tags": [
+      "Espresso",
+      "Food"
+    ],
+    "description": "Ernest serves Stumptown coffee and fresh morning pastries in uptown Palm Springs. The bar offers espresso drinks, drip coffee and cold brew.",
+    "highlights": [
+      "Pair a cortado with the cinnamon bun of the week."
+    ],
+    "checkedOn": "2026-12-13"
+  },
+  {
+    "id": "koffi-south",
+    "name": "Koffi South",
+    "city": "Palm Springs",
+    "state": "CA",
+    "neighborhood": "South Palm Springs",
+    "address": "1700 S Camino Real",
+    "lat": 33.801091,
+    "lng": -116.538892,
+    "website": "https://kofficoffee.com/",
+    "source": "https://kofficoffee.com/pages/palm-springs-south",
+    "additionalSources": [
+      "https://kofficoffee.com/products/guatemala-coffee"
+    ],
+    "tags": [
+      "Single origin",
+      "Decaf"
+    ],
+    "description": "Koffi South looks out toward the mountains beside the Ace Hotel. The roaster’s selection includes a Guatemalan single-origin blend and a decaf house blend.",
+    "highlights": [
+      "Ask for the Guatemala if available and look for fig, roasted almond and milk chocolate notes."
+    ],
+    "checkedOn": "2026-12-13"
+  },
+  {
+    "id": "joshua-tree-highway",
+    "name": "Joshua Tree Coffee Company",
+    "city": "Joshua Tree",
+    "state": "CA",
+    "neighborhood": "Downtown",
+    "address": "61738 Twentynine Palms Hwy",
+    "lat": 34.135363,
+    "lng": -116.316547,
+    "website": "https://jtcoffee.com/",
+    "source": "https://jtcoffee.com/pages/contact",
+    "additionalSources": [
+      "https://jtcoffee.com/pages/explore-our-roasts",
+      "https://jtcoffee.com/pages/about-us"
+    ],
+    "tags": [
+      "Single origin",
+      "Roast profile",
+      "Decaf"
+    ],
+    "description": "Joshua Tree roasts organic coffee in small batches in the Mojave Desert. Its range includes a naturally processed Ethiopian coffee, a full-bodied dark espresso roast and a water-processed decaf.",
+    "highlights": [
+      "Ask whether Mellow Ethiopian is brewing for a fruitier cup with a lighter body."
+    ],
+    "checkedOn": "2026-12-13"
+  },
+  {
+    "id": "bird-rock-la-jolla",
+    "name": "Bird Rock Coffee Roasters",
+    "city": "San Diego",
+    "state": "CA",
+    "neighborhood": "Bird Rock, La Jolla",
+    "address": "5627 La Jolla Blvd",
+    "lat": 32.814473,
+    "lng": -117.269638,
+    "website": "https://www.birdrockcoffee.com/",
+    "source": "https://www.birdrockcoffee.com/pages/cafes",
+    "additionalSources": [
+      "https://www.birdrockcoffee.com/pages/learn-more"
+    ],
+    "tags": [
+      "Pour-over",
+      "Producer sourcing",
+      "Espresso",
+      "Food"
+    ],
+    "description": "Bird Rock buys coffee directly from farmers. Its original open-air café in La Jolla serves pour-overs and espresso alongside sandwiches and pastries.",
+    "highlights": [
+      "Ask for a pour-over from a farm the team buys from directly and find out what drew the roaster to that lot."
+    ],
+    "checkedOn": "2026-12-13"
+  },
+  {
+    "id": "achilles-gaslamp",
+    "name": "Achilles Coffee Roasters",
+    "city": "San Diego",
+    "state": "CA",
+    "neighborhood": "Gaslamp Quarter",
+    "address": "372 4th Ave",
+    "lat": 32.709176,
+    "lng": -117.161202,
+    "website": "https://achillescoffeeroasters.com/",
+    "source": "https://achillescoffeeroasters.com/pages/gaslamps-best-coffee-and-breakfast",
+    "tags": [
+      "Pour-over",
+      "Single origin",
+      "Espresso",
+      "Food"
+    ],
+    "description": "At Fourth and J, Achilles offers a large pour-over selection and single-origin espresso. The café makes its own mocha and vanilla syrups.",
+    "highlights": [
+      "Ask the barista to point out a washed coffee and a natural on the pour-over list, then choose between a cleaner cup and a fruitier one."
+    ],
+    "checkedOn": "2026-12-13"
+  },
+  {
+    "id": "dark-horse-normal-heights",
+    "name": "Dark Horse Coffee Roasters",
+    "city": "San Diego",
+    "state": "CA",
+    "neighborhood": "Normal Heights",
+    "address": "3330 Adams Ave",
+    "lat": 32.763482,
+    "lng": -117.122106,
+    "website": "https://www.darkhorsecoffeeroasters.com/",
+    "source": "https://www.darkhorsecoffeeroasters.com/locations-3",
+    "additionalSources": [
+      "https://www.darkhorsecoffeeroasters.com/about-dhcr"
+    ],
+    "tags": [
+      "Producer sourcing",
+      "Espresso"
+    ],
+    "description": "Dark Horse started in Normal Heights in 2013. The team sources direct-trade coffees from smallholder farmers and still serves the neighborhood on Adams Avenue.",
+    "highlights": [
+      "Try The Champ, the house espresso drink, or order nitro cold brew with a splash of vanilla bean syrup."
+    ],
+    "checkedOn": "2026-12-13"
+  },
+  {
+    "id": "coffee-tea-collective-north-park",
+    "name": "Coffee & Tea Collective",
+    "city": "San Diego",
+    "state": "CA",
+    "neighborhood": "North Park",
+    "address": "2911 El Cajon Blvd",
+    "lat": 32.7551,
+    "lng": -117.130989,
+    "website": "https://www.coffeeandteacollective.com/",
+    "source": "https://www.coffeeandteacollective.com/",
+    "tags": [
+      "Single origin"
+    ],
+    "description": "This North Park café features locally roasted blends and single origins. The collective’s offerings have included separate lots from Remera and Busambo in Burundi.",
+    "highlights": [
+      "Ask which single origin is brewing today and how its flavors compare with the house blend."
+    ],
+    "checkedOn": "2026-12-13"
+  },
+  {
+    "id": "lofty-little-italy",
+    "name": "Lofty Coffee",
+    "city": "San Diego",
+    "state": "CA",
+    "neighborhood": "Little Italy",
+    "address": "444 W Cedar St",
+    "lat": 32.722066,
+    "lng": -117.167274,
+    "website": "https://loftycoffee.com/",
+    "source": "https://loftycoffee.com/pages/little-italy-cafe-and-bakery",
+    "tags": [
+      "Roast profile",
+      "Espresso",
+      "Food"
+    ],
+    "description": "Lofty roasts in San Diego for clarity and balance. Its Little Italy café pairs espresso and cold brew with freshly baked breads and pastries.",
+    "highlights": [
+      "Pair an iced latte with a pastry, or try the cold brew on its own to taste the roast without milk."
+    ],
+    "checkedOn": "2026-12-13"
+  },
+  {
+    "id": "zumbar-sorrento-valley",
+    "name": "Zumbar Coffee & Tea",
+    "city": "San Diego",
+    "state": "CA",
+    "neighborhood": "Sorrento Valley",
+    "address": "10920 Roselle St, Suite 106",
+    "lat": 32.901984,
+    "lng": -117.225553,
+    "website": "https://www.zumbarcoffee.com/",
+    "source": "https://www.zumbarcoffee.com/story",
+    "additionalSources": [
+      "https://www.zumbarcoffee.com/approach"
+    ],
+    "tags": [
+      "Roasts on-site",
+      "Roast profile",
+      "Espresso"
+    ],
+    "description": "Zumbar’s Sorrento Valley shop houses a vintage cast-iron roaster. The team aims for sweetness in the roast and brews French press coffee alongside ristretto-style espresso.",
+    "highlights": [
+      "Try a short, concentrated espresso or ask which coffee is in the French press."
+    ],
+    "checkedOn": "2026-12-13"
+  },
+  {
+    "id": "james-sabre-springs",
+    "name": "James Coffee Co.",
+    "city": "San Diego",
+    "state": "CA",
+    "neighborhood": "Sabre Springs",
+    "address": "10195 Rancho Carmel Dr, Suite C100",
+    "lat": 32.966426,
+    "lng": -117.089737,
+    "website": "https://jamescoffeeco.com/",
+    "source": "https://jamescoffeeco.com/pages/locations",
+    "additionalSources": [
+      "https://jamescoffeeco.com/pages/about",
+      "https://jamescoffeeco.com/"
+    ],
+    "tags": [
+      "Producer sourcing",
+      "Single origin",
+      "Decaf"
+    ],
+    "description": "James began as a family roasting project in a Poway metal shop. The Sabre Springs café has outdoor seating, and the roaster’s range includes single origins and the Last Light decaf blend.",
+    "highlights": [
+      "Ask if Last Light is available and look for the graham cracker and milk chocolate notes the roaster describes."
+    ],
+    "checkedOn": "2026-12-13"
+  },
+  {
+    "id": "steady-state-carlsbad",
+    "name": "Steady State Roasting",
+    "city": "Carlsbad",
+    "state": "CA",
+    "neighborhood": "Carlsbad Village",
+    "address": "2562 State St, Suite G",
+    "lat": 33.164678,
+    "lng": -117.352175,
+    "website": "https://www.steadystateroasting.com/",
+    "source": "https://www.steadystateroasting.com/",
+    "tags": [
+      "Single origin",
+      "Producer sourcing",
+      "Roast profile"
+    ],
+    "description": "Steady State works with long-term farm partners and importers. Its coffee notes trace lots like Costa Rica’s La Cuesta Etiope to the grower, variety and processing method.",
+    "highlights": [
+      "Ask which coffee from a returning farm partner is on the bar and how this harvest differs from the last."
+    ],
+    "checkedOn": "2026-12-13"
+  },
+  {
+    "id": "aint-normal-rockridge",
+    "name": "Ain’t Normal Café",
+    "city": "Oakland",
+    "state": "CA",
+    "neighborhood": "Rockridge",
+    "address": "5701 College Ave",
+    "lat": 37.845308,
+    "lng": -122.252029,
+    "website": "https://www.aintnormalcafe.com/",
+    "source": "https://www.aintnormalcafe.com/pages/about-1",
+    "tags": [
+      "Multi-roaster",
+      "Experimental processing",
+      "Espresso",
+      "Food"
+    ],
+    "description": "This Rockridge espresso bar stocks bags from Bay Area and international roasters. Its selection has included co-fermented coffees with flavors reminiscent of strawberry yogurt and watermelon candy.",
+    "highlights": [
+      "Give the team a flavor you like and ask which roaster has a bag that matches it."
+    ],
+    "checkedOn": "2026-12-13"
+  },
+  {
+    "id": "bicycle-jack-london",
+    "name": "Bicycle Coffee",
+    "city": "Oakland",
+    "state": "CA",
+    "neighborhood": "Jack London Square",
+    "address": "377 2nd St, Suite 110",
+    "lat": 37.795186,
+    "lng": -122.27456,
+    "website": "https://www.bicyclecoffeeco.com/",
+    "source": "https://www.bicyclecoffeeco.com/pages/bicycle-coffee-locations-oakland-tokyo-cafes-and-roasteries",
+    "additionalSources": [
+      "https://www.bicyclecoffeeco.com/pages/about-bicycle-coffee-oakland-based-coffee-roaster-since-2009"
+    ],
+    "tags": [
+      "Roasts on-site",
+      "Roast profile",
+      "Espresso",
+      "Decaf"
+    ],
+    "description": "At Bicycle’s Oakland flagship you can watch the roasting when the team is at work. Its lineup spans a fruit-forward natural light roast, an espresso blend and a water-processed decaf.",
+    "highlights": [
+      "Ask about the light roast, then see if the team is roasting a fresh batch in the café."
+    ],
+    "checkedOn": "2026-12-13"
+  },
+  {
+    "id": "mother-tongue-41st",
+    "name": "Mother Tongue Coffee",
+    "city": "Oakland",
+    "state": "CA",
+    "neighborhood": "Jewelbox",
+    "address": "308 41st St",
+    "lat": 37.828701,
+    "lng": -122.256396,
+    "website": "https://mothertonguecoffee.com/",
+    "source": "https://mothertonguecoffee.com/pages/cafe-bar",
+    "additionalSources": [
+      "https://mothertonguecoffee.com/"
+    ],
+    "tags": [
+      "Single origin",
+      "Roast profile",
+      "Food"
+    ],
+    "description": "Mother Tongue pairs coffee with pastries and small plates near Temescal. Its beans have included washed coffees from Yirgacheffe and Chiapas alongside medium-light and darker blends.",
+    "highlights": [
+      "Ask what’s currently available from a single cooperative, or look for the medium-light Mugshots blend."
+    ],
+    "checkedOn": "2026-12-13"
+  },
+  {
+    "id": "1951-channing",
+    "name": "1951 Coffee Company",
+    "city": "Berkeley",
+    "state": "CA",
+    "neighborhood": "Southside",
+    "address": "2410 Channing Way",
+    "lat": 37.866592,
+    "lng": -122.260006,
+    "website": "https://1951coffee.com/",
+    "source": "https://1951coffee.com/pages/cafe",
+    "additionalSources": [
+      "https://1951coffee.com/pages/about",
+      "https://1951coffee.com/"
+    ],
+    "tags": [
+      "Single origin",
+      "Espresso",
+      "Decaf"
+    ],
+    "description": "This nonprofit provides barista training and jobs for refugees and other newcomers. Its lineup has included Cloud King espresso and decaf from Huila, Colombia.",
+    "highlights": [
+      "Ask which single origin is on the bar and whether you can try it alongside Cloud King."
+    ],
+    "checkedOn": "2026-12-13"
+  },
+  {
+    "id": "my-coffee-berkeley",
+    "name": "MY Coffee Roastery",
+    "city": "Berkeley",
+    "state": "CA",
+    "neighborhood": "Downtown",
+    "address": "2080 Martin Luther King Jr Way",
+    "lat": 37.870691,
+    "lng": -122.273165,
+    "website": "https://www.mycoffeeroastery.com/",
+    "source": "https://www.mycoffeeroastery.com/location",
+    "additionalSources": [
+      "https://www.mycoffeeroastery.com/about",
+      "https://www.mycoffeeroastery.com/menu"
+    ],
+    "tags": [
+      "Pour-over",
+      "Single origin",
+      "Espresso",
+      "Food"
+    ],
+    "description": "The team hand-sorts beans before and after small-batch roasting, then lets them rest for several days. The menu includes single-origin espresso, pour-over and an orange blossom latte.",
+    "highlights": [
+      "Try the single-origin espresso and ask how many days the beans rested after roasting."
+    ],
+    "checkedOn": "2026-12-13"
+  },
+  {
+    "id": "states-martinez",
+    "name": "States Coffee",
+    "city": "Martinez",
+    "state": "CA",
+    "neighborhood": "Downtown",
+    "address": "609 Ward St",
+    "lat": 38.016485,
+    "lng": -122.13685,
+    "website": "https://www.statescoffee.com/",
+    "source": "https://www.statescoffee.com/",
+    "tags": [
+      "Roasts on-site",
+      "Food"
+    ],
+    "description": "The Ward Street shop roasts coffee on site in downtown Martinez and offers baked goods alongside the coffee.",
+    "highlights": [
+      "Ask about the latest roast and which baked good the team would pair with it."
+    ],
+    "checkedOn": "2026-12-13"
+  },
+  {
+    "id": "coffeebar-menlo-park",
+    "name": "Coffeebar",
+    "city": "Menlo Park",
+    "state": "CA",
+    "neighborhood": "Downtown",
+    "address": "1149 Chestnut St",
+    "lat": 37.452112,
+    "lng": -122.185462,
+    "website": "https://coffeebar.com/",
+    "source": "https://coffeebar.com/locations/",
+    "additionalSources": [
+      "https://coffeebar.com/shop/"
+    ],
+    "tags": [
+      "Roast profile",
+      "Espresso",
+      "Decaf"
+    ],
+    "description": "Coffeebar’s Chestnut Street stop is in downtown Menlo Park. The roaster’s blends range from the medium-roasted Trailhead to a dark Italian roast called Giuseppe.",
+    "highlights": [
+      "Look for Zephyr espresso if you like milk chocolate and cherry notes, or ask about the Prima Donna decaf."
+    ],
+    "checkedOn": "2026-12-13"
+  },
+  {
+    "id": "flying-goat-plaza",
+    "name": "Flying Goat Coffee",
+    "city": "Healdsburg",
+    "state": "CA",
+    "neighborhood": "Healdsburg Plaza",
+    "address": "300 Center St",
+    "lat": 38.6107,
+    "lng": -122.869275,
+    "website": "https://flyinggoatcoffee.com/",
+    "source": "https://flyinggoatcoffee.com/cafes/",
+    "additionalSources": [
+      "https://flyinggoatcoffee.com/coffee/"
+    ],
+    "tags": [
+      "Single origin",
+      "Espresso"
+    ],
+    "description": "The Plaza café is one of two Flying Goat locations on Center Street. The roaster’s lineup has included coffee from Costa Rica’s Sumava and Ethiopia’s Nano Genji, as well as Espresso No. 9.",
+    "highlights": [
+      "Ask which single origin is available and how it differs from Espresso No. 9."
+    ],
+    "checkedOn": "2026-12-13"
+  },
+  {
+    "id": "napa-valley-main",
+    "name": "Napa Valley Coffee Roasting Company",
+    "city": "Napa",
+    "state": "CA",
+    "neighborhood": "Downtown",
+    "address": "710 Main St",
+    "lat": 38.297225,
+    "lng": -122.283738,
+    "website": "https://napavalleycoffee.com/",
+    "source": "https://napavalleycoffee.com/",
+    "additionalSources": [
+      "https://napavalleycoffee.com/our-story",
+      "https://napavalleycoffee.com/espresso-drinks"
+    ],
+    "tags": [
+      "Single origin",
+      "Roast profile",
+      "Espresso"
+    ],
+    "description": "Napa Valley Coffee Roasting Company started in 1985. It roasts in roughly 20-pound batches and develops distinct profiles for coffees from Indonesia, Africa and the Americas.",
+    "highlights": [
+      "Try the shakerato, made with two shots of espresso, raw sugar and cream."
+    ],
+    "checkedOn": "2026-12-13"
+  },
+  {
+    "id": "naysayer-food-city",
+    "name": "Naysayer Coffee Roasters",
+    "city": "Napa",
+    "state": "CA",
+    "neighborhood": "Food City",
+    "address": "1813 Old Sonoma Rd",
+    "lat": 38.287284,
+    "lng": -122.294757,
+    "website": "https://naysayercoffee.com/",
+    "source": "https://naysayercoffee.com/locations",
+    "additionalSources": [
+      "https://naysayercoffee.com/shop-menu"
+    ],
+    "tags": [
+      "Pour-over",
+      "Single origin"
+    ],
+    "description": "The family behind Naysayer roasts in Napa. The shop menu has featured a Colombian pour-over from El Diviso and a washed Ethiopian coffee from Halo Beriti.",
+    "highlights": [
+      "Ask for the single-origin spotlight and compare its acidity with the day’s pour-over."
+    ],
+    "checkedOn": "2026-12-13"
+  },
+  {
+    "id": "rose-park-fourth",
+    "name": "Rose Park Roasters",
+    "city": "Long Beach",
+    "state": "CA",
+    "neighborhood": "Rose Park",
+    "address": "3044 E 4th St",
+    "lat": 33.771598,
+    "lng": -118.155819,
+    "website": "https://roseparkroasters.com/",
+    "source": "https://roseparkroasters.com/pages/contact",
+    "additionalSources": [
+      "https://roseparkroasters.com/collections/coffee/products/ethiopia-banko-gotiti-copy"
+    ],
+    "tags": [
+      "Single origin",
+      "Experimental processing"
+    ],
+    "description": "The original Rose Park shop has a mural about the roasting process. Its coffees have included Banko Taratu, a washed Ethiopian lot that undergoes two fermentations.",
+    "highlights": [
+      "Ask which coffee on the bar has floral notes like the jasmine in Banko Taratu."
+    ],
+    "checkedOn": "2026-12-13"
+  },
+  {
+    "id": "recreational-long-beach",
+    "name": "Recreational Coffee",
+    "city": "Long Beach",
+    "state": "CA",
+    "neighborhood": "Downtown",
+    "address": "237 Long Beach Blvd",
+    "lat": 33.770095,
+    "lng": -118.189625,
+    "website": "https://www.recreationalcoffee.com/",
+    "source": "https://www.recreationalcoffee.com/",
+    "additionalSources": [
+      "https://www.recreationalcoffee.com/coffee-roasting"
+    ],
+    "tags": [
+      "Roasts on-site",
+      "Pour-over",
+      "Roast profile",
+      "Espresso",
+      "Food"
+    ],
+    "description": "Recreational roasts small batches in its downtown shop, aiming for sweetness and clarity. The menu lists hand-poured coffee as Slow Coffee.",
+    "highlights": [
+      "Try the Slow Coffee to taste the beans on their own, or order the Sonoratown horchata latte."
+    ],
+    "checkedOn": "2026-12-13"
+  },
+  {
+    "id": "sheldrake-second",
+    "name": "Sheldrake Coffee Roasting",
+    "city": "Long Beach",
+    "state": "CA",
+    "neighborhood": "Belmont Shore",
+    "address": "4606 E 2nd St",
+    "lat": 33.761877,
+    "lng": -118.139087,
+    "website": "https://www.sheldrakecoffeeroasting.com/",
+    "source": "https://www.sheldrakecoffeeroasting.com/pages/contact",
+    "additionalSources": [
+      "https://www.sheldrakecoffeeroasting.com/pages/about-us"
+    ],
+    "tags": [
+      "Roasts on-site",
+      "Espresso",
+      "Food"
+    ],
+    "description": "A 15-kilo Probat roaster sits at the heart of this Belmont Shore shop. Sheldrake also runs an espresso bar and a bakery on site.",
+    "highlights": [
+      "Ask what just came out of the roaster and pair an espresso with a pastry from the bakery."
+    ],
+    "checkedOn": "2026-12-13"
+  },
+  {
+    "id": "jones-raymond",
+    "name": "Jones Coffee Roasters",
+    "city": "Pasadena",
+    "state": "CA",
+    "neighborhood": "South Raymond Avenue",
+    "address": "693 S Raymond Ave",
+    "lat": 34.133729,
+    "lng": -118.149301,
+    "website": "https://www.jonescoffeeroasters.com/",
+    "source": "https://www.jonescoffeeroasters.com/pages/locations",
+    "additionalSources": [
+      "https://www.jonescoffeeroasters.com/pages/about-us",
+      "https://www.jonescoffeeroasters.com/products/pasadena-blend"
+    ],
+    "tags": [
+      "Producer sourcing",
+      "Roast profile"
+    ],
+    "description": "The Jones family traces its coffee roots to Finca Dos Marias in Guatemala. Their medium-roasted Pasadena Blend combines East African and Indonesian coffees.",
+    "highlights": [
+      "Ask if the Pasadena Blend is brewing and look for citrus peel and strawberry as it cools."
+    ],
+    "checkedOn": "2026-12-13"
+  },
+  {
+    "id": "boy-bear-green",
+    "name": "The Boy & The Bear",
+    "city": "Pasadena",
+    "state": "CA",
+    "neighborhood": "East Green Street",
+    "address": "951 E Green St",
+    "lat": 34.1447,
+    "lng": -118.130692,
+    "website": "https://theboyandthebear.com/",
+    "source": "https://theboyandthebear.com/pages/the-green-store",
+    "additionalSources": [
+      "https://theboyandthebear.com/"
+    ],
+    "tags": [
+      "Single origin",
+      "Producer sourcing"
+    ],
+    "description": "The Green Store brings the roaster’s Colombian focus to Pasadena. The team works directly with Colombian growers and features single-origin coffees.",
+    "highlights": [
+      "Ask for two coffees from different parts of Colombia and compare the fruit notes."
+    ],
+    "checkedOn": "2026-12-13"
+  },
+  {
+    "id": "jameson-brown-allen",
+    "name": "Jameson Brown Coffee Roasters",
+    "city": "Pasadena",
+    "state": "CA",
+    "neighborhood": "North Allen Avenue",
+    "address": "260 N Allen Ave",
+    "lat": 34.150583,
+    "lng": -118.112984,
+    "website": "https://www.jamesonbrown.com/",
+    "source": "https://www.jamesonbrown.com/",
+    "tags": [
+      "Roasts on-site"
+    ],
+    "description": "Jameson Brown has roasted small batches in Pasadena since 2006. The team roasts in the café five days a week.",
+    "highlights": [
+      "Ask what the team roasted this week and which batch is ready to brew."
+    ],
+    "checkedOn": "2026-12-13"
+  },
+  {
+    "id": "cafe-de-leche-pcc",
+    "name": "Café de Leche",
+    "city": "Pasadena",
+    "state": "CA",
+    "neighborhood": "Pasadena City College",
+    "address": "1570 E Colorado Blvd, Building E",
+    "lat": 34.145069,
+    "lng": -118.117479,
+    "website": "https://www.cafedeleche.net/",
+    "source": "https://www.cafedeleche.net/pasadena-city-college",
+    "additionalSources": [
+      "https://www.cafedeleche.net/"
+    ],
+    "tags": [
+      "Single origin",
+      "Producer sourcing",
+      "Roast profile"
+    ],
+    "description": "Café de Leche runs a weekday coffee stand at Pasadena City College. Its small-batch lineup has included a medium roast from Ethiopian producer Bekele Yutute.",
+    "highlights": [
+      "Find the stand at Building E and ask about a coffee with peach and tea notes."
+    ],
+    "checkedOn": "2026-12-13"
+  },
+  {
+    "id": "rosebud-colorado",
+    "name": "Rosebud Coffee",
+    "city": "Pasadena",
+    "state": "CA",
+    "neighborhood": "East Pasadena",
+    "address": "2302 E Colorado Blvd",
+    "lat": 34.145881,
+    "lng": -118.102984,
+    "website": "https://www.rosebudcoffee.com/",
+    "source": "https://www.rosebudcoffee.com/pasadena",
+    "additionalSources": [
+      "https://www.rosebudcoffee.com/story"
+    ],
+    "tags": [
+      "Roasts on-site",
+      "Roast profile",
+      "Espresso",
+      "Food"
+    ],
+    "description": "Rosebud roasts light to medium coffees in its East Pasadena café. Profits support paid job training for young people through Coffee With A Cause.",
+    "highlights": [
+      "Try an espresso on the patio and ask which roast is behind the bar."
+    ],
+    "checkedOn": "2026-12-13"
+  },
+  {
+    "id": "portola-oc-mix",
+    "name": "Portola Coffee Roasters",
+    "city": "Costa Mesa",
+    "state": "CA",
+    "neighborhood": "South Coast Collection",
+    "address": "3313 Hyland Ave, Suite B1",
+    "lat": 33.694472,
+    "lng": -117.925755,
+    "website": "https://www.portolacoffee.com/",
+    "source": "https://www.portolacoffee.com/",
+    "tags": [
+      "Roasts on-site",
+      "Experimental processing"
+    ],
+    "description": "Portola roasts inside The OC Mix at South Coast Collection. Its selection includes coffees fermented with other ingredients, a process called co-fermentation.",
+    "highlights": [
+      "Look toward the back of The OC Mix and ask how the latest co-fermented lot was processed."
+    ],
+    "checkedOn": "2026-12-13"
+  },
+  {
+    "id": "klatch-fullerton",
+    "name": "Klatch Coffee",
+    "city": "Fullerton",
+    "state": "CA",
+    "neighborhood": "South Harbor Boulevard",
+    "address": "1447 S Harbor Blvd, Suite D",
+    "lat": 33.856598,
+    "lng": -117.925948,
+    "website": "https://www.klatchcoffee.com/",
+    "source": "https://cafes.klatchcoffee.com/order/klatch-coffee-fullerton",
+    "tags": [
+      "Pour-over",
+      "Single origin",
+      "Espresso",
+      "Food"
+    ],
+    "description": "The Klatch counter inside Sprouts in Fullerton offers pour-overs from its monthly Bru Bar selection of single origins and blends.",
+    "highlights": [
+      "Ask for this month’s single-origin pour-over or try the Shakerado, a chilled oat milk cappuccino."
+    ],
+    "checkedOn": "2026-12-13"
   }
 ]

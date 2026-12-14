@@ -26,7 +26,8 @@
   --pin-fill: #b8512c;
   position: absolute; display: block; width: 34px; height: 42px;
   padding: 0; border: 0; margin: 0; background: transparent; border-radius: 50%;
-  transform: translate(-50%, -95%); pointer-events: auto; color: #fffdf6;
+  transform-origin: 50% 95%;
+  transform: translate(-50%, -95%) rotate(var(--tilt)); pointer-events: auto; color: #fffdf6;
   filter: drop-shadow(0 1.5px 1.5px rgb(69 46 28 / 34%));
 }
 .coffee-carto-pin[hidden], .coffee-carto [hidden] { display: none; }
@@ -34,6 +35,7 @@
 .coffee-carto-pin path { fill: var(--pin-fill); stroke: #fffcf4; stroke-width: 2.3px; }
 .coffee-carto-pin span {
   position: absolute; top: 9px; left: 0; width: 100%; text-align: center;
+  transform: rotate(calc(-1 * var(--tilt)));
   font: 700 12px/13px "DM Sans", Arial, sans-serif; font-variant-numeric: tabular-nums;
 }
 .coffee-carto-pin:hover, .coffee-carto-pin:focus-visible, .coffee-carto-pin[aria-pressed="true"] {
@@ -49,7 +51,7 @@
   position: absolute; top: 16px; right: 19px; display: grid; justify-items: center; gap: 1px;
   pointer-events: none; color: #4a5045; font: 700 9px/1 Arial, sans-serif; text-shadow: 0 0 3px #fff;
 }
-.coffee-carto-controls { position: absolute; right: 14px; bottom: 29px; z-index: 3; display: grid; gap: 8px; }
+.coffee-carto-controls { position: absolute; right: 14px; bottom: 23px; z-index: 3; display: flex; gap: 8px; }
 .coffee-carto-controls button {
   display: grid; place-items: center; box-sizing: border-box; width: 33px; height: 33px;
   color: #49483e; border: 1px solid rgb(100 93 72 / 26%); background: #fffdf6;
@@ -58,11 +60,12 @@
 .coffee-carto-controls button:hover:not(:disabled) { background: #f2efdf; }
 .coffee-carto-controls button:disabled { color: #aaa995; cursor: default; }
 .coffee-carto-zoom {
+  display: flex;
   overflow: hidden; border: 1px solid rgb(100 93 72 / 26%); border-radius: 6px;
   background: #fffdf6; box-shadow: 0 1px 3px rgb(61 51 32 / 11%);
 }
 .coffee-carto-zoom button { width: 31px; height: 31px; border: 0; box-shadow: none; border-radius: 0; }
-.coffee-carto-zoom button + button { border-top: 1px solid #e3dfd2; }
+.coffee-carto-zoom button + button { border-left: 1px solid #e3dfd2; }
 .coffee-carto-zoom button:focus-visible { outline-offset: -3px; }
 .coffee-carto-scale {
   position: absolute; bottom: 16px; left: 15px; display: grid; gap: 1px; justify-items: start;
