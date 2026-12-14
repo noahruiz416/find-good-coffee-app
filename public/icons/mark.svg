@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="192" viewBox="0 0 192 192">
+  <title>Good Grounds</title>
+  <path fill="#a7482d" d="M0 0h192v192H0z"/>
+  <g fill="none" stroke="#fff6e8" stroke-width="6" stroke-linecap="round">
+    <path d="M78 62c-9-9 6-12 0-22m17 24c-11-12 9-17 1-30m17 28c-8-8 7-13 2-21"/>
+    <path d="M129 83c20-7 29 8 20 21-5 7-14 12-24 13"/>
+  </g>
+  <path fill="#fff6e8" d="M45 77q0-5 5-5h78q5 0 5 5l-4 27c-3 21-17 35-38 35h-6c-21 0-34-15-37-35z"/>
+  <path fill="none" stroke="#fff6e8" stroke-width="6" stroke-linecap="round" d="M52 146c23 10 55 10 81 0"/>
+  <g transform="rotate(35 89 104)">
+    <ellipse cx="89" cy="104" rx="12" ry="18" fill="#a7482d"/>
+    <path d="M89 86c-6 13 7 20 0 36" fill="none" stroke="#fff6e8" stroke-width="3"/>
+  </g>
+</svg>
