@@ -1,5 +1,15 @@
 # Good Grounds release notes
 
+## Iteration 9 — Offline handbook bookmarks
+
+**December 14, 2026 · Draft for review**
+
+Opening any handbook chapter now sets up offline access to the whole guide. Directory links such as `docs/` and chapter bookmarks with query parameters reopen offline. The README and architecture chapter explain the first load. The ranking exercise now gives an example you can try with its single preference selector.
+
+All 18 Node tests and two Python tests passed. Chromium verified a fresh handbook visit followed by offline navigation into the app. The ranking exercise and app checks passed at 320, 390 and 1360 pixels. Local documentation links and all 145 directory records passed offline checks. External business pages were not rechecked.
+
+**Owner review.** On your phone, open `docs/?from=bookmark` over HTTPS in a fresh browser profile. Allow the download to finish, switch to airplane mode and reload. Choose **Discovery → Roast profile** and check that Heart Coffee Roasters comes first. Select **Open app** and try a city map. Physical device behavior still needs review.
+
 ## Iteration 8 — California expansion and interactive handbook
 
 **December 14, 2026 · Draft for review**

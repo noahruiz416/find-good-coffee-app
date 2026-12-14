@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>From files to an offline app · Good Grounds</title>
   <link rel="stylesheet" href="guide.css">
+  <script defer src="../register-sw.js"></script>
 
 </head>
 <body>
@@ -23,7 +24,7 @@
 <li><strong>Project.</strong> <code>map.js</code> converts latitude and longitude to Web Mercator coordinates relative to a local sheet. Each sheet pairs an SVG street drawing with JSON labels. The browser draws labels on a canvas and places selectable buttons over it.</li>
 </ol>
 <h2>Two ways to go offline</h2>
-<p><strong>Served guide.</strong> The launcher hashes the public files into <code>precache.js</code>. On localhost or HTTPS, <code>sw.js</code> installs the inventory into a versioned browser cache. After the first complete load, the guide and handbook are available offline. Close other guide tabs to let a pending update activate.</p>
+<p><strong>Served guide.</strong> The launcher hashes the public files into <code>precache.js</code>. On localhost or HTTPS, <code>sw.js</code> installs the inventory into a versioned browser cache. Open the app or any handbook chapter online first. Once installation finishes, both are available offline, including bookmarked chapters with query parameters. Close other guide tabs to let a pending update activate.</p>
 <p><strong>Portable copy.</strong> <code>tools/export-guide.py</code> embeds the app, directory, images, fonts and maps in one file. Rebuild it after a change. This standalone copy omits the handbook and service worker. A viewer with scripts disabled can still show the text directory.</p>
 <p>The service worker cache stores app files. Browser local storage separately holds bookmark IDs, saved community snapshots, taste preferences and the last manual browsing scope. Clearing site data can erase both. New hosts, browser profiles or local file paths can have separate storage.</p>
 <h2>Walk through a data change</h2>

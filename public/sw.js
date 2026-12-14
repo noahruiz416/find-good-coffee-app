@@ -29,9 +29,12 @@ self.addEventListener("fetch", (event) => {
   if (request.method !== "GET" || !request.url.startsWith(scope)) return;
   event.respondWith((async () => {
     const cache = await caches.open(cacheName);
-    const url = new URL(request.url);
-    const isHome = request.mode === "navigate" && url.pathname === new URL(scope).pathname;
-    const key = isHome ? new URL("./index.html", scope).href : request;
-    return (await cache.match(key)) || fetch(request);
+    const key = new URL(request.url);
+    if (request.mode === "navigate") {
+      // Static pages have identical content for all bookmark query strings.
+      key.search = "";
+      if (key.pathname.endsWith("/")) key.pathname += "index.html";
+    }
+    return (await cache.match(key.href)) || fetch(request);
   })());
 });

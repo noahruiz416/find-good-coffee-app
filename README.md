@@ -92,7 +92,7 @@ Open the HTTPS address in Safari on iOS (**Share → Add to Home Screen**) or Ch
 
 ## Offline and updates
 
-After a complete online load and service-worker installation, the app shell, directory, local maps, images, and fonts packaged in [public/](public/) are cached together. Community search, café websites, and directions need a connection. Check hours and availability with each business.
+Open the app or any handbook chapter online over HTTPS or localhost. Once the service worker finishes installing, the app, handbook, directory, local maps, images and fonts are cached together. Bookmarks to `/docs/` and individual chapters work offline even with query parameters. Community search, café websites, and directions need a connection. Check hours and availability with each business.
 
 The [launcher](app.py) refreshes [the offline inventory](public/precache.js) on startup. After editing the frontend or directory, rerun `--prepare-static` **before distributing the static files**, and close other app windows so the browser can activate the new release. Keep the files together when serving from a subdirectory.
 
@@ -126,4 +126,4 @@ With the server running, open a second terminal in the repository. The optional 
 uv run --no-project --with playwright python tests/browser_smoke.py
 ```
 
-Pass a different localhost or HTTPS URL as the last argument if needed. The tests start with fresh browser profiles, then switch offline to check the handbook examples, map loading, service worker caching, city selection, keyboard controls, search, filters, bookmarks and simulated location requests at three screen widths.
+Pass a different localhost or HTTPS URL as the last argument if needed. The tests first open the handbook directly and verify offline navigation into the app. They then start with fresh browser profiles, then switch offline to check the handbook examples, map loading, service worker caching, city selection, keyboard controls, search, filters, bookmarks and simulated location requests at three screen widths.
