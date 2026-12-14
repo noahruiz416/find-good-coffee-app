@@ -1,5 +1,47 @@
 # Good Grounds release notes
 
+## Iteration 8 — California expansion and interactive handbook
+
+**December 14, 2026 · Draft for review**
+
+Added 37 California cafés, 18 new cities and 18 offline street maps. The guide now covers 145 cafés in 65 cities, including 132 in California. All 108 earlier listings retain their IDs.
+
+Open **Guide notes → How we find cafés and build the guide** in the served app. Four HTML chapters explain sourcing, recommendations, interface design and offline operation. Inspect any listing’s evidence or try the recommendation algorithm without changing your settings.
+
+### Review the additions
+
+Each link opens a primary source for that location. Check the branch address and compare the highlighted drinks with the current menu. For a map check, try Davis, then switch to San Francisco and open the second page of results.
+
+| City | New cafés |
+| --- | --- |
+| Auburn | [Depoe Bay Coffee Roasters](https://depoebaycoffee.com/) |
+| Burlingame | [Equator Coffees](https://www.equatorcoffees.com/pages/burlingame) |
+| Carlsbad | [Baba Coffee](https://babacoffee.com/) |
+| Culver City | [The Boy & The Bear](https://theboyandthebear.com/pages/the-grey-store) |
+| Davis | [Mishkas Cafe](https://www.mishkascafe.com/), [Pachamama Coffee](https://pachamamacoffee.com/pages/pachamamacoffeelocations), [Temple Coffee Roasters](https://templecoffee.com/pages/davis) |
+| Encinitas | [Pannikin Coffee & Tea](https://pannikincoffeeandtea.com/pages/locations), [Philz Coffee](https://philzcoffee.com/locations/encinitas) |
+| Escondido | [Manzanita Roasting Company](https://www.thegrandescondido.org/) |
+| Folsom | [Temple Coffee Roasters](https://templecoffee.com/pages/folsom) |
+| La Mesa | [Lightbulb Coffee](https://www.lightbulbcoffee.com/), [Dark Horse Coffee Roasters](https://www.darkhorsecoffeeroasters.com/locations-3) |
+| Manhattan Beach | [Verve Coffee Roasters](https://www.vervecoffee.com/pages/locations), [Two Guns Espresso](https://twogunsespresso.com/) |
+| Menlo Park | [Andytown Coffee Roasters](https://andytownsf.com/pages/locations), [Saint Frank Coffee](https://www.saintfrankcoffee.com/pages/our-locations) |
+| Oceanside | [Better Buzz Coffee](https://betterbuzzcoffee.com/pages/oceanside-mission-ave-location) |
+| Oxnard | [Ragamuffin Coffee Roasters](https://ragamuffinroasters.com/pages/coffee-locations) |
+| Redondo Beach | [Offset Coffee](https://www.offsetcoffee.com/pages/locations) |
+| Redwood City | [Coffeebar](https://coffeebar.com/locations/) |
+| Roseville | [Bloom Coffee & Kitchen](https://www.bloomcoffee.com/), [The Fig Tree Coffee, Art, & Music Lounge](https://figtreecoffee.com/), [World Traveler Coffee Roasters](https://worldtravelercoffee.com/) |
+| San Francisco | [Abanico Coffee Roasters](https://www.abanicocoffee.com/), [Grand Coffee](https://www.grandcoffeesf.com/), [Flywheel Coffee Roasters](https://flywheelcoffee.com/), [The Mill](https://www.themillsf.com/location), [Sextant Coffee Roasters](https://sextantcoffee.com/pages/location), [Red Bay Coffee](https://www.redbaycoffee.com/pages/cafes) |
+| Santa Monica | [Café Demitasse](https://cafedemitasse.com/pages/coffee-bars), [goodboybob Coffee Roasters](https://goodboybob.com/), [10 Speed Coffee](https://www.10speedcoffee.com/santamonica), [Dogtown Coffee](https://www.dogtowncoffee.com/) |
+| Solana Beach | [Seven Seas Roasting Co.](https://sevenseasroasting.com/pages/locations) |
+| Ventura | [Beacon Coffee Company](https://beaconcoffee.com/pages/visit-us) |
+| Woodland | [Gallery Coffee Roasters](https://www.gallerycoffeeroasters.com/) |
+
+### Checks and limits
+
+- Checked 90 distinct business and source URLs across the additions and compared pins with named map points. These were online checks. Hours, seasonal drinks and daily bean selections can change.
+- Directory validation, 18 Node tests and two Python tests passed. Browser checks covered the four chapters offline at 320, 390 and 1360 pixels. The single-file app loaded all 65 cities offline at 390 pixels.
+- Before approval, try the handbook on your phone and confirm the linked sources support the tags you expect. External links require a connection.
+
 ## Iteration 7 — Search across cities and tasting notes
 
 **December 13, 2026 · Draft for review**

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How cafés make the guide · Good Grounds</title>
+  <link rel="stylesheet" href="guide.css">
+  <script type="module" src="examples.js"></script>
+</head>
+<body>
+<header><a class="brand" href="index.html"><img src="../icons/mark.svg" alt="">Good Grounds</a><a href="../index.html">Open app ↗</a></header>
+<nav aria-label="Handbook chapters">
+  <a href="index.html" aria-current="page">01 · Sourcing</a> <a href="discovery.html">02 · Discovery</a> <a href="design.html">03 · Design</a> <a href="architecture.html">04 · Architecture</a>
+</nav>
+<main>
+  <div class="hero"><div><small>Field notes / Sourcing</small><h1>How cafés make the guide</h1></div><img src="../images/atlas-cup.webp" alt=""></div>
+<p class="lead">A map can tell you where a coffee shop is. To tell you what makes it worth a visit, we need the café’s own account of the beans, the roast or the brew.</p>
+<h2>Follow one café from lead to listing</h2>
+<p>Take <a href="https://templecoffee.com/pages/k-street">Temple’s K Street café</a> in Sacramento. A search for the brand turns up several branches. The guide needs evidence for the exact counter you’ll visit.</p>
+<ol>
+<li><strong>Find a lead.</strong> For the California expansion, research agents worked by region, checking business sites and named café points in OpenFreeMap’s snapshot of OpenStreetMap. A lead is a candidate for review.</li>
+<li><strong>Match the branch.</strong> Temple lists 2200 K Street. The named point at <a href="https://www.openstreetmap.org/?mlat=38.574718&amp;mlon=-121.477579#map=18/38.574718/-121.477579">38.574718, −121.477579</a> places it near 22nd and K. A common brand name alone could put you on the wrong side of town.</li>
+<li><strong>Read the menu.</strong> K Street lists pour-over, a single-origin espresso option and decaf. Those support the tags below. A roaster selling a bag online can tell us about sourcing, but it cannot guarantee that bag is on this morning’s bar.</li>
+<li><strong>Write a useful tip.</strong> Asking which beans are on espresso and pour-over gives you a way to compare them. The recommendation is editorial advice. The linked menu is the evidence.</li>
+<li><strong>Record the check.</strong> Keep the ID <code>temple-k</code> stable so existing bookmarks survive corrections. Save links, the date reviewed and the map point in <a href="../data/cafes.json">cafes.json</a>.</li>
+</ol>
+<article><h3>Inspect a real listing</h3>
+<div id="picker" hidden><label for="record">Choose a café</label><select id="record"></select></div>
+<div id="evidence" aria-live="polite">
+<p>Temple Coffee Roasters · 2200 K St, Sacramento</p>
+<span class="tag signal">Pour-over</span><span class="tag signal">Single origin</span><span class="tag">Espresso</span><span class="tag">Decaf</span>
+<p>Checked December 12, 2026 · <a href="https://templecoffee.com/pages/k-street">Location and menu</a></p>
+</div></article>
+<h2>What keeps a café out?</h2>
+<p>If a pin and an address disagree, investigate a move, a second branch or an old map label before importing it. When the evidence is thin, omit the claim. For example, Ernest Coffee in Palm Springs has espresso and food recorded. It remains visible unless you require a specialty signal.</p>
+<p>The validator catches duplicate IDs, repeated addresses in the same city, unknown tags, malformed links and dates, and points outside the local map. It cannot prove a business is open. A review reminder appears after 90 days or if a date is in the future. The record stays available.</p>
+<h2>What happens when you search online?</h2>
+<p>The bundled guide is an editorial snapshot. It only changes with a release. <strong>Search OpenStreetMap</strong> separately asks Overpass for nearby named cafés. Community tags can supply clues, such as <code>coffee:pour_over=yes</code>. Star ratings and words like “specialty” in a name never qualify.</p>
+<p>The app drops repeated map IDs and checks for matching normalized names or addresses within 0.08 miles. Two counters in one building may need human review. Saving a community result keeps a local copy in your browser. It never publishes a new guide entry.</p>
+<aside>Map data comes from <a href="https://openfreemap.org/">OpenFreeMap</a>, <a href="https://openmaptiles.org/">OpenMapTiles</a> and <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a> under the ODbL. Links to businesses and live maps require a connection.</aside>
+</main>
+<footer><span>Good Grounds · 1 of 4</span><a href="discovery.html">02 · Discovery</a></footer>
+</body>
+</html>

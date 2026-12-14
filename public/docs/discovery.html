@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Why this café came first · Good Grounds</title>
+  <link rel="stylesheet" href="guide.css">
+  <script type="module" src="examples.js"></script>
+</head>
+<body>
+<header><a class="brand" href="index.html"><img src="../icons/mark.svg" alt="">Good Grounds</a><a href="../index.html">Open app ↗</a></header>
+<nav aria-label="Handbook chapters">
+  <a href="index.html">01 · Sourcing</a> <a href="discovery.html" aria-current="page">02 · Discovery</a> <a href="design.html">03 · Design</a> <a href="architecture.html">04 · Architecture</a>
+</nav>
+<main>
+  <div class="hero"><div><small>Field notes / Discovery</small><h1>Why this café came first</h1></div><img src="../images/atlas-cup.webp" alt=""></div>
+<p class="lead">Search decides which cafés qualify. Sorting decides which of those you see first. You can change one without changing the other.</p>
+<h2>From a question to a shortlist</h2>
+<p>Try <strong>pandan San Jose</strong> in All cities. “Pandan” appears in Academic Coffee’s description and “San Jose” comes from its city. The words can appear in any order. The guide also looks in names, addresses, neighborhoods, tags and recommendations. It folds accents and treats pour-over, pour over and pourover alike.</p>
+<p>Choose a city to narrow the search. Add two filters and a café must satisfy both. A search for the word “espresso” can match a tasting tip, while the Espresso filter requires an explicit tag. The app sorts the full set before splitting it into pages of twelve.</p>
+<article><h3>Try the ranking</h3>
+<p>Compare Portland cafés with the same <strong>For you</strong> function used in the app. This exercise leaves your real preferences, bookmarks and location alone.</p>
+<div id="demo" hidden>
+<label for="taste">Preferred tag</label><select id="taste"><option>Pour-over</option><option>Roast profile</option><option>Food</option><option>Decaf</option></select>
+<label><input type="checkbox" id="bookmark"> Also save Coava in this example</label>
+<ol id="ranking" aria-live="polite"></ol>
+</div>
+<p>For example, choosing Pour-over and Single origin together puts Coava first in Portland because it matches both. Preferences can promote a match without hiding the other cafés.</p>
+</article>
+<h2>How ties are settled</h2>
+<ol>
+<li>Count the tags matching <strong>My taste</strong>. Each matching preference counts once.</li>
+<li>Compare remaining specialty tags with those of other saved cafés. A café cannot recommend itself. A shared signal counts once, even if several bookmarks have it.</li>
+<li>Prefer a café with any specialty signal over one with none. Extra signals alone do not earn extra points here.</li>
+<li>When a location is available, prefer the closer café. If everything ties, keep the original guide order.</li>
+</ol>
+<p><strong>Nearest first</strong> skips taste ranking. Distance is measured in a straight line, so a bridge or a blocked street can change the actual trip.</p>
+<h2>What leaves your device?</h2>
+<p><strong>Find coffee near me</strong> asks your browser for permission and compares the location in memory with guide entries and available community listings within two miles. The guide saves your manual city choice separately.</p>
+<p>Only when you request an online search does the app send coordinates rounded to two decimal places to <a href="https://overpass-api.de/">Overpass</a>. Rounding still discloses your approximate area. The request adds 800 meters to cover rounding error, then the browser checks the exact two-mile radius. A timeout keeps the local results available.</p>
+</main>
+<footer><span>Good Grounds · 2 of 4</span><a href="design.html">03 · Design</a></footer>
+</body>
+</html>

@@ -459,6 +459,7 @@ function start() {
 
   byId("guide-button").onclick = () => openPanel("Guide notes", `
     <p>Choose All cities to search the whole guide. Combine places, flavors and brewing methods, like “pandan San Jose” or “Sacramento pour over”. Pick one city to see the map. The guide remembers your last city or region on this device.</p>
+    ${byId("guide-assets") ? "" : '<p><a class="text-button" href="./docs/index.html">How we find cafés and build the guide →</a></p>'}
     <h3>What counts as specialty?</h3>
     <p>Green tags highlight practices such as sourcing from producers, offering single origins or roasting on site. These clues come from guide notes or community listings. They don’t certify quality. Star ratings play no part.</p>
     <h3>Before you go</h3>

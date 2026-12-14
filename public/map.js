@@ -6,6 +6,8 @@ const eastBay = { state: "CA", slug: "east-bay", origin: [1312, 3163], size: [15
 const southBay = { state: "CA", slug: "south-bay", origin: [1319, 3178], size: [2560, 2048], center: [37.316, -121.928] };
 const peninsula = { state: "CA", slug: "palo-alto", origin: [1315, 3175], size: [1024, 1024], center: [37.444, -122.163] };
 const bayAreaMaps = {
+  "Redwood City": { state: "CA", slug: "redwood-city", origin: [1314, 3174], size: [1024, 1024], center: [37.48674, -122.22671] },
+  "Burlingame": { state: "CA", slug: "burlingame", origin: [1311, 3171], size: [1024, 1024], center: [37.58991, -122.33607] },
   "Martinez": { state: "CA", slug: "martinez", origin: [1316, 3158], size: [1024, 1024], center: [38.01649, -122.13685] },
   "Napa": { state: "CA", slug: "napa", origin: [1312, 3150], size: [1024, 1536], center: [38.29225, -122.28925] },
   "San Francisco": { state: "CA", slug: "san-francisco", origin: [1308, 3164], size: [2560, 2560], center: [37.773, -122.427] },
@@ -21,6 +23,22 @@ const bayAreaMaps = {
 };
 const cities = {
   ...bayAreaMaps,
+  "Auburn": { state: "CA", slug: "auburn", origin: [1340, 3133], size: [1024, 1024], center: [38.90098, -121.06887] },
+  "Culver City": { state: "CA", slug: "culver-city", origin: [1400, 3272], size: [1024, 1024], center: [33.99661, -118.43509] },
+  "Davis": { state: "CA", slug: "davis", origin: [1325, 3143], size: [1024, 1024], center: [38.54381, -121.73954] },
+  "Encinitas": { state: "CA", slug: "encinitas", origin: [1426, 3297], size: [1024, 1536], center: [33.04836, -117.29635] },
+  "Escondido": { state: "CA", slug: "escondido", origin: [1431, 3295], size: [1024, 1024], center: [33.12297, -117.07852] },
+  "Folsom": { state: "CA", slug: "folsom", origin: [1339, 3140], size: [1024, 1024], center: [38.65473, -121.12117] },
+  "La Mesa": { state: "CA", slug: "la-mesa", origin: [1432, 3305], size: [1024, 1024], center: [32.76109, -117.01838] },
+  "Manhattan Beach": { state: "CA", slug: "manhattan-beach", origin: [1401, 3275], size: [1024, 1024], center: [33.8867, -118.40456] },
+  "Oceanside": { state: "CA", slug: "oceanside", origin: [1424, 3293], size: [1024, 1024], center: [33.19874, -117.3754] },
+  "Oxnard": { state: "CA", slug: "oxnard", origin: [1383, 3265], size: [1024, 1024], center: [34.24054, -119.17702] },
+  "Redondo Beach": { state: "CA", slug: "redondo-beach", origin: [1401, 3276], size: [1024, 1024], center: [33.81692, -118.38617] },
+  "Roseville": { state: "CA", slug: "roseville", origin: [1335, 3136], size: [1536, 1536], center: [38.75858, -121.26838] },
+  "Santa Monica": { state: "CA", slug: "santa-monica", origin: [1398, 3271], size: [1536, 1024], center: [34.02068, -118.48616] },
+  "Solana Beach": { state: "CA", slug: "solana-beach", origin: [1426, 3299], size: [1024, 1024], center: [32.98929, -117.26976] },
+  "Ventura": { state: "CA", slug: "ventura", origin: [1382, 3265], size: [1024, 1024], center: [34.24422, -119.20985] },
+  "Woodland": { state: "CA", slug: "woodland", origin: [1324, 3139], size: [1024, 1024], center: [38.67697, -121.7733] },
   "Costa Mesa": { state: "CA", slug: "costa-mesa", origin: [1412, 3280], size: [1024, 1024], center: [33.69447, -117.92575] },
   "Fullerton": { state: "CA", slug: "fullerton", origin: [1412, 3275], size: [1024, 1024], center: [33.8566, -117.92595] },
   "Long Beach": { state: "CA", slug: "long-beach", origin: [1406, 3278], size: [1536, 1024], center: [33.76786, -118.16151] },

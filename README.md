@@ -2,9 +2,18 @@
 
 A desktop and mobile field guide to specialty coffee. Browse cafés across California and in Portland and New York, then save places you want to visit. Café entries link to the business, so you can check current hours and offerings before a trip.
 
-The [directory](public/data/cafes.json) covers **108 cafés in 47 cities**. California accounts for 95 locations in 45 cities, including 27 in the Bay Area. Portland has eight and New York has five.
+The [directory](public/data/cafes.json) covers **145 cafés in 65 cities**. California accounts for 132 locations in 63 cities, including 37 in the Bay Area. Portland has eight and New York has five.
 
 See [release notes](RELEASE_NOTES.md) for changes, test results, and review checklists.
+
+## Read the illustrated handbook
+
+[Start the app](#run-on-desktop), then open **Guide notes → How we find cafés and build the guide** or visit [the local handbook](http://127.0.0.1:8765/docs/index.html). The chapters work offline after the app finishes caching. The single-file app export covers the café directory and maps only.
+
+1. [How cafés make the guide](public/docs/index.html) follows Temple at 2200 K Street from a map pin to a published listing. Select any branch to inspect its sources, tags and review date.
+2. [Why this café came first](public/docs/discovery.html) lets you try the app’s recommendation code without changing your preferences.
+3. [Designing for a quick decision](public/docs/design.html) explains the interface and how it adapts to small screens.
+4. [From files to an offline app](public/docs/architecture.html) traces the data through the code and explains how to test an update.
 
 ## Find a café
 
@@ -91,7 +100,7 @@ The [launcher](app.py) refreshes [the offline inventory](public/precache.js) on 
 
 The guide reads [cafes.json](public/data/cafes.json). Keep each location’s `id` stable so bookmarks survive changes. Check the address, pin, tags, and recommendations against the business’s own sources before changing `checkedOn`. Use a calendar date in `YYYY-MM-DD` format. The app flags entries after 90 days and dates in the future.
 
-The California additions in iterations 4, 6 and 7 use café points and street maps from [OpenFreeMap](https://openfreemap.org/) planet snapshot `20261122_124456_pt`, using [OpenMapTiles](https://openmaptiles.org/) and © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) under the [ODbL](https://opendatacommons.org/licenses/odbl/1-0/). Pins are rounded to six decimal places from the zoom 14 place data. The street maps use zoom 13. The 43 street maps include shared coverage for Oakland and Berkeley, Menlo Park and Palo Alto, and the group of San Jose, Santa Clara and Campbell. Map coverage checks only confirm that a point fits on its map. The café’s address determines the city.
+The California additions in iterations 4, 6, 7 and 8 use café points and street maps from [OpenFreeMap](https://openfreemap.org/) planet snapshot `20261122_124456_pt`, using [OpenMapTiles](https://openmaptiles.org/) and © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) under the [ODbL](https://opendatacommons.org/licenses/odbl/1-0/). Pins are rounded to six decimal places from the zoom 14 place data. The street maps use zoom 13. The 61 street maps include shared coverage for Oakland and Berkeley, Menlo Park and Palo Alto, and the group of San Jose, Santa Clara and Campbell. Map coverage checks only confirm that a point fits on its map. The café’s address determines the city.
 
 To review edits, make a copy of the full directory outside `public/`. Run these optional checks with Node.js 22.12 or newer. They use built-in modules and work offline.
 
@@ -117,4 +126,4 @@ With the server running, open a second terminal in the repository. The optional 
 uv run --no-project --with playwright python tests/browser_smoke.py
 ```
 
-Pass a different localhost or HTTPS URL as the last argument if needed. The tests start with fresh browser profiles, then switch offline to check map loading, service worker caching, city selection, keyboard controls, search, filters, bookmarks and simulated location requests at three screen widths.
+Pass a different localhost or HTTPS URL as the last argument if needed. The tests start with fresh browser profiles, then switch offline to check the handbook examples, map loading, service worker caching, city selection, keyboard controls, search, filters, bookmarks and simulated location requests at three screen widths.

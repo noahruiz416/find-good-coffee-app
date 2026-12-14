@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Designing for a quick decision · Good Grounds</title>
+  <link rel="stylesheet" href="guide.css">
+
+</head>
+<body>
+<header><a class="brand" href="index.html"><img src="../icons/mark.svg" alt="">Good Grounds</a><a href="../index.html">Open app ↗</a></header>
+<nav aria-label="Handbook chapters">
+  <a href="index.html">01 · Sourcing</a> <a href="discovery.html">02 · Discovery</a> <a href="design.html" aria-current="page">03 · Design</a> <a href="architecture.html">04 · Architecture</a>
+</nav>
+<main>
+  <div class="hero"><div><small>Field notes / Design</small><h1>Designing for a quick decision</h1></div><img src="../images/atlas-cup.webp" alt=""></div>
+<p class="lead">Start with a decision a person can make while standing on a sidewalk. Where can I get the kind of coffee I want, and what should I ask for?</p>
+<h2>Read the card in order</h2>
+<article><small>04 · Sacramento</small><h3>Camellia Coffee Roasters</h3>
+<p>R Street Corridor · 1200 R St, Suite 130</p>
+<p>The café and roastery share a space. The menu includes horchata cold brew and breakfast sandwiches.</p>
+<span class="tag signal">Roasts on-site</span><span class="tag">Espresso</span><span class="tag">Food</span>
+</article>
+<p>This illustrated example starts with identity and location. The short note explains why you might stop. In the app, the matching pin number connects the card to the street map. The number follows the visible order, so it can change when you sort. The permanent ID behind the bookmark stays the same.</p>
+<h2>What green means</h2>
+<p>The green labels identify documented coffee practices. The wording carries the meaning, so you can read the tags without distinguishing the colors.</p>
+<ul>
+<li><strong>At the bar</strong> · Pour-over, Coffee flights and Multi-roaster describe preparation or the breadth of the selection.</li>
+<li><strong>At origin</strong> · Single origin, Producer sourcing, Seasonal sourcing and Experimental processing describe the coffees and how they are sourced or processed.</li>
+<li><strong>At the roaster</strong> · Roasts on-site and Roast profile distinguish where roasting happens from how the team develops flavor.</li>
+</ul>
+<p>Neutral labels cover Espresso, Decaf and Food. They can still influence your personal recommendations. No badge certifies cup quality.</p>
+<h2>One guide, two layouts</h2>
+<p>On a wide screen a local map sits beside the list. On a phone it starts collapsed so the search controls and first café are within reach. A statewide list may span hundreds of miles. Choose one city to get a legible street map.</p>
+<aside><strong>Try it with a keyboard.</strong> Press <kbd>/</kbd> to focus search. Open the city picker, type Pasadena and press Enter. Open a café, press Escape, then save it. The focus should stay on that café even if a personalized list changes order.</aside>
+<h2>Where to change the design</h2>
+<p>The page structure is in <code>public/index.html</code>. The palette, local DM Sans and DM Serif Text fonts, and responsive rules live in <code>styles.css</code>. The icons come from <code>icons.js</code>. The card and detail templates in <code>app.js</code> read the same record, so one address correction updates both.</p>
+</main>
+<footer><span>Good Grounds · 3 of 4</span><a href="architecture.html">04 · Architecture</a></footer>
+</body>
+</html>

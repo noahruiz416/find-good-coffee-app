@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>From files to an offline app · Good Grounds</title>
+  <link rel="stylesheet" href="guide.css">
+
+</head>
+<body>
+<header><a class="brand" href="index.html"><img src="../icons/mark.svg" alt="">Good Grounds</a><a href="../index.html">Open app ↗</a></header>
+<nav aria-label="Handbook chapters">
+  <a href="index.html">01 · Sourcing</a> <a href="discovery.html">02 · Discovery</a> <a href="design.html">03 · Design</a> <a href="architecture.html" aria-current="page">04 · Architecture</a>
+</nav>
+<main>
+  <div class="hero"><div><small>Field notes / Architecture</small><h1>From files to an offline app</h1></div><img src="../images/atlas-cup.webp" alt=""></div>
+<p class="lead">Good Grounds is a static website. Python can serve it and build its offline inventory. Your browser handles search, ranking, maps and saves.</p>
+<h2>Trace a request</h2>
+<ol>
+<li><strong>Load.</strong> <code>index.html</code> loads <code>app.js</code>. The asset resolver in <code>assets.js</code> points to local resources or data embedded in a portable export.</li>
+<li><strong>Validate.</strong> <code>directory.js</code> reads the records supplied by the app, checks them and separates invalid rows. The browser can show valid rows with a warning. The command-line checker fails the batch if any row is invalid.</li>
+<li><strong>Find.</strong> <code>app.js</code> chooses the guide, nearby listings or bookmarks. <code>searchCafes</code> in <code>discovery.js</code> applies the text, scope, filters and sort. The renderer uses the resulting page for both cards and pins.</li>
+<li><strong>Project.</strong> <code>map.js</code> converts latitude and longitude to Web Mercator coordinates relative to a local sheet. Each sheet pairs an SVG street drawing with JSON labels. The browser draws labels on a canvas and places selectable buttons over it.</li>
+</ol>
+<h2>Two ways to go offline</h2>
+<p><strong>Served guide.</strong> The launcher hashes the public files into <code>precache.js</code>. On localhost or HTTPS, <code>sw.js</code> installs the inventory into a versioned browser cache. After the first complete load, the guide and handbook are available offline. Close other guide tabs to let a pending update activate.</p>
+<p><strong>Portable copy.</strong> <code>tools/export-guide.py</code> embeds the app, directory, images, fonts and maps in one file. Rebuild it after a change. This standalone copy omits the handbook and service worker. A viewer with scripts disabled can still show the text directory.</p>
+<p>The service worker cache stores app files. Browser local storage separately holds bookmark IDs, saved community snapshots, taste preferences and the last manual browsing scope. Clearing site data can erase both. New hosts, browser profiles or local file paths can have separate storage.</p>
+<h2>Walk through a data change</h2>
+<p>From the repository root, copy the complete directory to a draft outside <code>public/</code>. Edit one entry and run the comparison. Python 3.11+ and Node.js 22.12+ support these checks.</p>
+<pre>cp public/data/cafes.json draft.json
+node tools/check-data.mjs draft.json</pre>
+<p>Check the printed field changes. Preserve existing IDs. A new city needs a matching map configuration and assets under <code>public/maps/</code>. After reviewing the draft, transfer the approved edits into the directory and run the checks below.</p>
+<pre>node tools/check-data.mjs
+node --test
+python3 -m unittest discover -s tests
+python3 app.py --prepare-static
+python3 app.py --no-open</pre>
+<p>Visit <code>http://127.0.0.1:8765/</code>. Check the new pin, tags, sources and saved state. Reload offline. Record the checks and anything still uncertain in <code>RELEASE_NOTES.md</code>.</p>
+<p>To gather candidates from a saved map export, run the command below. It prints suggestions without writing the directory. Omitting the last argument makes a live request.</p>
+<pre>node tools/discover.mjs 38.5747 -121.4776 overpass.json</pre>
+<p><a href="https://github.com/noahruiz416/find-good-coffee-app/tree/develop">Browse the source and setup instructions on GitHub</a></p>
+</main>
+<footer><span>Good Grounds · 4 of 4</span><a href="index.html">01 · Sourcing</a></footer>
+</body>
+</html>
