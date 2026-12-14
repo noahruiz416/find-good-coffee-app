@@ -7,6 +7,7 @@ export const specialtyTags = {
 };
 export const tagIcons = { ...specialtyTags, Espresso: "cup", Decaf: "leaf", Food: "food" };
 export const isSignal = tag => Object.hasOwn(specialtyTags, tag);
+export const branchLabel = cafe => [cafe.name, cafe.address].filter(Boolean).join(" · ");
 export const sources = cafe => [cafe.source, ...(cafe.additionalSources ?? [])];
 
 export function validLink(value) {

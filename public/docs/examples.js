@@ -1,5 +1,5 @@
 // These exercises use guide data only. They never read or write personal settings.
-import { checkDirectory, isSignal, sources } from "../directory.js";
+import { branchLabel, checkDirectory, isSignal, sources } from "../directory.js";
 import { recommend } from "../discovery.js";
 
 const byId = id => document.getElementById(id);
@@ -12,7 +12,7 @@ function element(tag, text) {
 function inspector(cafes) {
   const select = byId("record");
   for (const cafe of cafes.sort((a, b) => a.city.localeCompare(b.city) || a.name.localeCompare(b.name))) {
-    select.add(new Option(cafe.city + " · " + cafe.name, cafe.id));
+    select.add(new Option(cafe.city + " · " + branchLabel(cafe), cafe.id));
   }
   function display() {
     const cafe = cafes.find(c => c.id === select.value);

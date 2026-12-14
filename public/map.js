@@ -1,3 +1,4 @@
+import { branchLabel } from "./directory.js";
 import { metersPerPixel, project, resolveCity, sheetFor } from "./geography.js";
 import { localAsset } from "./assets.js";
 
@@ -285,8 +286,8 @@ export function createMap(container, { onSelect } = {}) {
         markerNodes.set(place.id, pin);
       }
       pin.lastElementChild.textContent = place.mapNumber ?? index + 1;
-      pin.setAttribute("aria-label", place.name);
-      pin.title = place.name;
+      pin.title = branchLabel(place);
+      pin.setAttribute("aria-label", pin.title);
     });
     // Lay out pins from north to south, independent of directory sort order.
     activePlaces.sort((a, b) => a.point[1] - b.point[1]);

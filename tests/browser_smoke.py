@@ -53,6 +53,8 @@ def check_guide(browser, url, width):
     find("#guide-button").click()
     find('a[href="./docs/index.html"]').click()
     expect(find("#record")).to_be_visible()
+    labels = find("#record option").all_text_contents()
+    assert len(labels) == len(set(labels)), "Branch choices must be distinguishable"
     find("#record").select_option("academic-second")
     expect(find("#evidence")).to_contain_text("pandan")
     find('nav a[href="discovery.html"]').click()

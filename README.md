@@ -1,9 +1,9 @@
 # Good Grounds
 
-A desktop and mobile field guide to specialty coffee. Browse cafés across California and in Portland and New York, then save places you want to visit. Café entries link to the business, so you can check current hours and offerings before a trip.
+A desktop and mobile field guide to specialty coffee. Browse cafés across the United States, from Seattle to Miami, then save places you want to visit. Café entries link to the business, so you can check current hours and offerings before a trip.
 
 <!-- garden:coverage -->
-The [directory](public/data/cafes.json) covers **145 cafés in 65 cities** with 61 offline street maps. California accounts for 132 locations in 63 cities, including 37 in the Bay Area.
+The [directory](public/data/cafes.json) covers **194 cafés in 82 cities** with 78 offline street maps. California accounts for 132 locations in 63 cities, including 37 in the Bay Area.
 <!-- /garden:coverage -->
 
 See [release notes](RELEASE_NOTES.md) for changes, test results, and review checklists.
@@ -102,7 +102,7 @@ The [launcher](app.py) refreshes [the offline inventory](public/precache.js) on 
 
 The guide reads [cafes.json](public/data/cafes.json). Keep each location’s `id` stable so bookmarks survive changes. Check the address, pin, tags, and recommendations against the business’s own sources before changing `checkedOn`. Use a calendar date in `YYYY-MM-DD` format. The app flags entries after 90 days and dates in the future.
 
-The California additions in iterations 4, 6, 7 and 8 use café points and street maps from [OpenFreeMap](https://openfreemap.org/) planet snapshot `20261122_124456_pt`, using [OpenMapTiles](https://openmaptiles.org/) and © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) under the [ODbL](https://opendatacommons.org/licenses/odbl/1-0/). Pins are rounded to six decimal places from the zoom 14 place data. The street maps use zoom 13. The street maps include shared coverage for Oakland and Berkeley, Menlo Park and Palo Alto, and the group of San Jose, Santa Clara and Campbell. Map coverage checks only confirm that a point fits on its map. The café’s address determines the city.
+The additions in iterations 4, 6, 7, 8 and 11 use café points and street maps from [OpenFreeMap](https://openfreemap.org/) planet snapshot `20261122_124456_pt`, using [OpenMapTiles](https://openmaptiles.org/) and © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) under the [ODbL](https://opendatacommons.org/licenses/odbl/1-0/). Pins are rounded to six decimal places from the zoom 14 place data. The street maps use zoom 13. The street maps include shared coverage for Oakland and Berkeley, Menlo Park and Palo Alto, and the group of San Jose, Santa Clara and Campbell. Map coverage checks only confirm that a point fits on its map. The café’s address determines the city.
 
 To review edits, make a copy of the full directory outside `public/`. Run these optional checks with Node.js 22.12 or newer. They use built-in modules and work offline.
 

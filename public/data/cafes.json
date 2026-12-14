@@ -3479,5 +3479,1142 @@
       "After a game, try the nitro cold brew with a splash of the house vanilla bean syrup."
     ],
     "checkedOn": "2026-12-14"
+  },
+  {
+    "id": "vita-pike",
+    "name": "Caffe Vita",
+    "city": "Seattle",
+    "state": "WA",
+    "neighborhood": "Capitol Hill",
+    "address": "1005 E Pike St",
+    "lat": 47.613866,
+    "lng": -122.319052,
+    "website": "https://www.caffevita.com/pages/locations",
+    "source": "https://www.caffevita.com/pages/locations",
+    "additionalSources": [
+      "https://www.caffevita.com/collections/single-origin"
+    ],
+    "tags": [
+      "Roasts on-site",
+      "Single origin",
+      "Espresso"
+    ],
+    "description": "Vita’s flagship café shares its space with vintage Probat roasters on East Pike.",
+    "highlights": [
+      "Ask whether the roasters are running and which single origin is freshest."
+    ],
+    "checkedOn": "2026-12-14"
+  },
+  {
+    "id": "vivace-brix",
+    "name": "Espresso Vivace",
+    "city": "Seattle",
+    "state": "WA",
+    "neighborhood": "Capitol Hill",
+    "address": "532 Broadway Ave E",
+    "lat": 47.623799,
+    "lng": -122.320742,
+    "website": "https://espressovivace.com/retail/brix/",
+    "source": "https://espressovivace.com/retail/brix/",
+    "additionalSources": [
+      "https://espressovivace.com/our-coffee/single-origin/"
+    ],
+    "tags": [
+      "Espresso",
+      "Single origin"
+    ],
+    "description": "Brix is Vivace’s flagship espresso bar on Broadway. The roaster also runs a weekly single-origin club.",
+    "highlights": [
+      "Start with a straight espresso and ask how the club coffee differs from the house blend."
+    ],
+    "checkedOn": "2026-12-14"
+  },
+  {
+    "id": "vivace-alley-24",
+    "name": "Espresso Vivace",
+    "city": "Seattle",
+    "state": "WA",
+    "neighborhood": "South Lake Union",
+    "address": "227 Yale Ave N",
+    "lat": 47.620111,
+    "lng": -122.330607,
+    "website": "https://espressovivace.com/retail/alley-24/",
+    "source": "https://espressovivace.com/retail/alley-24/",
+    "additionalSources": [
+      "https://espressovivace.com/our-coffee/single-origin/"
+    ],
+    "tags": [
+      "Espresso",
+      "Single origin"
+    ],
+    "description": "Vivace’s Alley 24 bar brings its espresso program to Yale Avenue. Its single-origin beans follow a separate release schedule.",
+    "highlights": [
+      "Try a short milk drink and ask which beans are available to take home."
+    ],
+    "checkedOn": "2026-12-14"
+  },
+  {
+    "id": "intelligentsia-broadway",
+    "name": "Intelligentsia Coffee",
+    "city": "Chicago",
+    "state": "IL",
+    "neighborhood": "Lakeview",
+    "address": "3123 N Broadway",
+    "lat": 41.938257,
+    "lng": -87.644184,
+    "website": "https://www.intelligentsia.com/pages/broadway-coffeebar",
+    "source": "https://www.intelligentsia.com/pages/broadway-coffeebar",
+    "additionalSources": [
+      "https://www.intelligentsia.com/pages/our-story"
+    ],
+    "tags": [
+      "Single origin"
+    ],
+    "description": "Intelligentsia got its start in Lakeview in 1995. The roaster now offers a rotating selection of single origins alongside its blends.",
+    "highlights": [
+      "Ask how a current single origin compares with the blend that regulars order."
+    ],
+    "checkedOn": "2026-12-14"
+  },
+  {
+    "id": "intelligentsia-monadnock",
+    "name": "Intelligentsia Coffee",
+    "city": "Chicago",
+    "state": "IL",
+    "neighborhood": "The Loop",
+    "address": "53 W Jackson Blvd",
+    "lat": 41.878041,
+    "lng": -87.629635,
+    "website": "https://www.intelligentsia.com/pages/monadnock-coffeebar",
+    "source": "https://www.intelligentsia.com/pages/monadnock-coffeebar",
+    "additionalSources": [
+      "https://www.intelligentsia.com/pages/our-story"
+    ],
+    "tags": [
+      "Single origin"
+    ],
+    "description": "The Monadnock coffeebar sits on Jackson Boulevard in the South Loop. Intelligentsia rotates its single-origin coffees throughout the year.",
+    "highlights": [
+      "Ask which of the current releases works well as a black coffee."
+    ],
+    "checkedOn": "2026-12-14"
+  },
+  {
+    "id": "intelligentsia-millennium",
+    "name": "Intelligentsia Coffee",
+    "city": "Chicago",
+    "state": "IL",
+    "neighborhood": "The Loop",
+    "address": "53 E Randolph St",
+    "lat": 41.884355,
+    "lng": -87.625864,
+    "website": "https://www.intelligentsia.com/pages/millennium-park-coffeebar",
+    "source": "https://www.intelligentsia.com/pages/millennium-park-coffeebar",
+    "additionalSources": [
+      "https://www.intelligentsia.com/pages/our-story"
+    ],
+    "tags": [
+      "Single origin"
+    ],
+    "description": "The Millennium Park coffeebar is the Randolph Street stop for Chicago roaster Intelligentsia. Its range includes blends and rotating single origins.",
+    "highlights": [
+      "Pick a bag by tasting notes and ask how the bar team would brew it."
+    ],
+    "checkedOn": "2026-12-14"
+  },
+  {
+    "id": "colombe-randolph",
+    "name": "La Colombe",
+    "city": "Chicago",
+    "state": "IL",
+    "neighborhood": "West Loop",
+    "address": "955 W Randolph St",
+    "lat": 41.88408,
+    "lng": -87.651908,
+    "website": "https://www.lacolombe.com/pages/cafes",
+    "source": "https://www.lacolombe.com/pages/cafes",
+    "tags": [
+      "Pour-over",
+      "Single origin",
+      "Espresso",
+      "Decaf"
+    ],
+    "description": "The Randolph Street café is part of La Colombe’s Chicago lineup. Its café menu spans hand pours, draft drinks and decaf espresso.",
+    "highlights": [
+      "Check the current pour-over selection before ordering a draft latte."
+    ],
+    "checkedOn": "2026-12-14"
+  },
+  {
+    "id": "colombe-damen",
+    "name": "La Colombe",
+    "city": "Chicago",
+    "state": "IL",
+    "neighborhood": "Wicker Park",
+    "address": "1552 N Damen Ave",
+    "lat": 41.909739,
+    "lng": -87.67769,
+    "website": "https://www.lacolombe.com/pages/cafes",
+    "source": "https://www.lacolombe.com/pages/cafes",
+    "tags": [
+      "Pour-over",
+      "Single origin",
+      "Espresso",
+      "Decaf"
+    ],
+    "description": "La Colombe’s Damen Avenue stop serves the Wicker Park neighborhood. The roaster lists a rotating featured coffee across several brew methods.",
+    "highlights": [
+      "Ask whether the featured coffee is available as both drip and espresso."
+    ],
+    "checkedOn": "2026-12-14"
+  },
+  {
+    "id": "colombe-armitage",
+    "name": "La Colombe",
+    "city": "Chicago",
+    "state": "IL",
+    "neighborhood": "Lincoln Park",
+    "address": "858 W Armitage Ave",
+    "lat": 41.918302,
+    "lng": -87.650793,
+    "website": "https://www.lacolombe.com/pages/cafes",
+    "source": "https://www.lacolombe.com/pages/cafes",
+    "tags": [
+      "Pour-over",
+      "Single origin",
+      "Espresso",
+      "Decaf"
+    ],
+    "description": "The Armitage café is a Lincoln Park option for La Colombe’s espresso and cold coffee menu. The menu includes a decaf espresso substitution.",
+    "highlights": [
+      "Ask about today’s hand pour or try the cold brew on tap."
+    ],
+    "checkedOn": "2026-12-14"
+  },
+  {
+    "id": "howell-godfrey",
+    "name": "George Howell Coffee",
+    "city": "Boston",
+    "state": "MA",
+    "neighborhood": "Downtown Crossing",
+    "address": "505 Washington St",
+    "lat": 42.35477,
+    "lng": -71.061442,
+    "website": "https://georgehowellcoffee.com/pages/the-godfrey-hotel",
+    "source": "https://georgehowellcoffee.com/pages/the-godfrey-hotel",
+    "tags": [
+      "Pour-over",
+      "Espresso",
+      "Food"
+    ],
+    "description": "George Howell’s flagship occupies the ground floor of the Godfrey Hotel. It rotates espresso and drip selections and uses a Modbar for single-cup pour-overs.",
+    "highlights": [
+      "Ask about the week’s featured farm and the next public tasting."
+    ],
+    "checkedOn": "2026-12-14"
+  },
+  {
+    "id": "intelligentsia-post-office",
+    "name": "Intelligentsia Coffee",
+    "city": "Boston",
+    "state": "MA",
+    "neighborhood": "Financial District",
+    "address": "225 Franklin St",
+    "lat": 42.356062,
+    "lng": -71.054549,
+    "website": "https://www.intelligentsia.com/pages/post-office-square-coffeebar",
+    "source": "https://www.intelligentsia.com/pages/post-office-square-coffeebar",
+    "additionalSources": [
+      "https://www.intelligentsia.com/pages/our-story"
+    ],
+    "tags": [
+      "Single origin"
+    ],
+    "description": "The Post Office Square coffeebar is Intelligentsia’s Franklin Street location. The Chicago roaster’s selection includes rotating single origins.",
+    "highlights": [
+      "Look for an origin you haven’t tasted and ask whether it’s brewing today."
+    ],
+    "checkedOn": "2026-12-14"
+  },
+  {
+    "id": "elixr-sydenham",
+    "name": "Elixr Coffee Roasters",
+    "city": "Philadelphia",
+    "state": "PA",
+    "neighborhood": "Center City",
+    "address": "207 S Sydenham St",
+    "lat": 39.949404,
+    "lng": -75.166714,
+    "website": "https://elixrcoffee.com/pages/about-us-and-locations",
+    "source": "https://elixrcoffee.com/pages/about-us-and-locations",
+    "additionalSources": [
+      "https://elixrcoffee.com/"
+    ],
+    "tags": [
+      "Producer sourcing",
+      "Espresso",
+      "Roast profile"
+    ],
+    "description": "This Center City café sits on Sydenham Street. Elixr works with direct trade partners and offers espresso blends and a darker Weekender roast.",
+    "highlights": [
+      "Ask how the house espresso compares with the seasonal blend."
+    ],
+    "checkedOn": "2026-12-14"
+  },
+  {
+    "id": "elixr-market",
+    "name": "Elixr Coffee Roasters",
+    "city": "Philadelphia",
+    "state": "PA",
+    "neighborhood": "Center City",
+    "address": "1600 Market St",
+    "lat": 39.952628,
+    "lng": -75.167073,
+    "website": "https://elixrcoffee.com/pages/about-us-and-locations",
+    "source": "https://elixrcoffee.com/pages/about-us-and-locations",
+    "additionalSources": [
+      "https://elixrcoffee.com/"
+    ],
+    "tags": [
+      "Producer sourcing",
+      "Espresso",
+      "Roast profile"
+    ],
+    "description": "Elixr’s 16th and Market café is a short walk from City Hall. Its coffee range includes a seasonal espresso and blends with different roast levels.",
+    "highlights": [
+      "Ask about a lower-acidity bag if you enjoy a darker roast."
+    ],
+    "checkedOn": "2026-12-14"
+  },
+  {
+    "id": "elixr-callowhill",
+    "name": "Elixr Coffee Roasters",
+    "city": "Philadelphia",
+    "state": "PA",
+    "neighborhood": "Callowhill",
+    "address": "315 N 12th St",
+    "lat": 39.958274,
+    "lng": -75.158361,
+    "website": "https://elixrcoffee.com/pages/about-us-and-locations",
+    "source": "https://elixrcoffee.com/pages/about-us-and-locations",
+    "additionalSources": [
+      "https://elixrcoffee.com/"
+    ],
+    "tags": [
+      "Producer sourcing",
+      "Espresso"
+    ],
+    "description": "The Callowhill branch is on North 12th Street. Elixr highlights long-term direct trade relationships in its coffee program.",
+    "highlights": [
+      "Ask which producer has supplied coffee to Elixr for the longest time."
+    ],
+    "checkedOn": "2026-12-14"
+  },
+  {
+    "id": "colombe-fishtown",
+    "name": "La Colombe",
+    "city": "Philadelphia",
+    "state": "PA",
+    "neighborhood": "Fishtown",
+    "address": "1335 Frankford Ave",
+    "lat": 39.971229,
+    "lng": -75.13428,
+    "website": "https://www.lacolombe.com/pages/cafes",
+    "source": "https://www.lacolombe.com/pages/cafes",
+    "tags": [
+      "Pour-over",
+      "Single origin",
+      "Espresso",
+      "Decaf"
+    ],
+    "description": "The Fishtown café is on Frankford Avenue in La Colombe’s home city. Its menu pairs espresso and draft drinks with single-cup brews.",
+    "highlights": [
+      "Ask which origin is on the pour-over bar before choosing a method."
+    ],
+    "checkedOn": "2026-12-14"
+  },
+  {
+    "id": "colombe-rittenhouse",
+    "name": "La Colombe",
+    "city": "Philadelphia",
+    "state": "PA",
+    "neighborhood": "Rittenhouse Square",
+    "address": "130 S 19th St",
+    "lat": 39.950757,
+    "lng": -75.17226,
+    "website": "https://www.lacolombe.com/pages/cafes",
+    "source": "https://www.lacolombe.com/pages/cafes",
+    "tags": [
+      "Pour-over",
+      "Single origin",
+      "Espresso",
+      "Decaf"
+    ],
+    "description": "This La Colombe sits by Rittenhouse Square. Its published café menu includes a featured coffee, signature drip and decaf options.",
+    "highlights": [
+      "Compare the featured pour-over with the regular drip."
+    ],
+    "checkedOn": "2026-12-14"
+  },
+  {
+    "id": "colombe-dilworth",
+    "name": "La Colombe",
+    "city": "Philadelphia",
+    "state": "PA",
+    "neighborhood": "Center City",
+    "address": "1414 S Penn Square",
+    "lat": 39.951666,
+    "lng": -75.165303,
+    "website": "https://www.lacolombe.com/pages/cafes",
+    "source": "https://www.lacolombe.com/pages/cafes",
+    "tags": [
+      "Pour-over",
+      "Single origin",
+      "Espresso",
+      "Decaf"
+    ],
+    "description": "La Colombe’s Dilworth Plaza counter is on South Penn Square. Its menu includes cold brew on tap and seasonal espresso substitutions.",
+    "highlights": [
+      "Ask what changes when you swap in the seasonal espresso."
+    ],
+    "checkedOn": "2026-12-14"
+  },
+  {
+    "id": "colombe-independence",
+    "name": "La Colombe",
+    "city": "Philadelphia",
+    "state": "PA",
+    "neighborhood": "Old City",
+    "address": "100 S Independence Mall W",
+    "lat": 39.950592,
+    "lng": -75.150771,
+    "website": "https://www.lacolombe.com/pages/cafes",
+    "source": "https://www.lacolombe.com/pages/cafes",
+    "tags": [
+      "Pour-over",
+      "Single origin",
+      "Espresso",
+      "Decaf"
+    ],
+    "description": "The Independence Mall café is the Old City stop for Philadelphia roaster La Colombe. Hand pours and espresso share the café menu.",
+    "highlights": [
+      "Ask for a lighter roast on filter or a decaf espresso drink."
+    ],
+    "checkedOn": "2026-12-14"
+  },
+  {
+    "id": "colombe-chinatown-dc",
+    "name": "La Colombe",
+    "city": "Washington",
+    "state": "DC",
+    "neighborhood": "Chinatown",
+    "address": "900 6th St NW",
+    "lat": 38.90107,
+    "lng": -77.02012,
+    "website": "https://www.lacolombe.com/pages/cafes",
+    "source": "https://www.lacolombe.com/pages/cafes",
+    "tags": [
+      "Pour-over",
+      "Single origin",
+      "Espresso",
+      "Decaf"
+    ],
+    "description": "The Chinatown location is on Sixth Street NW. La Colombe lists espresso, pour-over and drip options for its featured coffee.",
+    "highlights": [
+      "Try the featured coffee without milk to explore its tasting notes."
+    ],
+    "checkedOn": "2026-12-14"
+  },
+  {
+    "id": "colombe-farragut",
+    "name": "La Colombe",
+    "city": "Washington",
+    "state": "DC",
+    "neighborhood": "Farragut",
+    "address": "1710 I St NW",
+    "lat": 38.901187,
+    "lng": -77.040086,
+    "website": "https://www.lacolombe.com/pages/cafes",
+    "source": "https://www.lacolombe.com/pages/cafes",
+    "tags": [
+      "Pour-over",
+      "Single origin",
+      "Espresso",
+      "Decaf"
+    ],
+    "description": "La Colombe lists this I Street café as Farragut. The menu offers a choice of espresso, brewed coffee and drinks on tap.",
+    "highlights": [
+      "Ask about the seasonal espresso or a decaf substitution."
+    ],
+    "checkedOn": "2026-12-14"
+  },
+  {
+    "id": "colombe-blagden",
+    "name": "La Colombe",
+    "city": "Washington",
+    "state": "DC",
+    "neighborhood": "Shaw",
+    "address": "924 Rear N St NW",
+    "lat": 38.90653,
+    "lng": -77.024916,
+    "website": "https://www.lacolombe.com/pages/cafes",
+    "source": "https://www.lacolombe.com/pages/cafes",
+    "tags": [
+      "Pour-over",
+      "Single origin",
+      "Espresso",
+      "Decaf"
+    ],
+    "description": "Look in Blagden Alley for this Shaw café. La Colombe’s menu includes pour-over, espresso and draft coffee.",
+    "highlights": [
+      "Use the rear address for directions and ask what’s brewing by the cup."
+    ],
+    "checkedOn": "2026-12-14"
+  },
+  {
+    "id": "colombe-uline",
+    "name": "La Colombe",
+    "city": "Washington",
+    "state": "DC",
+    "neighborhood": "NoMa",
+    "address": "201 M St NE",
+    "lat": 38.905324,
+    "lng": -77.002659,
+    "website": "https://www.lacolombe.com/pages/cafes",
+    "source": "https://www.lacolombe.com/pages/cafes",
+    "tags": [
+      "Pour-over",
+      "Single origin",
+      "Espresso",
+      "Decaf"
+    ],
+    "description": "The Uline location is on M Street NE in NoMa. La Colombe offers both signature drip and a changing featured coffee.",
+    "highlights": [
+      "Try a single-cup brew if the current origin catches your eye."
+    ],
+    "checkedOn": "2026-12-14"
+  },
+  {
+    "id": "lost-sock-noma",
+    "name": "Lost Sock Roasters",
+    "city": "Washington",
+    "state": "DC",
+    "neighborhood": "NoMa",
+    "address": "1100 4th St NE",
+    "lat": 38.903883,
+    "lng": -77.000824,
+    "website": "https://lostsockroasters.com/pages/cafe",
+    "source": "https://lostsockroasters.com/pages/cafe",
+    "additionalSources": [
+      "https://lostsockroasters.com/"
+    ],
+    "tags": [
+      "Single origin",
+      "Producer sourcing"
+    ],
+    "description": "This Washington small-batch roaster operates a café on Fourth Street NE. It sources green coffee through importers and direct trade collectives.",
+    "highlights": [
+      "Ask about a current single-farm coffee and who helped bring it to Washington."
+    ],
+    "checkedOn": "2026-12-14"
+  },
+  {
+    "id": "corvus-broadway",
+    "name": "Corvus Coffee Roasters",
+    "city": "Denver",
+    "state": "CO",
+    "neighborhood": "South Broadway",
+    "address": "1740 S Broadway",
+    "lat": 39.68486,
+    "lng": -104.98731,
+    "website": "https://www.corvuscoffee.com/pages/locations",
+    "source": "https://www.corvuscoffee.com/pages/locations",
+    "tags": [
+      "Single origin"
+    ],
+    "description": "The Broadway café is the Denver stop at 1740 South Broadway. Corvus maintains a core selection of single origins alongside reserve releases.",
+    "highlights": [
+      "Ask for a comparison between a core coffee and a reserve lot."
+    ],
+    "checkedOn": "2026-12-14"
+  },
+  {
+    "id": "corvus-uptown",
+    "name": "Corvus Coffee Roasters",
+    "city": "Denver",
+    "state": "CO",
+    "neighborhood": "Uptown",
+    "address": "1557 N Logan St",
+    "lat": 39.741102,
+    "lng": -104.982557,
+    "website": "https://www.corvuscoffee.com/pages/locations",
+    "source": "https://www.corvuscoffee.com/pages/locations",
+    "tags": [
+      "Single origin"
+    ],
+    "description": "The Uptown café is on Logan Street. Corvus groups its regular single origins separately from its reserve coffees.",
+    "highlights": [
+      "Ask which core origin would suit a daily filter brew."
+    ],
+    "checkedOn": "2026-12-14"
+  },
+  {
+    "id": "corvus-rino",
+    "name": "Corvus Coffee Roasters",
+    "city": "Denver",
+    "state": "CO",
+    "neighborhood": "River North",
+    "address": "1580 E 39th Ave",
+    "lat": 39.771042,
+    "lng": -104.968625,
+    "website": "https://www.corvuscoffee.com/pages/locations",
+    "source": "https://www.corvuscoffee.com/pages/locations",
+    "tags": [
+      "Single origin"
+    ],
+    "description": "Corvus lists this East 39th Avenue café as RiNo. Its coffee range includes single origins and limited reserve releases.",
+    "highlights": [
+      "Check what’s new on the retail shelf and ask whether it’s available by the cup."
+    ],
+    "checkedOn": "2026-12-14"
+  },
+  {
+    "id": "intelligentsia-austin",
+    "name": "Intelligentsia Coffee",
+    "city": "Austin",
+    "state": "TX",
+    "neighborhood": "Downtown",
+    "address": "607 W 3rd St, Suite 0110",
+    "lat": 30.266833,
+    "lng": -97.749894,
+    "website": "https://www.intelligentsia.com/pages/austin-coffeebar",
+    "source": "https://www.intelligentsia.com/pages/austin-coffeebar",
+    "additionalSources": [
+      "https://www.intelligentsia.com/pages/our-story"
+    ],
+    "tags": [
+      "Single origin"
+    ],
+    "description": "The Austin coffeebar is on West Third Street. Intelligentsia offers rotating single origins and blends through its coffee program.",
+    "highlights": [
+      "Ask which current release the staff would pick for iced coffee."
+    ],
+    "checkedOn": "2026-12-14"
+  },
+  {
+    "id": "merit-seaholm",
+    "name": "Merit Coffee",
+    "city": "Austin",
+    "state": "TX",
+    "neighborhood": "Seaholm",
+    "address": "222 West Ave, Suite 120",
+    "lat": 30.267565,
+    "lng": -97.752142,
+    "website": "https://meritcoffee.com/pages/seaholm",
+    "source": "https://meritcoffee.com/pages/seaholm",
+    "tags": [
+      "Pour-over",
+      "Single origin",
+      "Espresso",
+      "Food"
+    ],
+    "description": "Merit’s downtown café serves pour-overs and espresso made with coffee roasted in San Antonio. Its menu also includes breakfast and pastries.",
+    "highlights": [
+      "Try a rotating single origin after a walk along the lake."
+    ],
+    "checkedOn": "2026-12-14"
+  },
+  {
+    "id": "merit-south-lamar",
+    "name": "Merit Coffee",
+    "city": "Austin",
+    "state": "TX",
+    "neighborhood": "South Lamar",
+    "address": "1105 S Lamar Blvd",
+    "lat": 30.255235,
+    "lng": -97.761691,
+    "website": "https://meritcoffee.com/pages/south-lamar",
+    "source": "https://meritcoffee.com/pages/south-lamar",
+    "tags": [
+      "Single origin",
+      "Espresso"
+    ],
+    "description": "The South Lamar café preserves the original stone walls of a house dating to around 1900. Merit rotates through more than 25 single origins a year.",
+    "highlights": [
+      "Look over the retail beans with a cappuccino and ask which lot just arrived."
+    ],
+    "checkedOn": "2026-12-14"
+  },
+  {
+    "id": "merit-triangle",
+    "name": "Merit Coffee",
+    "city": "Austin",
+    "state": "TX",
+    "neighborhood": "The Triangle",
+    "address": "4615 N Lamar Blvd, Suite 303A",
+    "lat": 30.315571,
+    "lng": -97.734869,
+    "website": "https://meritcoffee.com/pages/triangle",
+    "source": "https://meritcoffee.com/pages/triangle",
+    "tags": [
+      "Pour-over",
+      "Single origin",
+      "Espresso",
+      "Food"
+    ],
+    "description": "This North Lamar branch offers a patio and a choice of pour-over, espresso and cold brew. Merit roasts its beans in San Antonio.",
+    "highlights": [
+      "Ask for a single origin on the patio or try the house cold brew."
+    ],
+    "checkedOn": "2026-12-14"
+  },
+  {
+    "id": "colombe-lamar",
+    "name": "La Colombe",
+    "city": "Austin",
+    "state": "TX",
+    "neighborhood": "Downtown",
+    "address": "525 N Lamar Blvd",
+    "lat": 30.270488,
+    "lng": -97.753258,
+    "website": "https://www.lacolombe.com/pages/cafes",
+    "source": "https://www.lacolombe.com/pages/cafes",
+    "tags": [
+      "Pour-over",
+      "Single origin",
+      "Espresso",
+      "Decaf"
+    ],
+    "description": "La Colombe’s Austin café is on North Lamar. Its national café menu includes a featured hand pour and draft coffee drinks.",
+    "highlights": [
+      "Check which pour-over is available here before choosing between filter and cold brew."
+    ],
+    "checkedOn": "2026-12-14"
+  },
+  {
+    "id": "merit-deep-ellum",
+    "name": "Merit Coffee",
+    "city": "Dallas",
+    "state": "TX",
+    "neighborhood": "Deep Ellum",
+    "address": "2639 Main St",
+    "lat": 32.783969,
+    "lng": -96.784793,
+    "website": "https://meritcoffee.com/pages/deep-ellum",
+    "source": "https://meritcoffee.com/pages/deep-ellum",
+    "tags": [
+      "Pour-over",
+      "Single origin",
+      "Espresso",
+      "Food"
+    ],
+    "description": "Merit’s Main Street café serves single origins, pour-overs and espresso in Deep Ellum. Its beans come from the San Antonio roastery.",
+    "highlights": [
+      "Try a cortado or ask for the current single-origin pour-over."
+    ],
+    "checkedOn": "2026-12-14"
+  },
+  {
+    "id": "merit-lakewood",
+    "name": "Merit Coffee",
+    "city": "Dallas",
+    "state": "TX",
+    "neighborhood": "Lakewood",
+    "address": "4124 Abrams Rd",
+    "lat": 32.835836,
+    "lng": -96.752526,
+    "website": "https://meritcoffee.com/pages/lakewood",
+    "source": "https://meritcoffee.com/pages/lakewood",
+    "tags": [
+      "Producer sourcing",
+      "Single origin",
+      "Espresso",
+      "Food"
+    ],
+    "description": "Merit’s Lakewood café lists locally baked pastries and a cereal milk cold brew. Its roasting team sources directly from farm partners.",
+    "highlights": [
+      "Choose the cereal milk cold brew for something sweet or browse the single-origin bags."
+    ],
+    "checkedOn": "2026-12-14"
+  },
+  {
+    "id": "boomtown-heights",
+    "name": "Boomtown Coffee",
+    "city": "Houston",
+    "state": "TX",
+    "neighborhood": "Houston Heights",
+    "address": "242 W 19th St",
+    "lat": 29.802685,
+    "lng": -95.400671,
+    "website": "https://boomtowncoffee.com/pages/heights",
+    "source": "https://boomtowncoffee.com/pages/heights",
+    "additionalSources": [
+      "https://boomtowncoffee.com/"
+    ],
+    "tags": [
+      "Single origin"
+    ],
+    "description": "Boomtown’s Heights café is on West 19th Street. The Houston roaster offers single-origin coffees and blends designed for cold brewing.",
+    "highlights": [
+      "Ask which fruit notes stand out in the current single origin."
+    ],
+    "checkedOn": "2026-12-14"
+  },
+  {
+    "id": "merit-medical-center",
+    "name": "Merit Coffee",
+    "city": "San Antonio",
+    "state": "TX",
+    "neighborhood": "Medical Center",
+    "address": "7338 Louis Pasteur Dr, Suite 204",
+    "lat": 29.503384,
+    "lng": -98.57425,
+    "website": "https://meritcoffee.com/pages/medical-center",
+    "source": "https://meritcoffee.com/pages/medical-center",
+    "tags": [
+      "Pour-over",
+      "Single origin",
+      "Espresso",
+      "Food"
+    ],
+    "description": "This San Antonio café offers single origins, pour-overs, pastries and espresso drinks. Merit roasts in the same city.",
+    "highlights": [
+      "Ask for a pour-over of a recently roasted coffee or try the house cold brew."
+    ],
+    "checkedOn": "2026-12-14"
+  },
+  {
+    "id": "brash-westside",
+    "name": "BRASH Coffee",
+    "city": "Atlanta",
+    "state": "GA",
+    "neighborhood": "West Midtown",
+    "address": "1168 Howell Mill Rd, Suite 0516",
+    "lat": 33.785608,
+    "lng": -84.41188,
+    "website": "https://brashcoffee.com/pages/locations",
+    "source": "https://brashcoffee.com/pages/locations",
+    "additionalSources": [
+      "https://brashcoffee.com/pages/about-us"
+    ],
+    "tags": [
+      "Producer sourcing"
+    ],
+    "description": "BRASH’s Westside Provisions café is on Howell Mill Road. The team buys directly from farmers and roasts in small batches.",
+    "highlights": [
+      "Ask who grew the current coffee and how BRASH chose its roast."
+    ],
+    "checkedOn": "2026-12-14"
+  },
+  {
+    "id": "brash-beltline",
+    "name": "BRASH Coffee",
+    "city": "Atlanta",
+    "state": "GA",
+    "neighborhood": "Old Fourth Ward",
+    "address": "667 Auburn Ave NE, Suite 130",
+    "lat": 33.757457,
+    "lng": -84.365162,
+    "website": "https://brashcoffee.com/pages/the-beltline",
+    "source": "https://brashcoffee.com/pages/the-beltline",
+    "additionalSources": [
+      "https://brashcoffee.com/pages/about-us"
+    ],
+    "tags": [
+      "Producer sourcing"
+    ],
+    "description": "The BeltLine stop is on Auburn Avenue. BRASH connects its small Atlanta cafés with a program of direct farm sourcing.",
+    "highlights": [
+      "Ask about a returning farmer and how this harvest compares with the last."
+    ],
+    "checkedOn": "2026-12-14"
+  },
+  {
+    "id": "panther-wynwood",
+    "name": "Panther Coffee",
+    "city": "Miami",
+    "state": "FL",
+    "neighborhood": "Wynwood",
+    "address": "2390 NW 2nd Ave",
+    "lat": 25.799896,
+    "lng": -80.199257,
+    "website": "https://panthercoffee.com/pages/retail-store-locations",
+    "source": "https://panthercoffee.com/pages/retail-store-locations",
+    "additionalSources": [
+      "https://panthercoffee.com/pages/about-us"
+    ],
+    "tags": [
+      "Producer sourcing",
+      "Single origin",
+      "Espresso"
+    ],
+    "description": "Panther started in Wynwood in 2010 with a roastery café. The team works directly with producers and offers single-origin espresso.",
+    "highlights": [
+      "Ask which producer is featured on espresso and try the shot before adding milk."
+    ],
+    "checkedOn": "2026-12-14"
+  },
+  {
+    "id": "vita-phoenix",
+    "name": "Caffe Vita",
+    "city": "Phoenix",
+    "state": "AZ",
+    "neighborhood": "Roosevelt",
+    "address": "509 W McDowell Rd",
+    "lat": 33.465665,
+    "lng": -112.080932,
+    "website": "https://www.caffevita.com/pages/locations",
+    "source": "https://www.caffevita.com/pages/locations",
+    "additionalSources": [
+      "https://www.caffevita.com/collections/single-origin"
+    ],
+    "tags": [
+      "Single origin",
+      "Espresso"
+    ],
+    "description": "Vita credits its McDowell Road café with developing refreshments for the rest of its cafés. The roaster also sells a rotating range of single origins.",
+    "highlights": [
+      "Ask what the Phoenix team is testing or pick up a single-origin bag."
+    ],
+    "checkedOn": "2026-12-14"
+  },
+  {
+    "id": "cartel-seventh",
+    "name": "Cartel Roasting Co.",
+    "city": "Phoenix",
+    "state": "AZ",
+    "neighborhood": "Coronado",
+    "address": "2201 N 7th St",
+    "lat": 33.471316,
+    "lng": -112.064812,
+    "website": "https://www.cartelroasting.co/pages/locations",
+    "source": "https://www.cartelroasting.co/pages/locations",
+    "additionalSources": [
+      "https://www.cartelroasting.co/pages/about"
+    ],
+    "tags": [
+      "Single origin",
+      "Roast profile"
+    ],
+    "description": "Cartel’s Seventh Street café is in central Phoenix. Its roasting team cups each production batch and keeps its single-origin lots light.",
+    "highlights": [
+      "Ask how a light single origin compares with one of the blends."
+    ],
+    "checkedOn": "2026-12-14"
+  },
+  {
+    "id": "spyhouse-whittier",
+    "name": "Spyhouse Coffee Roasters",
+    "city": "Minneapolis",
+    "state": "MN",
+    "neighborhood": "Whittier",
+    "address": "2451 Nicollet Ave S",
+    "lat": 44.957445,
+    "lng": -93.277659,
+    "website": "https://spyhousecoffee.com/pages/cafes",
+    "source": "https://spyhousecoffee.com/pages/cafes",
+    "additionalSources": [
+      "https://spyhousecoffee.com/collections/coffees"
+    ],
+    "tags": [
+      "Single origin",
+      "Roast profile"
+    ],
+    "description": "Spyhouse’s Whittier café is on Nicollet Avenue. Its roasting program includes rotating single origins and Orion, a medium signature blend.",
+    "highlights": [
+      "Ask which single origin would make an interesting contrast to Orion."
+    ],
+    "checkedOn": "2026-12-14"
+  },
+  {
+    "id": "spyhouse-northeast",
+    "name": "Spyhouse Coffee Roasters",
+    "city": "Minneapolis",
+    "state": "MN",
+    "neighborhood": "Northeast",
+    "address": "945 Broadway St NE",
+    "lat": 44.99891,
+    "lng": -93.246353,
+    "website": "https://spyhousecoffee.com/pages/cafes",
+    "source": "https://spyhousecoffee.com/pages/cafes",
+    "additionalSources": [
+      "https://spyhousecoffee.com/collections/coffees"
+    ],
+    "tags": [
+      "Single origin",
+      "Roast profile"
+    ],
+    "description": "The Northeast café is on Broadway Street. Spyhouse offers a rotating single-origin selection alongside its medium-roasted signature blend.",
+    "highlights": [
+      "Look for the current rotation and ask about the processing behind its flavor."
+    ],
+    "checkedOn": "2026-12-14"
+  },
+  {
+    "id": "spyhouse-uptown",
+    "name": "Spyhouse Coffee Roasters",
+    "city": "Minneapolis",
+    "state": "MN",
+    "neighborhood": "Uptown",
+    "address": "2404 Hennepin Ave S",
+    "lat": 44.958934,
+    "lng": -93.294547,
+    "website": "https://spyhousecoffee.com/pages/cafes",
+    "source": "https://spyhousecoffee.com/pages/cafes",
+    "additionalSources": [
+      "https://spyhousecoffee.com/collections/coffees"
+    ],
+    "tags": [
+      "Single origin",
+      "Roast profile"
+    ],
+    "description": "Spyhouse lists this Hennepin Avenue location as Uptown. The roaster’s range spans a signature three-coffee blend and individual origins.",
+    "highlights": [
+      "Ask for a well-rounded cup or a brighter single-origin recommendation."
+    ],
+    "checkedOn": "2026-12-14"
+  },
+  {
+    "id": "spyhouse-north-loop",
+    "name": "Spyhouse Coffee Roasters",
+    "city": "Minneapolis",
+    "state": "MN",
+    "neighborhood": "North Loop",
+    "address": "907 Washington Ave N",
+    "lat": 44.989725,
+    "lng": -93.280218,
+    "website": "https://spyhousecoffee.com/pages/cafes",
+    "source": "https://spyhousecoffee.com/pages/cafes",
+    "additionalSources": [
+      "https://spyhousecoffee.com/collections/coffees"
+    ],
+    "tags": [
+      "Single origin",
+      "Roast profile"
+    ],
+    "description": "This North Loop café is on Washington Avenue North. Spyhouse describes its Orion blend as medium and well-rounded and rotates its single origins.",
+    "highlights": [
+      "Ask what’s brewing today before choosing a bag for home."
+    ],
+    "checkedOn": "2026-12-14"
+  },
+  {
+    "id": "crema-hermitage",
+    "name": "Crema Coffee Roasters",
+    "city": "Nashville",
+    "state": "TN",
+    "neighborhood": "Downtown",
+    "address": "15 Hermitage Ave",
+    "lat": 36.156835,
+    "lng": -86.769719,
+    "website": "https://crema-coffee.com/pages/crema-downtown",
+    "source": "https://crema-coffee.com/pages/crema-downtown",
+    "additionalSources": [
+      "https://crema-coffee.com/pages/about-us"
+    ],
+    "tags": [
+      "Producer sourcing",
+      "Food"
+    ],
+    "description": "Crema opened its flagship on Hermitage Avenue in 2008. The café houses a coffee education lab, and the roaster emphasizes transparent relationships with farmers and importers.",
+    "highlights": [
+      "Look up the next public class or ask the bar team about the farm behind your cup."
+    ],
+    "checkedOn": "2026-12-14"
+  },
+  {
+    "id": "crema-duke",
+    "name": "Crema Coffee Roasters",
+    "city": "Nashville",
+    "state": "TN",
+    "neighborhood": "Talbot’s Corner",
+    "address": "226 Duke St",
+    "lat": 36.20704,
+    "lng": -86.763314,
+    "website": "https://crema-coffee.com/pages/crema-east-nashville",
+    "source": "https://crema-coffee.com/pages/crema-east-nashville",
+    "additionalSources": [
+      "https://crema-coffee.com/pages/about-us"
+    ],
+    "tags": [
+      "Producer sourcing",
+      "Food"
+    ],
+    "description": "Crema’s former roasting site now has a small takeaway café with counter seats and a patio. Its sourcing program emphasizes transparency with farmers and importers.",
+    "highlights": [
+      "Pair a pastry with the day’s coffee and ask where the lot came from."
+    ],
+    "checkedOn": "2026-12-14"
+  },
+  {
+    "id": "elixr-nashville",
+    "name": "Elixr Coffee Roasters",
+    "city": "Nashville",
+    "state": "TN",
+    "neighborhood": "Downtown",
+    "address": "5045 Broadway Place",
+    "lat": 36.160768,
+    "lng": -86.779643,
+    "website": "https://elixrcoffee.com/pages/about-us-and-locations",
+    "source": "https://elixrcoffee.com/pages/about-us-and-locations",
+    "additionalSources": [
+      "https://elixrcoffee.com/"
+    ],
+    "tags": [
+      "Producer sourcing",
+      "Espresso",
+      "Roast profile"
+    ],
+    "description": "The Nashville branch brings Philadelphia roaster Elixr to Broadway Place. Its direct trade program supports a range of blends including seasonal espresso.",
+    "highlights": [
+      "Ask about the difference between Beekeeper and the current seasonal espresso."
+    ],
+    "checkedOn": "2026-12-14"
+  },
+  {
+    "id": "madcap-farmer",
+    "name": "Madcap Coffee Company",
+    "city": "Detroit",
+    "state": "MI",
+    "neighborhood": "Downtown",
+    "address": "1413 Farmer St",
+    "lat": 42.334744,
+    "lng": -83.048208,
+    "website": "https://www.madcapcoffee.com/pages/parkers-alley-detroit",
+    "source": "https://www.madcapcoffee.com/pages/parkers-alley-detroit",
+    "additionalSources": [
+      "https://www.madcapcoffee.com/pages/locations"
+    ],
+    "tags": [
+      "Single origin"
+    ],
+    "description": "Madcap’s Parker’s Alley café is next to the Shinola Hotel. The Michigan roaster offers a dedicated single-origin selection alongside its blends.",
+    "highlights": [
+      "Ask which single origin the bar team would choose for a first visit."
+    ],
+    "checkedOn": "2026-12-14"
+  },
+  {
+    "id": "blueprint-delmar",
+    "name": "Blueprint Coffee",
+    "city": "St. Louis",
+    "state": "MO",
+    "neighborhood": "Delmar Loop",
+    "address": "6225 Delmar Blvd",
+    "lat": 38.655672,
+    "lng": -90.300617,
+    "website": "https://blueprintcoffee.com/locations/",
+    "source": "https://blueprintcoffee.com/locations/",
+    "additionalSources": [
+      "https://blueprintcoffee.com/product/single-origin-coffee-sampler/"
+    ],
+    "tags": [
+      "Single origin"
+    ],
+    "description": "Blueprint’s Delmar coffee bar is on the Loop. The St. Louis roaster offers a sampler of three current single origins chosen for contrasting flavors.",
+    "highlights": [
+      "Ask which coffees are in the sampler and whether one is available by the cup."
+    ],
+    "checkedOn": "2026-12-14"
   }
 ]

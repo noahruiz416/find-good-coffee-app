@@ -3,7 +3,7 @@ import { icon } from "./icons.js";
 import { createMap } from "./map.js";
 import { cityForArea, covers, inBayArea, inCalifornia } from "./geography.js";
 import { preferences } from "./preferences.js";
-import { checkDirectory, isSignal, reviewReason, sources, tagIcons } from "./directory.js";
+import { branchLabel, checkDirectory, isSignal, reviewReason, sources, tagIcons } from "./directory.js";
 import { collectListings, normalize, radiusMiles, searchCafes, searchOpenStreetMap } from "./discovery.js";
 
 const byId = id => document.getElementById(id);
@@ -73,7 +73,7 @@ panel.onclick = event => {
 
 function saveButton(cafe) {
   const active = saved.has(cafe.id);
-  return `<button class="icon-button bookmark" aria-label="Save ${html(cafe.name)}"
+  return `<button class="icon-button bookmark" aria-label="Save ${html(branchLabel(cafe))}"
     aria-pressed="${active}" data-save="${cafe.id}">${icon("bookmark", active)}</button>`;
 }
 
@@ -338,7 +338,7 @@ function card(cafe, index) {
   return `<article data-id="${cafe.id}">
     <span class="number">${index + 1}</span>
     <div>
-      <h3><button class="details" aria-haspopup="dialog">${html(cafe.name)}</button></h3>
+      <h3><button class="details" aria-label="${html(branchLabel(cafe))}" aria-haspopup="dialog">${html(cafe.name)}</button></h3>
       <p class="location">${html(place.filter(Boolean).join(" · "))}</p>
       ${match ? `<p class="reason">${icon("check")}${match}</p>` : ""}
       <p class="description">${cafe.osm ? communityNote(cafe) : html(cafe.description)}</p>
