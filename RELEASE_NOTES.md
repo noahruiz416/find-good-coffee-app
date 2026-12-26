@@ -1,5 +1,24 @@
 # Good Grounds release notes
 
+## Iteration 18: Shared notes for AI agents
+
+**December 26, 2026 · Draft for review**
+
+Different AI tools can now continue each other's work in this repository. The app is unchanged.
+
+- [HANDOFF.md](HANDOFF.md) records the current state, the work in progress, what comes next and what an agent should know before making changes.
+- `AGENTS.md` now explains how to check for overlapping work before starting and what to write down before finishing. The owner's other active projects use the same steps.
+- A small setting makes Gemini CLI read `AGENTS.md`, which it does not do by default.
+
+**Owner review**
+
+- [ ] Read HANDOFF.md and correct the order of the next steps if needed.
+- [ ] Start a task with another AI tool and confirm that it reads both files without being told.
+
+**Checks and limits**
+
+The documentation checks, JavaScript tests and export tests passed. No other AI tool was run against these files. The browser checks were not repeated, because nothing in the app changed.
+
 ## Iteration 17: The redesign and the national directory together
 
 **December 26, 2026 · Draft for review**
