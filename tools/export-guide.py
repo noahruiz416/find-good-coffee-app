@@ -26,11 +26,11 @@ def reading_copy():
     for cafe in sorted(cafes, key=lambda c: (c["city"], c["name"])):
         address = ", ".join(cafe[k] for k in ("address", "city", "state"))
         cards.append(f"""<article><div><h3>{html.escape(cafe["name"])}</h3>
-          <p class="location">{html.escape(address)}</p>
+          <p class="muted">{html.escape(address)}</p>
           <p>{html.escape(cafe["description"])}</p></div></article>""")
     return f"""<noscript>
-      <style>nav, .guide-button, .discovery, .toolbar, .directory {{ display: none }}</style>
-      <h2>{len(cafes)} cafés by city</h2><div class="cards">{"".join(cards)}</div>
+      <style>nav, .title, .toolbar, .listbar, .workspace {{ display: none }}</style>
+      <h2>{len(cafes)} cafés by city</h2><div>{"".join(cards)}</div>
     </noscript>"""
 
 
@@ -46,21 +46,20 @@ def export_guide():
     resources = [PUBLIC / "data/cafes.json", PUBLIC / "map.css", *sorted((PUBLIC / "maps").glob("*.*"))]
     assets = {"./" + path.relative_to(PUBLIC).as_posix(): asset(path) for path in resources}
     page = (PUBLIC / "index.html").read_text(encoding="utf-8")
-    # The local copy is already offline. Omit installation and network preload tags.
+    # The local copy is already offline. Omit installation tags.
     omit = ('rel="manifest"', 'rel="preload"', 'src="./register-sw.js"')
     page = "\n".join(line for line in page.splitlines() if not any(tag in line for tag in omit))
     styles = (PUBLIC / "styles.css").read_text(encoding="utf-8")
+    font = "./fonts/barlow-condensed-600.woff2"
+    styles = styles.replace(font, asset(PUBLIC / font))
     page = page.replace('<link rel="stylesheet" href="./styles.css">', f"<style>{styles}</style>")
-    for folder in ("icons", "images", "fonts"):
-        for path in (PUBLIC / folder).iterdir():
-            key = f"./{folder}/{path.name}"
-            if key in page:
-                page = page.replace(key, asset(path))
-    licenses = "\n".join(path.read_text(encoding="utf-8") for path in sorted((PUBLIC / "fonts").glob("*.txt")))
+    for path in (PUBLIC / "icons").iterdir():
+        page = page.replace(f"./icons/{path.name}", asset(path))
+    license_text = (PUBLIC / "fonts/Barlow-LICENSE.txt").read_text(encoding="utf-8")
     scripts = f"""<script type="application/json" id="guide-assets">{json.dumps(assets)}</script>
   <script type="importmap">{json.dumps({"imports": imports})}</script>
   <script type="module">import "guide/app.js";</script>
-  <template id="font-licenses">{html.escape(licenses)}</template>"""
+  <template id="font-license">{html.escape(license_text)}</template>"""
     page = page.replace('<script type="module" src="./app.js"></script>', scripts)
     start = page.index("<noscript>")
     return page[:start] + reading_copy() + page[page.index("</noscript>") + len("</noscript>"):]

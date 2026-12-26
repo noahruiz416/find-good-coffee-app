@@ -1,25 +1,26 @@
 import { localAsset } from "./assets.js";
 import { icon } from "./icons.js";
 import { createMap, cityForArea, covers, inBayArea, inCalifornia } from "./map.js";
-import { checkDirectory, isSignal, reviewReason, sources, tagIcons } from "./directory.js";
-import { collectListings, mapListing, normalize, radiusMiles, searchCafes, searchOpenStreetMap } from "./discovery.js";
+import { allTags, checkDirectory, isSignal, reviewReason, sources } from "./directory.js";
+import { collectListings, mapListing, normalize, radiusMiles, readJournal, searchCafes, searchOpenStreetMap } from "./discovery.js";
 
 const byId = id => document.getElementById(id);
 const search = byId("search");
 const sort = byId("sort");
 const panel = byId("panel");
 const cards = byId("cards");
-const activeFilters = byId("active-filters");
 const mapToggle = byId("view-toggle");
-const quickFilters = document.querySelectorAll(".quick-filter");
+const savedViews = document.querySelectorAll("[data-view]");
 const regions = new Map([
   ["California", inCalifornia],
   ["Bay Area", inBayArea],
 ]);
-const smallScreen = matchMedia("(max-width: 620px)");
 const storageKey = "good-grounds.saved";
+const journalKey = "good-grounds.journal";
 const cityKey = "good-grounds.city";
 const pageSize = 12;
+const isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent) ||
+  (navigator.userAgent.includes("Macintosh") && navigator.maxTouchPoints > 1);
 const html = text => text.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll('"', "&quot;");
 
 let cafes = [];
@@ -27,7 +28,7 @@ let community = [];
 let position;
 let locationRequest = 0;
 let onlineStatus = "";
-let page = 0;
+let shown = pageSize;
 let tastes = new Set();
 let signalsOnly = false;
 let cities;
@@ -36,6 +37,10 @@ let city;
 let savedOnly = false;
 let filters = new Set();
 let saved = new Set();
+let journal = new Map();
+let editedCafe;
+let savedView = "";
+let installPrompt;
 let showMap = matchMedia("(min-width: 800px)").matches;
 let toastTimer;
 
@@ -50,18 +55,20 @@ const map = createMap(byId("map-canvas"), { onSelect: showCafe });
 
 function notify(message) {
   const toast = byId("toast");
+  // An open sheet covers everything outside it.
+  (panel.open ? panel : document.body).append(toast);
   toast.textContent = message;
   toast.hidden = false;
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => { toast.hidden = true; }, 3500);
 }
 
-function openPanel(title, content) {
+function openPanel(title, content, action = "") {
   byId("dialog-content").innerHTML = `
-    <header><h2 id="dialog-title">${title}</h2>
-      <button class="icon-button" aria-label="Close" autofocus>${icon("x")}</button>
+    <header><h2 id="dialog-title">${title}</h2>${action}
+      <button class="icon-button close" aria-label="Close" autofocus>${icon("x")}</button>
     </header>${content}`;
-  panel.querySelector("header button").onclick = () => panel.close();
+  panel.querySelector(".close").onclick = () => panel.close();
   panel.showModal();
   panel.scrollTop = 0;
 }
@@ -80,40 +87,102 @@ function toggle(set, value) {
   if (!set.delete(value)) set.add(value);
 }
 
+function storeSaved() {
+  localStorage.setItem("good-grounds.community", JSON.stringify(bookmarks().filter(c => c.osm).map(c => c.osm)));
+  localStorage.setItem(storageKey, JSON.stringify([...saved]));
+}
+
 function toggleSaved(id) {
+  editedCafe = null;
   panel.close();
   toggle(saved, id);
 
   try {
-    localStorage.setItem("good-grounds.community", JSON.stringify(bookmarks().filter(c => c.osm).map(c => c.osm)));
-    localStorage.setItem(storageKey, JSON.stringify([...saved]));
+    storeSaved();
     notify(saved.has(id) ? "Saved to your guide" : "Removed from saved cafés");
   } catch {
     notify("Browser storage unavailable. Changes only last until reload.");
   }
   const index = [...cards.children].findIndex(card => card.dataset.id === id);
-  render(page);
+  render(shown);
   // For you can reorder matches as a result of saving this café.
   const next = cards.querySelector(`[data-id="${id}"]`) ?? cards.children[Math.min(index, cards.children.length - 1)];
-  const target = next?.querySelector(".bookmark") ?? byId("results-title");
+  const target = next?.querySelector(".bookmark") ?? byId("title");
   target.focus();
 }
 
-function tags(cafe) {
-  return `<div class="tags">${cafe.tags.map(tag =>
-    `<span class="${isSignal(tag) ? "signal" : ""}">${icon(tagIcons[tag])}${tag}</span>`).join("")}</div>`;
+const shortDate = value => new Date(value).toLocaleDateString("en-US", { dateStyle: "medium", timeZone: "UTC" });
+
+function today() {
+  const now = new Date();
+  return new Date(now - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+}
+
+function journalForm(cafe) {
+  const { visited = "", note = "" } = journal.get(cafe.id) ?? {};
+  return `<form class="journal rows">
+    <label>I’ve been here<input type="checkbox" name="been" ${visited ? "checked" : ""}></label>
+    <label ${visited ? "" : "hidden"}>Date<input type="date" name="visited" value="${visited}" max="${today()}"></label>
+    <textarea name="note" rows="2" maxlength="1000" aria-label="Your notes" placeholder="Notes">${html(note)}</textarea>
+  </form>`;
+}
+
+// Save as you type, so closing the panel or the app can't discard a note.
+function editJournal(event, cafe) {
+  const { been, visited, note } = event.currentTarget.elements;
+  if (event.target === been) visited.value = been.checked ? today() : "";
+  // Typing a date passes through incomplete values. Keep the last complete one.
+  if (event.target === visited && (!visited.value || !visited.validity.valid)) return;
+  visited.parentElement.hidden = !been.checked;
+  const date = visited.value && visited.validity.valid ? visited.value : journal.get(cafe.id)?.visited;
+  const entry = { visited: been.checked ? date || today() : "", note: note.value.trim() };
+  if (entry.visited || entry.note) {
+    journal.set(cafe.id, entry);
+    saved.add(cafe.id);
+  } else journal.delete(cafe.id);
+  editedCafe = cafe.id;
+  const bookmark = panel.querySelector(".bookmark");
+  bookmark.setAttribute("aria-pressed", saved.has(cafe.id));
+  bookmark.innerHTML = icon("bookmark", saved.has(cafe.id));
+  try {
+    localStorage.setItem(journalKey, JSON.stringify(Object.fromEntries(journal)));
+    storeSaved();
+  } catch {
+    notify("Browser storage unavailable. Changes only last until reload.");
+  }
+}
+
+panel.addEventListener("close", () => {
+  if (!editedCafe) return;
+  const id = editedCafe;
+  editedCafe = null;
+  render(shown);
+  (cards.querySelector(`[data-id="${id}"] .details`) ?? byId("title")).focus({ preventScroll: true });
+});
+
+function directionsUrl(destination) {
+  const place = encodeURIComponent(destination);
+  return isIOS ? `https://maps.apple.com/?daddr=${place}` : `https://www.google.com/maps/dir/?api=1&destination=${place}`;
+}
+
+async function shareCafe(cafe, address) {
+  try {
+    await navigator.share({ title: cafe.name, text: [cafe.name, address].filter(Boolean).join("\n"), url: cafe.website || cafe.source });
+  } catch (error) {
+    if (error.name !== "AbortError") notify("Couldn’t share this café.");
+  }
 }
 
 function sourceNotes(cafe) {
   const links = sources(cafe);
-  const date = new Date(cafe.checkedOn).toLocaleDateString("en-US", { dateStyle: "medium", timeZone: "UTC" });
+  const date = shortDate(cafe.checkedOn);
   const reason = reviewReason(cafe);
   return `<details class="source">
-    <summary>${links.length} ${links.length === 1 ? "source" : "sources"} · <time datetime="${cafe.checkedOn}">${date}</time>
+    <summary>Checked <time datetime="${cafe.checkedOn}">${date}</time>
       ${reason ? `<strong> · ${reason}</strong>` : ""}
     </summary>
     ${links.map(url => `<a href="${html(url)}" target="_blank" rel="noopener">
-      ${html(url.slice("https://".length))} ${icon("external")}</a>`).join("")}
+      ${html(url.slice("https://".length))}</a>`).join("")}
   </details>`;
 }
 
@@ -123,25 +192,33 @@ function showCafe(id) {
   const address = [cafe.address, cafe.city, cafe.state].filter(Boolean).join(", ");
   const destination = cafe.osm ? `${cafe.lat},${cafe.lng}` : address;
   openPanel(html(cafe.name), `
-    <p class="location">${icon("pin")}${html(address || "See map for location")}</p>
-    ${tags(cafe)}
-    <h3>${cafe.tags.some(isSignal) ? "Why it stands out" : "About this stop"}</h3>
+    <p class="muted">${html(address || "See map for location")}</p>
+    <div class="actions">
+      <a class="button primary" href="${directionsUrl(destination)}" target="_blank" rel="noopener">Directions</a>
+      ${cafe.website ? `<a href="${html(cafe.website)}" target="_blank" rel="noopener noreferrer">Website</a>` : ""}
+      ${navigator.share ? '<button class="link share">Share</button>' : ""}
+    </div>
     ${cafe.osm ? `
       <p>${communityNote(cafe)} Check the menu and ask about the beans before visiting.</p>
-      <p class="source"><a href="${cafe.source}" target="_blank" rel="noopener">View listing · © OpenStreetMap contributors ${icon("external")}</a></p>
     ` : `
       <p>${html(cafe.description)}</p>
-      <div class="tip">
-        <h3>${icon("cup")}What to try</h3>
-        ${cafe.highlights.map(text => `<p>${html(text)}</p>`).join("")}
-      </div>
-      ${sourceNotes(cafe)}
+      <div><h3>What to try</h3>${cafe.highlights.map(text => `<p>${html(text)}</p>`).join("")}</div>
     `}
-    <div class="actions">
-      ${saveButton(cafe)}
-      ${cafe.website ? `<a class="control" href="${html(cafe.website)}" target="_blank" rel="noopener noreferrer">Website ${icon("external")}</a>` : ""}
-      <a class="control primary" href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(destination)}" target="_blank" rel="noopener">${icon("directions")}Directions</a>
-    </div>`);
+    ${cafe.tags.length ? `<div><h3>Filed under</h3><p>${sentence(cafe.tags)}</p></div>` : ""}
+    ${journalForm(cafe)}
+    ${cafe.osm
+      ? `<p class="source"><a href="${cafe.source}" target="_blank" rel="noopener">© OpenStreetMap contributors</a></p>`
+      : sourceNotes(cafe)}`, saveButton(cafe));
+  const form = panel.querySelector(".journal");
+  form.oninput = event => editJournal(event, cafe);
+  form.onsubmit = event => event.preventDefault();
+  const share = panel.querySelector(".share");
+  if (share) share.onclick = () => shareCafe(cafe, address);
+}
+
+function sentence(tags) {
+  const text = tags.join(", ").toLowerCase();
+  return text[0].toUpperCase() + text.slice(1);
 }
 
 function communityNote(cafe) {
@@ -161,7 +238,6 @@ function cityLabel(name) {
 function selectCity(name) {
   cancelLocationRequest();
   city = name;
-  if (savedOnly) return;
   exploreCity = name;
   try {
     localStorage.setItem(cityKey, name);
@@ -171,15 +247,16 @@ function selectCity(name) {
 }
 
 function chooseCity() {
-  openPanel("Choose a city or region", `
-    <input id="city-search" type="search" aria-label="Find a city or region" placeholder="Find a city or region" autocomplete="off">
-    <p id="city-empty" role="status" hidden>No matching cities or regions.</p>` + cities.map(name => `
-    <button class="option" data-city="${html(name)}" aria-pressed="${city === name}">
-      ${icon("pin")}${html(cityLabel(name))} ${city === name ? icon("check") : ""}
-    </button>`).join(""));
+  openPanel("Where to?", `
+    <input id="city-search" type="search" aria-label="Find a city" placeholder="Find a city" autocomplete="off">
+    <p id="city-empty" class="muted" role="status" hidden>No matching cities.</p>
+    <div class="rows">${cities.map(name => `
+      <button data-city="${html(name)}" aria-pressed="${city === name}">${html(cityLabel(name))}${city === name ? icon("check") : ""}</button>`).join("")}
+    </div>`);
   const options = panel.querySelectorAll("[data-city]");
   const field = byId("city-search");
-  field.focus();
+  // On a phone the keyboard would cover the list.
+  if (!matchMedia("(pointer: coarse)").matches) field.focus();
   field.oninput = () => {
     const query = normalize(field.value.trim());
     for (const option of options) option.hidden = !normalize(option.textContent).includes(query);
@@ -202,29 +279,33 @@ function chooseCity() {
 
 function chooseTags(personal = false) {
   const selected = personal ? tastes : filters;
-  const help = personal
-    ? "Pick what you like. We’ll show matches first, then cafés like the ones you’ve saved. Your choices stay in this browser."
-    : "Show cafés with all selected options. Green tags highlight specialty coffee practices.";
-  openPanel(personal ? "My taste" : "Filter cafés", `
+  openPanel(personal ? "My taste" : "Filters", `
     <form>
-      <p>${help}</p>
-      ${personal ? "" : `<label class="option">${icon("bean")}Specialty signals only
-        <input type="checkbox" name="signals" ${signalsOnly ? "checked" : ""}></label>`}
-      <div class="options">
-        ${Object.entries(tagIcons).map(([tag, glyph]) => `
-          <label class="option ${isSignal(tag) ? "signal" : ""}">${icon(glyph)}${tag}
-            <input type="checkbox" name="tag" value="${tag}" ${selected.has(tag) ? "checked" : ""}>
-          </label>`).join("")}
+      ${personal ? '<p class="muted">Cafés that match come first.</p>' : ""}
+      <div class="rows">
+        ${personal ? "" : `<label>Any sign of specialty coffee<input type="checkbox" name="signals" ${signalsOnly ? "checked" : ""}></label>`}
+        ${allTags.map(tag => `
+          <label>${tag}<input type="checkbox" name="tag" value="${tag}" ${selected.has(tag) ? "checked" : ""}></label>`).join("")}
       </div>
       <div class="actions">
-        <button type="button" class="text-button">Clear all</button>
-        <button class="control primary">${personal ? "Save taste" : "Apply filters"}</button>
+        <button type="button" class="button">Clear</button>
+        <button class="button primary">${personal ? "Save" : ""}</button>
       </div>
     </form>`);
   const form = panel.querySelector("form");
+  // Say what the button will do before it's pressed.
+  const preview = () => {
+    if (personal) return;
+    const data = new FormData(form);
+    const count = results(bookmarks(), { filters: new Set(data.getAll("tag")), signalsOnly: data.has("signals") }).length;
+    form.querySelector(".primary").textContent = count ? `Show ${countCafes(count)}` : "No cafés match";
+  };
+  form.oninput = preview;
   form.querySelector("button").onclick = () => {
     for (const input of form.querySelectorAll("input")) input.checked = false;
+    preview();
   };
+  preview();
   form.onsubmit = event => {
     event.preventDefault();
     const data = new FormData(form);
@@ -246,33 +327,6 @@ function chooseTags(personal = false) {
   };
 }
 
-function renderFilters() {
-  const labels = [...filters];
-  if (signalsOnly) labels.push("Specialty signals only");
-  activeFilters.hidden = !labels.length;
-  activeFilters.innerHTML = labels.map(label => `
-    <button class="filter-chip" aria-label="Remove ${label}" data-remove="${label}">
-      ${label} ${icon("x")}
-    </button>`).join("") + (labels.length > 1 ? '<button id="clear-filters" class="text-button">Clear filters</button>' : "");
-  updateCount("filter-count", labels.length);
-  for (const button of quickFilters) {
-    button.setAttribute("aria-pressed", filters.has(button.dataset.tag));
-  }
-}
-
-function removeFilter(button) {
-  const index = [...activeFilters.children].indexOf(button);
-  if (button.id === "clear-filters") {
-    filters.clear();
-    signalsOnly = false;
-  } else if (!filters.delete(button.dataset.remove)) {
-    signalsOnly = false;
-  }
-  render();
-  const chips = activeFilters.querySelectorAll(".filter-chip");
-  (chips[index] ?? chips[chips.length - 1] ?? byId("filter-button")).focus();
-}
-
 function clearFilters() {
   search.value = "";
   filters.clear();
@@ -280,19 +334,23 @@ function clearFilters() {
   render();
 }
 
+function setLocating(active) {
+  byId("near-me").disabled = active;
+  byId("near-me-label").textContent = active ? "Locating…" : "Near me";
+}
+
 function cancelLocationRequest() {
   locationRequest++;
-  byId("near-me").disabled = false;
+  setLocating(false);
   if (!position && sort.value === "distance") sort.value = "guide";
 }
 
 function locate(nearby) {
   const request = ++locationRequest;
-  const button = byId("near-me");
-  button.disabled = true;
+  setLocating(true);
   function unavailable() {
     if (request !== locationRequest) return;
-    button.disabled = false;
+    setLocating(false);
     if (sort.value === "distance") sort.value = "guide";
     notify("Location unavailable. Allow location access or choose a city.");
     render();
@@ -300,15 +358,15 @@ function locate(nearby) {
   if (!navigator.geolocation) return unavailable();
   navigator.geolocation.getCurrentPosition(({ coords }) => {
     if (request !== locationRequest) return;
-    button.disabled = false;
+    setLocating(false);
     position = { lat: coords.latitude, lng: coords.longitude };
     if (nearby) {
       city = exploreCity = "nearby";
       onlineStatus = "";
       community = community.filter(c => saved.has(c.id));
-      sort.value = "personal";
+      sort.value = "distance";
       clearFilters();
-      byId("directory").scrollIntoView();
+      window.scrollTo(0, 0);
     } else render();
   }, unavailable, { timeout: 8000 });
 }
@@ -329,88 +387,85 @@ async function loadNearby() {
     if (position === center) onlineStatus = "Online search unavailable. Showing local results.";
   } finally {
     byId("online").disabled = false;
-    if (city === "nearby" && position === center) render(page);
+    if (city === "nearby" && position === center) render(shown);
   }
 }
 
-function results(savedCafes) {
-  const directory = savedOnly ? savedCafes : city === "nearby" ? allCafes() : cafes;
+const countCafes = count => `${count} ${count === 1 ? "café" : "cafés"}`;
+
+function results(savedCafes, choices = { filters, signalsOnly }) {
+  const shelf = savedView
+    ? savedCafes.filter(cafe => !!journal.get(cafe.id)?.visited === (savedView === "visited"))
+    : savedCafes;
+  const directory = savedOnly ? shelf : city === "nearby" ? allCafes() : cafes;
   return searchCafes(directory, {
-    city, region: regions.get(city), query: search.value, filters, signalsOnly,
+    city, region: regions.get(city), query: search.value, ...choices,
     sort: sort.value, position, tastes, bookmarks: savedCafes,
   });
 }
 
-function card(cafe, index) {
-  const place = cafe.osm ? [cafe.address, cafe.city] : [cafe.neighborhood, city === cafe.city ? cafe.address : cafe.city];
+// Just enough to decide whether to look closer. The rest is in the sheet.
+function card(cafe) {
+  const { visited, note } = journal.get(cafe.id) ?? {};
+  const place = cafe.osm ? [cafe.address, cafe.city] : [cafe.neighborhood, city !== cafe.city && cafe.city];
   if (cafe.miles != null) place.push(`${cafe.miles.toFixed(1)} mi`);
-  const match = cafe.matches?.length ? "Your taste · " + cafe.matches.join(", ") :
-    cafe.similar?.length ? "Like your saved cafés · " + cafe.similar.join(", ") : "";
+  const reason = cafe.matches?.length ? "Your taste: " + cafe.matches.join(", ").toLowerCase() :
+    cafe.similar?.length ? "Like your saved cafés: " + cafe.similar.join(", ").toLowerCase() : "";
+  // The opening line of each note is written to stand alone. The sheet has the rest.
+  const opening = cafe.osm ? "Listed on OpenStreetMap. We haven’t checked it." : cafe.description.match(/^.*?[.!?](?=\s|$)/)?.[0] ?? cafe.description;
   return `<article data-id="${cafe.id}">
-    <span class="number">${index + 1}</span>
     <div>
       <h3><button class="details" aria-haspopup="dialog">${html(cafe.name)}</button></h3>
-      <p class="location">${html(place.filter(Boolean).join(" · "))}</p>
-      ${match ? `<p class="reason">${icon("check")}${match}</p>` : ""}
-      <p class="description">${cafe.osm ? communityNote(cafe) : html(cafe.description)}</p>
-      ${tags(cafe)}
+      <p class="muted">${html(place.filter(Boolean).join(", "))}</p>
+      <p>${html(opening)}</p>
+      ${reason ? `<p class="reason">${reason}</p>` : ""}
+      ${visited ? `<p class="visited">Been there ${shortDate(visited)}</p>` : ""}
+      ${note ? `<p class="note">“${html(note)}”</p>` : ""}
     </div>
     ${saveButton(cafe)}
   </article>`;
 }
 
 function emptyState(savedCount) {
-  if (savedOnly && !savedCount) {
-    return `<div class="empty">${icon("bookmark")}<h3>No saved cafés yet</h3>
-      <p>Use the bookmark on a café to keep it here.</p>
-      <a href="#explore" class="text-button">Explore cafés</a></div>`;
+  const empty = (glyph, title, content) => `<div class="empty">${icon(glyph)}<h3>${title}</h3>${content}</div>`;
+  if (savedOnly && !savedCount) return empty("bookmark", "Nothing saved yet", "<p>Tap the bookmark next to a café you want to visit.</p>");
+  if (city === "nearby" && !savedOnly && !search.value && !filters.size && !signalsOnly) {
+    return empty("locate", `Nothing within ${radiusMiles} miles`, '<button class="button" id="nearest">Show the nearest</button>');
   }
-  if (city === "nearby" && !search.value && !filters.size && !signalsOnly) {
-    return `<div class="empty">${icon("locate")}<h3>No guide cafés within ${radiusMiles} miles</h3>
-      <p>${onlineStatus ? "Choose a city to browse the guide." : "Try the online search above or choose a city from the guide."}</p></div>`;
-  }
-  return `<div class="empty">${icon("search")}<h3>No cafés found</h3>
-    ${city && !savedOnly ? '<button class="text-button" id="search-all">Search all cities</button>' : ""}
-    <button class="text-button" id="reset">${savedOnly ? "Show all saved cafés" : "Clear search and filters"}</button></div>`;
+  return empty("search", "No café matches that",
+    (city && !savedOnly ? '<button class="button" id="search-all">Search all cities</button>' : "") +
+    `<button class="link" id="reset">${savedOnly ? "Show all saved" : "Clear search and filters"}</button>`);
 }
 
-function updateCount(id, count) {
-  const badge = byId(id);
-  badge.textContent = count;
-  badge.hidden = !count;
-}
-
-function render(requestedPage = 0) {
+function render(count = pageSize) {
   const savedCafes = bookmarks();
   const matches = results(savedCafes);
-  page = Math.max(0, Math.min(requestedPage, Math.ceil(matches.length / pageSize) - 1));
-  const start = page * pageSize;
-  const places = matches.slice(start, start + pageSize);
-  byId("pages").hidden = matches.length <= pageSize;
-  byId("previous").disabled = page === 0;
-  byId("next").disabled = start + pageSize >= matches.length;
-  byId("range").textContent = `${start + 1}–${start + places.length} of ${matches.length}`;
-  const label = cityLabel(city);
-  byId("city-label").textContent = byId("map-caption").textContent = label;
-  const nearby = city === "nearby";
+  shown = count;
+  const places = matches.slice(0, shown);
+  const nearby = city === "nearby" && !savedOnly;
+  byId("more").hidden = matches.length <= shown;
+  byId("city-label").textContent = nearby || !city ? cityLabel(city) : city;
+  byId("result-count").textContent = countCafes(matches.length) +
+    (nearby ? ` within ${radiusMiles} miles` : "");
   byId("nearby").hidden = !nearby;
-  byId("nearby-status").textContent = `Within ${radiusMiles} miles. ${onlineStatus}`;
-  byId("results-title").textContent = savedOnly ? "Saved cafés" : nearby ? "Nearby cafés" : city ? `${city} cafés` : "All cafés";
-  byId("result-count").textContent = matches.length;
-  updateCount("nav-count", savedCafes.length);
-  updateCount("taste-count", tastes.size);
-  renderFilters();
+  byId("nearby-status").textContent = onlineStatus || "Finds more cafés by sharing your approximate location.";
+  byId("saved-views").hidden = !savedOnly || !savedCafes.length;
+  for (const button of savedViews) button.setAttribute("aria-pressed", savedView === button.dataset.view);
+  const active = filters.size + signalsOnly;
+  byId("filter-count").textContent = active;
+  byId("filter-count").hidden = !active;
+  byId("filter-button").setAttribute("aria-label", active ? `Filters, ${active} on` : "Filters");
+
   const note = byId("match-note");
   const personal = sort.value === "personal";
   const credit = places.some(c => c.osm);
-  const regional = regions.has(city) || (!city && !savedOnly);
-  note.hidden = !personal && !credit && !regional;
-  const order = tastes.size || savedCafes.length ? "Taste, saved cafés and specialty signals" : "Specialty signals";
-  note.innerHTML = (regional ? "Choose a city to see its street map. " : "") +
-    (personal ? `<button class="text-button" id="edit-taste">Edit taste</button> · ${order} first${position ? ", then distance" : ""}. ` : "") +
+  note.hidden = !personal && !credit;
+  note.innerHTML = (personal ? '<button class="link" id="edit-taste">Edit my taste</button> ' : "") +
     (credit ? '<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>' : "");
-  const mapCity = nearby ? cityForArea(position) : city;
-  const canMap = mapCity && !regional && places.every(cafe => covers(mapCity, cafe));
+
+  // A map needs one city. Saved cafés get one when they're all in the same place.
+  const mapCity = nearby ? cityForArea(position) : savedOnly ? places[0] && cityForArea(places[0]) : city;
+  const canMap = mapCity && !regions.has(mapCity) && places.every(cafe => covers(mapCity, cafe));
   mapToggle.hidden = !canMap;
   mapToggle.setAttribute("aria-pressed", showMap);
   byId("map-panel").hidden = !showMap || !canMap;
@@ -418,26 +473,67 @@ function render(requestedPage = 0) {
   cards.innerHTML = places.length ? places.map(card).join("") : emptyState(savedCafes.length);
 }
 
-function showPage(number) {
-  render(number);
-  byId("results-title").focus({ preventScroll: true });
-  byId("directory").scrollIntoView();
+function showFromTop() {
+  render();
+  byId("title").focus({ preventScroll: true });
+  window.scrollTo(0, 0);
 }
 
 function navigate() {
   cancelLocationRequest();
   savedOnly = location.hash === "#saved";
+  savedView = "";
   city = savedOnly ? "" : exploreCity;
-  document.querySelector(".intro").hidden = savedOnly;
+  byId("city-button").hidden = byId("near-me").hidden = savedOnly;
+  byId("saved-title").hidden = !savedOnly;
   byId("nav-explore").setAttribute("aria-current", savedOnly ? "false" : "page");
   byId("nav-saved").setAttribute("aria-current", savedOnly ? "page" : "false");
   clearFilters();
-  if (location.hash !== "#directory") window.scrollTo(0, 0);
+  window.scrollTo(0, 0);
 }
 
-function compactLabels() {
-  search.placeholder = smallScreen.matches ? "Search" : search.getAttribute("aria-label");
-  byId("view-label").textContent = smallScreen.matches ? "Map" : mapToggle.getAttribute("aria-label");
+function setupInstall() {
+  const button = byId("install-button");
+  const installed = matchMedia("(display-mode: standalone)").matches || navigator.standalone;
+  // Installation needs HTTPS. The portable file and LAN preview can't offer it.
+  button.hidden = !isIOS || installed || !window.isSecureContext || location.protocol === "file:";
+  window.addEventListener("beforeinstallprompt", event => {
+    event.preventDefault();
+    installPrompt = event;
+    button.hidden = false;
+  });
+  window.addEventListener("appinstalled", () => { button.hidden = true; });
+  button.onclick = () => {
+    if (installPrompt) {
+      installPrompt.prompt();
+      installPrompt = null;
+      button.hidden = true;
+      return;
+    }
+    openPanel("Add to Home Screen", `
+      <ol>
+        <li>Open this page in Safari.</li>
+        <li>Tap <strong>Share</strong>. It may be under the ••• menu.</li>
+        <li>Tap <strong>Add to Home Screen</strong>, then <strong>Add</strong>.</li>
+        <li>Open the app once while online to download the maps.</li>
+      </ol>
+      <p class="muted">Do this before saving cafés. The app keeps its own list, separate from Safari.</p>`);
+  };
+}
+
+// Read each item on its own, so one damaged entry can't take the others with it.
+function restore(key, use) {
+  let text;
+  try {
+    text = localStorage.getItem(key);
+    if (text) use(JSON.parse(text));
+  } catch {
+    notify("Some saved data couldn’t be read.");
+    try {
+      // The next save would replace it. Keep a copy.
+      if (text) localStorage.setItem(`${key}.damaged`, text);
+    } catch { /* Storage is unavailable. */ }
+  }
 }
 
 function start() {
@@ -446,52 +542,49 @@ function start() {
   try {
     const lastCity = localStorage.getItem(cityKey);
     if (cities.includes(lastCity)) exploreCity = lastCity;
-    // Keep bookmarks even if a directory update temporarily omits a café.
-    saved = new Set(JSON.parse(localStorage.getItem(storageKey) || "[]"));
-    community = JSON.parse(localStorage.getItem("good-grounds.community") || "[]")
-      .map(mapListing).filter(cafe => cafe && saved.has(cafe.id));
-    tastes = new Set(JSON.parse(localStorage.getItem("good-grounds.tastes") || "[]")
-      .filter(tag => Object.hasOwn(tagIcons, tag)));
+  } catch { /* Start with the first city. */ }
+  // Keep bookmarks even if a directory update temporarily omits a café.
+  restore(storageKey, ids => { saved = new Set(ids); });
+  restore(journalKey, entries => { journal = readJournal(entries); });
+  restore("good-grounds.community", rows => {
+    community = rows.map(mapListing).filter(cafe => cafe && saved.has(cafe.id));
+  });
+  restore("good-grounds.tastes", tags => {
+    tastes = new Set(tags.filter(tag => allTags.includes(tag)));
     if (tastes.size) sort.value = "personal";
-  } catch {
-    notify("Couldn’t read saved cafés in this browser.");
-  }
+  });
 
-  byId("guide-button").onclick = () => openPanel("Guide notes", `
-    <p>Choose All cities to search the whole guide. Combine places, flavors and brewing methods, like “pandan San Jose” or “Sacramento pour over”. Pick one city to see the map. The guide remembers your last city or region on this device.</p>
-    <h3>What counts as specialty?</h3>
-    <p>Green tags highlight practices such as sourcing from producers, offering single origins or roasting on site. These clues come from guide notes or community listings. They don’t certify quality. Star ratings play no part.</p>
-    <h3>Before you go</h3>
-    <p>Open Sources on a café to see its references and the date recorded in the guide. Check the café’s website for today’s hours and offerings. “Nearest first” uses straight-line distance from your location.</p>
-    <h3>Take the guide with you</h3>
-    <p>Bookmarks stay in this browser. Once the guide finishes downloading, you can browse the maps and directory offline. Websites and directions need a connection.</p>`);
+  byId("guide-button").onclick = () => openPanel("About", `
+    <p>${cafes.length} cafés, most of them in California. We looked at how each one sources, roasts and brews its coffee, and ignored star ratings.</p>
+    <p>Hours change, so check the café’s website before you go. The date on each page is when we last checked it.</p>
+    <p>What you save and write stays on this device. If you clear this site’s data, it’s gone. The guide and its maps work without a signal once they’ve downloaded.</p>`);
   byId("city-button").onclick = chooseCity;
   byId("filter-button").onclick = () => chooseTags(false);
-  byId("taste").onclick = () => chooseTags(true);
   byId("near-me").onclick = () => locate(true);
   byId("online").onclick = loadNearby;
-  byId("previous").onclick = () => showPage(page - 1);
-  byId("next").onclick = () => showPage(page + 1);
-  activeFilters.onclick = event => {
-    const button = event.target.closest("button");
-    if (button) removeFilter(button);
+  byId("more").onclick = () => {
+    const next = shown;
+    render(shown + pageSize);
+    cards.children[next].querySelector(".details").focus();
   };
-  for (const button of quickFilters) {
+  for (const button of savedViews) {
     button.onclick = () => {
-      toggle(filters, button.dataset.tag);
+      savedView = button.dataset.view;
       render();
     };
   }
   mapToggle.onclick = () => {
     showMap = !showMap;
-    render(page);
+    render(shown);
   };
   search.oninput = () => render();
+  search.onkeydown = event => {
+    if (event.key === "Enter" && !event.isComposing) search.blur();
+  };
   sort.onchange = () => sort.value === "distance" && !position ? locate(false) : render();
   document.querySelector(".skip-link").onclick = event => {
     event.preventDefault();
-    byId("directory").focus();
-    byId("directory").scrollIntoView();
+    byId("title").focus();
   };
   document.addEventListener("click", event => {
     const button = event.target.closest("button");
@@ -501,7 +594,12 @@ function start() {
     if (button.id === "edit-taste") chooseTags(true);
     if (button.id === "search-all") {
       selectCity("");
-      showPage(0);
+      showFromTop();
+    }
+    if (button.id === "nearest") {
+      selectCity("");
+      sort.value = "distance";
+      showFromTop();
     }
     if (button.id === "reset") {
       navigate();
@@ -514,9 +612,10 @@ function start() {
       search.focus();
     }
   });
+  // Safari only shows pressed states when the page listens for touches.
+  document.addEventListener("touchstart", () => {}, { passive: true });
   window.addEventListener("hashchange", navigate);
-  smallScreen.onchange = compactLabels;
-  compactLabels();
+  setupInstall();
   navigate();
 }
 

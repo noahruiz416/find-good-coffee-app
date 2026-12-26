@@ -69,7 +69,7 @@ const icons = {
   minus: '<path d="M5 12h14"/>',
   fit: '<circle cx="12" cy="12" r="6.5"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/><circle cx="12" cy="12" r="1.2" fill="currentColor" stroke="none"/>',
 };
-const pinShape = '<svg aria-hidden="true" viewBox="0 0 36 45"><path d="M18 1.8C9.5 1.8 3.2 8 3.2 16.4c0 8.9 10.2 20.1 13.5 24.4.7.9 1.9.9 2.6 0 3.2-4.3 13.5-15.5 13.5-24.4C32.8 8 26.5 1.8 18 1.8Z"/></svg>';
+const pinShape = '<svg aria-hidden="true" viewBox="0 0 36 45"><path d="M18 1.8C9.5 1.8 3.2 8 3.2 16.4c0 8.9 10.2 20.1 13.5 24.4.7.9 1.9.9 2.6 0 3.2-4.3 13.5-15.5 13.5-24.4C32.8 8 26.5 1.8 18 1.8Z"/><circle cx="18" cy="16.5" r="5"/></svg>';
 const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
 
 function project(lat, lng, sheet) {
@@ -296,7 +296,7 @@ export function createMap(container, { onSelect } = {}) {
       node.style.top = py + "px";
       node.hidden = px < -20 || py < -5 || px > width + 20 || py > height + 45;
       if (node.hidden) continue;
-      // Pivot around the tip to keep neighboring numbers readable at low zoom.
+      // Pivot around the tip to keep neighboring pins apart at low zoom.
       const positions = [[px, py - 24, 0], [px - 24, py, -90], [px + 24, py, 90]];
       const [x, y, tilt] = positions.find(([x, y]) =>
         x >= 15 && x <= width - 15 &&
@@ -363,19 +363,18 @@ export function createMap(container, { onSelect } = {}) {
     for (const [id,node] of markerNodes) {
       if (!nextIds.has(id)) { node.remove(); markerNodes.delete(id); }
     }
-    activePlaces.forEach((place, index) => {
+    activePlaces.forEach(place => {
       let pin = markerNodes.get(place.id);
       if (!pin) {
         pin = element("button", "coffee-carto-pin", markers);
         pin.type = "button";
-        pin.innerHTML = pinShape + "<span></span>";
+        pin.innerHTML = pinShape;
         pin.addEventListener("click", () => {
           select(place.id);
           onSelect?.(place.id);
         });
         markerNodes.set(place.id, pin);
       }
-      pin.lastElementChild.textContent = place.mapNumber ?? index + 1;
       pin.setAttribute("aria-label", place.name);
       pin.title = place.name;
     });

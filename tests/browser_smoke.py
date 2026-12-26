@@ -7,6 +7,7 @@ the first load.
 
 import argparse
 import os
+import re
 import shutil
 
 from playwright.sync_api import expect, sync_playwright
@@ -19,13 +20,12 @@ def check_guide(browser, url, width):
     page.set_default_timeout(5000)
     find = page.locator
     search = find("#search")
-    chips = find("#active-filters .filter-chip")
     academic = find('[data-id="academic-second"]')
 
     def choose_city(name):
         find("#city-button").click()
         find(f'[data-city="{name}"]').click()
-        expect(find("#city-label")).to_contain_text(name or "All cities")
+        expect(find("#city-label")).to_have_text(name or "All cities")
 
     page.goto(url, timeout=30000)
     page.wait_for_function("!!navigator.serviceWorker?.controller", timeout=30000)
@@ -44,18 +44,21 @@ def check_guide(browser, url, width):
     page.reload()
     expect(find("#city-label")).to_have_text("All cities")
     expect(find("#view-toggle")).to_be_hidden()
-    find("#next").click()
-    expect(find("#previous")).to_be_enabled()
+    find("#more").click()
+    expect(find("article")).to_have_count(24)
     search.fill("pandan san jose")
     expect(academic).to_be_visible()
+    search.press("Enter")
+    expect(search).not_to_be_focused()
     search.clear()
-    expect(find("#previous")).to_be_disabled()
+    expect(find("article")).to_have_count(12)
 
     # A late location callback must not supersede a subsequent city pick.
     page.evaluate("""navigator.geolocation.getCurrentPosition = success => {
         window.resolveLocation = () => success({coords: {latitude: 45.52, longitude: -122.67}});
     }""")
     find("#near-me").click()
+    expect(find("#near-me")).to_have_text("Locating…")
     choose_city("Sacramento")
     page.evaluate("window.resolveLocation()")
     expect(find("#city-label")).to_contain_text("Sacramento")
@@ -80,35 +83,111 @@ def check_guide(browser, url, width):
     expect(search).to_have_value("pandan san jose")
     expect(academic).to_be_visible()
 
+    # The badge counts filters, and clearing them keeps the search.
     find("#filter-button").click()
     for selector in ('[name="signals"]', '[value="Decaf"]', '[value="Espresso"]'):
         find("#panel " + selector).check()
     find("#panel form .primary").click()
-    expect(chips).to_have_count(3)
-    assert page.evaluate("document.body.scrollWidth <= innerWidth"), "Filters overflow the viewport"
-    chips.filter(has_text="Decaf").press("Enter")
-    expect(chips).to_have_count(2)
-    expect(find(".filter-chip:focus")).to_have_count(1)
-    find("#clear-filters").click()
-    expect(chips).to_have_count(0)
-    expect(find("#filter-button")).to_be_focused()
+    expect(find("#filter-count")).to_have_text("3")
+    find("#filter-button").click()
+    find("#panel form .actions button").first.click()
+    expect(find("#panel form .primary")).to_have_text("Show 1 café")
+    find("#panel form .primary").click()
+    expect(find("#filter-count")).to_be_hidden()
     expect(search).to_have_value("pandan san jose")
     academic.locator(".bookmark").click()
 
-    # A city selected in Saved must not replace the remembered Explore scope.
+    # Saved shows everything, with a map when it's all in one city.
     choose_city("Sacramento")
     find("#nav-saved").click()
-    expect(find("#city-label")).to_have_text("All cities")
-    choose_city("San Jose")
+    expect(find("#saved-title")).to_be_visible()
+    expect(find("#city-button")).to_be_hidden()
     expect(academic).to_be_visible()
+    expect(find("#view-toggle")).to_be_visible()
     page.reload()
     expect(academic).to_be_visible()
     find("#nav-explore").click()
-    expect(find("#city-label")).to_contain_text("Sacramento")
+    expect(find("#city-label")).to_have_text("Sacramento")
+
+    # Notes save as you type, bookmark the café, and survive a reload.
+    choose_city("Portland")
+    heart = find('[data-id="heart-burnside"]')
+    heart.locator(".details").click()
+    find('.journal [name="been"]').check()
+    find('.journal [name="note"]').fill("Order <the> washed Ethiopia")
+    find("#panel .close").click()
+    expect(heart.locator(".note")).to_have_text("“Order <the> washed Ethiopia”")
+    expect(heart.locator(".details")).to_be_focused()
+    page.reload()
+    expect(heart.locator(".visited")).to_contain_text("Been there")
+    find("#nav-saved").click()
+    find('[data-view="visited"]').click()
+    expect(find("article")).to_have_count(1)
+    expect(heart).to_be_visible()
+    find('[data-view="try"]').click()
+    expect(academic).to_be_visible()
+    expect(heart).to_be_hidden()
+    if width < 620:
+        box = find("nav").bounding_box()
+        assert abs(box["y"] + box["height"] - 800) < 1, "Tab bar is not at the bottom"
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), "Saved overflows the viewport"
+
+    # With nothing nearby, offer the closest guide cafés instead of a dead end.
+    find("#nav-explore").click()
+    page.evaluate("""() => { navigator.geolocation.getCurrentPosition = success =>
+        success({coords: {latitude: 39.53, longitude: -119.81}}); }""")
+    find("#near-me").click()
+    find("#nearest").click()
+    expect(find("article").first).to_contain_text("Truckee")
     expect(find("#data-warning")).to_be_hidden()
     assert not errors, errors
     page.close()
-    print(f"{width}px passed offline search, filters, map, location and bookmarks")
+    print(f"{width}px passed offline search, filters, map, location, bookmarks and notes")
+
+
+def check_iphone(playwright, browser, url):
+    """Chromium with an iPhone profile covers our logic. It can't test Safari itself."""
+    device = {k: v for k, v in playwright.devices["iPhone 13"].items() if k != "default_browser_type"}
+    context = browser.new_context(**device)
+    page = context.new_page()
+    page.goto(url)
+    page.locator("article").first.wait_for()
+    assert page.evaluate("innerWidth") == 390, "Content is wider than the phone"
+    page.locator("#install-button").click()
+    expect(page.locator("#panel ol li")).to_have_count(4)
+    page.locator("#panel .close").click()
+    page.locator(".details").first.click()
+    expect(page.locator(".actions .primary")).to_have_attribute("href", re.compile(r"^https://maps\.apple\.com/"))
+    page.locator("#panel .close").click()
+    page.locator("#city-button").click()
+    expect(page.locator("#city-search")).not_to_be_focused()
+    page.locator("#panel .close").click()
+
+    # One damaged item must not hide or destroy the others.
+    page.evaluate("""() => {
+        localStorage['good-grounds.saved'] = '["heart-burnside"';
+        localStorage['good-grounds.journal'] = '{"heart-burnside":{"visited":"","note":"Keep me"}}';
+    }""")
+    page.reload()
+    expect(page.locator(".note")).to_have_text("“Keep me”")
+    expect(page.locator("#toast")).to_contain_text("couldn’t be read")
+    assert page.evaluate("localStorage['good-grounds.saved.damaged']") == '["heart-burnside"'
+
+    # Messages must show above an open sheet.
+    page.evaluate("() => { navigator.share = () => Promise.reject(new Error('test')); }")
+    page.locator(".details").first.click()
+    page.locator("#panel .share").click()
+    expect(page.locator("#panel > #toast")).to_have_text("Couldn’t share this café.")
+    context.close()
+
+    context = browser.new_context(**device)
+    context.add_init_script("Object.defineProperty(navigator, 'standalone', {value: true})")
+    page = context.new_page()
+    page.goto(url)
+    expect(page.locator("article").first).to_be_visible()
+    expect(page.locator("#install-button")).to_be_hidden()
+    context.close()
+    print("iPhone profile passed installation tip and Apple Maps directions")
 
 
 if __name__ == "__main__":
@@ -119,4 +198,5 @@ if __name__ == "__main__":
         browser = playwright.chromium.launch(executable_path=os.getenv("CHROMIUM_PATH") or shutil.which("chromium"))
         for width in (1360, 390, 320):
             check_guide(browser, args.url, width)
+        check_iphone(playwright, browser, args.url)
         browser.close()

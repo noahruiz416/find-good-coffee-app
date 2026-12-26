@@ -5,7 +5,7 @@
   width: 100%;
   height: 100%;
   min-height: inherit;
-  background: #eae7df;
+  background: var(--fill, #eae7df);
   color: #42473b;
   cursor: grab;
   touch-action: none;
@@ -23,7 +23,7 @@
 .coffee-carto button { -webkit-appearance: none; appearance: none; cursor: pointer; font: inherit; }
 .coffee-carto button:focus-visible, .coffee-carto a:focus-visible { outline: 2px solid #493523; outline-offset: 2px; }
 .coffee-carto .coffee-carto-pin {
-  --pin-fill: #b8512c;
+  --pin-fill: #a7482d;
   position: absolute; display: block; width: 34px; height: 42px;
   padding: 0; border: 0; margin: 0; background: transparent; border-radius: 50%;
   transform-origin: 50% 95%;
@@ -33,11 +33,7 @@
 .coffee-carto-pin[hidden], .coffee-carto [hidden] { display: none; }
 .coffee-carto-pin svg { display: block; width: 100%; height: 100%; }
 .coffee-carto-pin path { fill: var(--pin-fill); stroke: #fffcf4; stroke-width: 2.3px; }
-.coffee-carto-pin span {
-  position: absolute; top: 9px; left: 0; width: 100%; text-align: center;
-  transform: rotate(calc(-1 * var(--tilt)));
-  font: 700 12px/13px "DM Sans", Arial, sans-serif; font-variant-numeric: tabular-nums;
-}
+.coffee-carto-pin circle { fill: #fff; }
 .coffee-carto-pin:hover, .coffee-carto-pin:focus-visible, .coffee-carto-pin[aria-pressed="true"] {
   --pin-fill: #583a2b; z-index: 2;
 }
