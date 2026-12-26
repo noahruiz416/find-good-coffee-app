@@ -1,5 +1,26 @@
 # Good Grounds release notes
 
+## Iteration 11 — Debugging before first use
+
+**December 26, 2026 · Draft for review**
+
+- **Safer saved data:** One damaged item no longer hides the rest or lets the next save overwrite them. The app keeps a copy of anything it can’t read.
+- **Near me** shows “Locating…” while it waits for your position.
+- **Choosing a city** on a phone no longer opens the keyboard over the list.
+- **Return** in the search field closes the keyboard.
+- **Messages** now appear above an open sheet.
+
+**Owner review**
+
+- [ ] Publish the guide, add it to an iPhone Home Screen and try Near me with location allowed and denied.
+- [ ] Add a note, close the app fully and reopen it in airplane mode.
+
+**Checks and limits**
+
+The app was run in WebKitGTK 2.52.6, which shares Safari’s engine. The list, map, notes, filters and city picker worked. So did a reload with the server stopped. A sweep at 320 pixels opened all 108 cafés and every city map. The JavaScript, export, directory and Chromium checks passed, with new tests for the fixes above. The single-file export opened with its font.
+
+WebKitGTK is not iOS. Home Screen installation, the iPhone keyboard, the location prompt, the share sheet and the publishing workflow still need a real device or a first run. Café hours and websites were not rechecked.
+
 ## Iteration 10 — Less template, more guide
 
 **December 26, 2026 · Draft for review**

@@ -55,6 +55,8 @@ const map = createMap(byId("map-canvas"), { onSelect: showCafe });
 
 function notify(message) {
   const toast = byId("toast");
+  // An open sheet covers everything outside it.
+  (panel.open ? panel : document.body).append(toast);
   toast.textContent = message;
   toast.hidden = false;
   clearTimeout(toastTimer);
@@ -253,7 +255,8 @@ function chooseCity() {
     </div>`);
   const options = panel.querySelectorAll("[data-city]");
   const field = byId("city-search");
-  field.focus();
+  // On a phone the keyboard would cover the list.
+  if (!matchMedia("(pointer: coarse)").matches) field.focus();
   field.oninput = () => {
     const query = normalize(field.value.trim());
     for (const option of options) option.hidden = !normalize(option.textContent).includes(query);
@@ -331,19 +334,23 @@ function clearFilters() {
   render();
 }
 
+function setLocating(active) {
+  byId("near-me").disabled = active;
+  byId("near-me-label").textContent = active ? "Locating…" : "Near me";
+}
+
 function cancelLocationRequest() {
   locationRequest++;
-  byId("near-me").disabled = false;
+  setLocating(false);
   if (!position && sort.value === "distance") sort.value = "guide";
 }
 
 function locate(nearby) {
   const request = ++locationRequest;
-  const button = byId("near-me");
-  button.disabled = true;
+  setLocating(true);
   function unavailable() {
     if (request !== locationRequest) return;
-    button.disabled = false;
+    setLocating(false);
     if (sort.value === "distance") sort.value = "guide";
     notify("Location unavailable. Allow location access or choose a city.");
     render();
@@ -351,7 +358,7 @@ function locate(nearby) {
   if (!navigator.geolocation) return unavailable();
   navigator.geolocation.getCurrentPosition(({ coords }) => {
     if (request !== locationRequest) return;
-    button.disabled = false;
+    setLocating(false);
     position = { lat: coords.latitude, lng: coords.longitude };
     if (nearby) {
       city = exploreCity = "nearby";
@@ -514,23 +521,38 @@ function setupInstall() {
   };
 }
 
+// Read each item on its own, so one damaged entry can't take the others with it.
+function restore(key, use) {
+  let text;
+  try {
+    text = localStorage.getItem(key);
+    if (text) use(JSON.parse(text));
+  } catch {
+    notify("Some saved data couldn’t be read.");
+    try {
+      // The next save would replace it. Keep a copy.
+      if (text) localStorage.setItem(`${key}.damaged`, text);
+    } catch { /* Storage is unavailable. */ }
+  }
+}
+
 function start() {
   cities = [...new Set(cafes.map(cafe => cafe.city))].sort();
   cities.unshift("", ...[...regions.keys()].filter(name => cafes.some(regions.get(name))));
   try {
     const lastCity = localStorage.getItem(cityKey);
     if (cities.includes(lastCity)) exploreCity = lastCity;
-    // Keep bookmarks even if a directory update temporarily omits a café.
-    saved = new Set(JSON.parse(localStorage.getItem(storageKey) || "[]"));
-    community = JSON.parse(localStorage.getItem("good-grounds.community") || "[]")
-      .map(mapListing).filter(cafe => cafe && saved.has(cafe.id));
-    tastes = new Set(JSON.parse(localStorage.getItem("good-grounds.tastes") || "[]")
-      .filter(tag => allTags.includes(tag)));
+  } catch { /* Start with the first city. */ }
+  // Keep bookmarks even if a directory update temporarily omits a café.
+  restore(storageKey, ids => { saved = new Set(ids); });
+  restore(journalKey, entries => { journal = readJournal(entries); });
+  restore("good-grounds.community", rows => {
+    community = rows.map(mapListing).filter(cafe => cafe && saved.has(cafe.id));
+  });
+  restore("good-grounds.tastes", tags => {
+    tastes = new Set(tags.filter(tag => allTags.includes(tag)));
     if (tastes.size) sort.value = "personal";
-    journal = readJournal(JSON.parse(localStorage.getItem(journalKey) || "{}"));
-  } catch {
-    notify("Couldn’t read saved cafés in this browser.");
-  }
+  });
 
   byId("guide-button").onclick = () => openPanel("About", `
     <p>${cafes.length} cafés, most of them in California. We looked at how each one sources, roasts and brews its coffee, and ignored star ratings.</p>
@@ -556,6 +578,9 @@ function start() {
     render(shown);
   };
   search.oninput = () => render();
+  search.onkeydown = event => {
+    if (event.key === "Enter" && !event.isComposing) search.blur();
+  };
   sort.onchange = () => sort.value === "distance" && !position ? locate(false) : render();
   document.querySelector(".skip-link").onclick = event => {
     event.preventDefault();

@@ -63,7 +63,7 @@ button:active, .button:active { opacity: .6; }
   min-height: 44px; padding: 0 16px; border-radius: 8px;
   background: var(--fill); color: var(--ink); font-size: 15px; font-weight: 600;
 }
-.button:disabled { opacity: .45; }
+button:disabled { opacity: .45; }
 .button.primary { background: var(--brand); color: #fff; }
 .link { display: inline-flex; align-items: center; gap: 6px; flex: none; min-height: 44px; font-size: 15px; font-weight: 600; }
 .icon-button { position: relative; display: grid; place-items: center; flex: none; width: 44px; height: 44px; }

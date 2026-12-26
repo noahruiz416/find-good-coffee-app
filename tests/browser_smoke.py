@@ -48,6 +48,8 @@ def check_guide(browser, url, width):
     expect(find("article")).to_have_count(24)
     search.fill("pandan san jose")
     expect(academic).to_be_visible()
+    search.press("Enter")
+    expect(search).not_to_be_focused()
     search.clear()
     expect(find("article")).to_have_count(12)
 
@@ -56,6 +58,7 @@ def check_guide(browser, url, width):
         window.resolveLocation = () => success({coords: {latitude: 45.52, longitude: -122.67}});
     }""")
     find("#near-me").click()
+    expect(find("#near-me")).to_have_text("Locating…")
     choose_city("Sacramento")
     page.evaluate("window.resolveLocation()")
     expect(find("#city-label")).to_contain_text("Sacramento")
@@ -156,6 +159,25 @@ def check_iphone(playwright, browser, url):
     page.locator(".details").first.click()
     expect(page.locator(".actions .primary")).to_have_attribute("href", re.compile(r"^https://maps\.apple\.com/"))
     page.locator("#panel .close").click()
+    page.locator("#city-button").click()
+    expect(page.locator("#city-search")).not_to_be_focused()
+    page.locator("#panel .close").click()
+
+    # One damaged item must not hide or destroy the others.
+    page.evaluate("""() => {
+        localStorage['good-grounds.saved'] = '["heart-burnside"';
+        localStorage['good-grounds.journal'] = '{"heart-burnside":{"visited":"","note":"Keep me"}}';
+    }""")
+    page.reload()
+    expect(page.locator(".note")).to_have_text("“Keep me”")
+    expect(page.locator("#toast")).to_contain_text("couldn’t be read")
+    assert page.evaluate("localStorage['good-grounds.saved.damaged']") == '["heart-burnside"'
+
+    # Messages must show above an open sheet.
+    page.evaluate("() => { navigator.share = () => Promise.reject(new Error('test')); }")
+    page.locator(".details").first.click()
+    page.locator("#panel .share").click()
+    expect(page.locator("#panel > #toast")).to_have_text("Couldn’t share this café.")
     context.close()
 
     context = browser.new_context(**device)
