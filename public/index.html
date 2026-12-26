@@ -6,6 +6,7 @@
   <meta name="theme-color" content="#f7f4ed">
   <meta name="description" content="A field guide to specialty coffee. Explore café maps, discover what to order, and save your favorite stops.">
   <title>Good Grounds — Specialty Coffee Atlas</title>
+  <meta name="apple-mobile-web-app-title" content="Good Grounds">
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./icons/mark.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
@@ -44,6 +45,11 @@
       <img class="intro-art" src="./images/atlas-cup.webp" alt="" width="960" height="321">
     </section>
 
+    <div id="install" class="install" hidden>
+      <button id="install-button" class="text-button" aria-haspopup="dialog">Add to your Home Screen</button>
+      <button id="install-dismiss" class="icon-button" aria-label="Dismiss installation tip"><span data-icon="x"></span></button>
+    </div>
+
     <section class="toolbar" aria-label="Find cafés">
       <button id="city-button" class="control city-button" aria-haspopup="dialog">
         <span data-icon="pin"></span><span id="city-label">Portland, OR</span><span data-icon="chevron"></span>
@@ -79,6 +85,11 @@
           </label>
           <button id="view-toggle" class="view-toggle" aria-pressed="true" aria-controls="map-panel" aria-label="Show map"><span data-icon="map"></span><span id="view-label">Show map</span><span class="switch" aria-hidden="true"></span></button>
         </div>
+      </div>
+      <div id="saved-views" role="group" aria-label="Saved cafés" hidden>
+        <button class="control quick-filter" data-view="" aria-pressed="true">All</button>
+        <button class="control quick-filter" data-view="try" aria-pressed="false">Want to try</button>
+        <button class="control quick-filter" data-view="visited" aria-pressed="false">Been there</button>
       </div>
       <div id="match-note" hidden></div>
       <div class="workspace">

@@ -14,6 +14,9 @@ See [release notes](RELEASE_NOTES.md) for changes, test results, and review chec
 - Remove an active filter by selecting its label. With several filters applied, **Clear filters** removes them together and keeps the search text.
 - The **Multi-roaster** filter finds cafés that describe serving coffee from several roasters. Some other tags describe a roaster’s range of beans. Ask the café which coffees are available on the day.
 - **My taste** saves preferences in this browser. **For you** ranks cafés by the number of matching preferences, then specialty traits shared with other bookmarked cafés, then the presence of any specialty trait. When location is available, the closer café wins a tie. Remaining ties keep directory order.
+- Open a café and tick **I’ve been here** or write a note. Both save as you type and bookmark the café. **Saved** can then show **Want to try** or **Been there**. Removing the bookmark hides the café from Saved but keeps its visit and note on the device.
+- If nothing is within two miles, **Show the nearest guide cafés** sorts the whole guide by distance.
+- **Share** sends a café’s name, address and website where the browser supports sharing. **Directions** opens Apple Maps on iPhone and iPad and Google Maps elsewhere.
 - The **Filters** menu requires a match for every selected option. Green tags mark practices described in the guide or explicitly tagged on OpenStreetMap. **Specialty signals only** requires at least one of these tags. This is a discovery aid. It does not measure cup quality or certify a business. Reviews and popularity have no weight.
 - **Find coffee near me** requests browser location and checks the guide and saved listings within two miles. Location stays in memory while the page is open. The guide works without permission through the city selector.
 - **Search OpenStreetMap** is optional. The browser sends a point rounded to two decimal places to `overpass-api.de`, then filters the results locally using the exact location. Community data comes from [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) under the ODbL. Coverage and coffee details vary. Outside the bundled maps, results appear as a list with directions. Saved community listings are browser-local snapshots.
@@ -61,7 +64,7 @@ uv run --locked app.py --no-open
 uv run --locked app.py --no-open --port 8780
 ```
 
-Saved places, preferences and the last manual Explore location stay in the browser profile on this device. Use the same address and port when you return.
+Saved places, visits, notes, preferences and the last manual Explore location stay in the browser profile on this device. Use the same address and port when you return.
 
 ## Use on a phone
 
@@ -79,7 +82,13 @@ On your phone, open `http://<your-computer-LAN-IP>:8765/`. The default launcher 
 uv run --locked app.py --prepare-static
 ```
 
-Open the HTTPS address in Safari on iOS (**Share → Add to Home Screen**) or Chrome on Android (**Install app** or **Add to Home screen**). Ordinary LAN HTTP is suitable for preview but is not a secure context for a service worker or device location.
+Open the HTTPS address in Safari on iOS (**Share → Add to Home Screen**) or Chrome on Android (**Install app** or **Add to Home screen**). On a phone, the guide shows a tip with these steps until it is dismissed or installed. On iOS, install before saving cafés: the Home Screen app keeps its own bookmarks and notes, separate from Safari.
+
+To host with GitHub Pages, merge [the publishing workflow](.github/workflows/pages.yml) to `main`, set **Settings → Pages → Source** to **GitHub Actions**, then run **Publish guide** from the Actions tab. It never runs by itself. **The published site is normally public even when the repository is private**, and Pages on a private repository needs a paid GitHub plan. Without one, upload the `public/` folder to another HTTPS static host.
+
+This is a Home Screen web app, not an App Store download. An App Store or TestFlight version would need a native wrapper, a Mac or cloud Mac build with Xcode, a paid Apple Developer account and Apple’s review.
+
+ Ordinary LAN HTTP is suitable for preview but is not a secure context for a service worker or device location.
 
 ## Offline and updates
 

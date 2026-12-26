@@ -20,6 +20,7 @@ const drawings = {
   x: '<path d="m6 6 12 12M18 6 6 18"/>',
   external: '<path d="M13 4h7v7m0-7-10 10M9 5H5v14h14v-5"/>',
   directions: '<path d="m12 2 10 10-10 10L2 12zM8 15v-4h8m-3-3 3 3-3 3"/>',
+  share: '<path d="M12 15V3m-4 4 4-4 4 4M8 10H5v11h14V10h-3"/>',
   arrow: '<path d="M4 12h15m-6-6 6 6-6 6"/>',
   globe: '<circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/>'
 };

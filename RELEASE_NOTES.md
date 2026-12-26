@@ -1,5 +1,32 @@
 # Good Grounds release notes
 
+## Iteration 8 — iPhone app feel and a visit journal
+
+**December 26, 2026 · Draft for review**
+
+- **Phone layout:** Explore and Saved move to a tab bar at the bottom, clear of the home indicator. The page also respects the notch in landscape.
+- **Installation:** iPhones see a dismissible tip with Add to Home Screen steps. Android browsers that support it get their own install prompt. The tip stays hidden in the installed app.
+- **Visit journal:** Mark a café as visited, set the date and write a note. Entries save as you type. Saved can show All, Want to try or Been there.
+- **Near me:** When no café is within two miles, one tap lists the nearest guide cafés.
+- **Share and directions:** Share a café from its details. Directions open Apple Maps on iPhone and iPad.
+- **Hosting:** A manually started GitHub Pages workflow can publish the guide over HTTPS, which installation requires. Nothing has been published.
+
+The café directory, maps and existing bookmarks are unchanged.
+
+**Owner review**
+
+- [ ] Choose a host. For GitHub Pages, follow [Use on a phone](README.md#use-on-a-phone). The published site is public.
+- [ ] On an iPhone, open the HTTPS address in Safari, follow the tip and launch the app from the Home Screen. Check the tab bar and the top of the page.
+- [ ] In the installed app, mark a café visited, add a note, close the app fully and reopen it.
+- [ ] After one complete online load, switch on airplane mode and open a city map.
+- [ ] Try Near me, Share and Directions.
+
+**Checks and limits**
+
+Nineteen JavaScript tests, two export tests and the directory validator passed. Chromium checks passed at 1360, 390 and 320 pixels, covering offline use, search, maps, bookmarks, notes and the nearest-café fallback. An iPhone profile in Chromium covered the tip and Apple Maps links. The same checks passed from a subfolder, as GitHub Pages would serve it.
+
+Not yet checked: Safari, a physical iPhone, Android’s install prompt, the native share sheet and the publishing workflow. Visits and notes have no backup or sync. On iOS, data in Safari may not carry over to the Home Screen app. This is not an App Store release.
+
 ## Iteration 7 — Search across cities and tasting notes
 
 **December 13, 2026 · Draft for review**
