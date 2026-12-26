@@ -1,5 +1,33 @@
 # Good Grounds release notes
 
+## Iteration 9 — Say it once
+
+**December 26, 2026 · Draft for review**
+
+A redesign that takes its cues from Dila and Vibe: one large title, the system font, plain cards, one accent color and sheets that slide up on a phone. It follows the device’s light or dark setting.
+
+| Before | Now |
+| --- | --- |
+| City in a button, a heading and a map caption | The city is the title. Tap it to change it. |
+| Cards with a number, description and tag pills | Name, neighborhood and one line of what it’s known for |
+| Quick filters, filter chips and a filter menu | One filter button with a count |
+| Previous and Next | Show more |
+| Installation banner | A link at the bottom of the list |
+| Three custom font files and a hero image | The device’s own font and no image |
+
+Near me now sorts by distance. My taste moved under the **For you** sort. Saved no longer has its own city picker; use search, which accepts city names. Map pins no longer have numbers; tap one to open the café. Bookmarks, notes, tastes and all 108 café records are unchanged. This replaces the layout and installation tip described in iteration 8.
+
+**Owner review**
+
+- [ ] On a phone, change the city, open a café, add a note and find it again in Saved.
+- [ ] Switch the phone between light and dark, and open a map in each.
+- [ ] Sort by **For you** and select **Edit my taste**. Check that it’s easy enough to find.
+- [ ] Decide whether you miss anything that was removed.
+
+**Checks and limits**
+
+Nineteen JavaScript tests, two export tests and the directory validator passed. Chromium checks passed at 1360, 390 and 320 pixels and with an iPhone profile, including a new check that content never exceeds the screen width. Light and dark screenshots were reviewed. Safari, a physical iPhone and the publishing workflow remain unchecked.
+
 ## Iteration 8 — iPhone app feel and a visit journal
 
 **December 26, 2026 · Draft for review**

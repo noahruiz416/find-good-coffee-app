@@ -1,12 +1,11 @@
 import { fitsMap } from "./map.js";
 
-export const specialtyTags = {
-  "Pour-over": "pour", "Roasts on-site": "bean", "Single origin": "globe",
-  "Producer sourcing": "leaf", "Seasonal sourcing": "leaf", "Coffee flights": "cup",
-  "Experimental processing": "bean", "Roast profile": "bean", "Multi-roaster": "cup",
-};
-export const tagIcons = { ...specialtyTags, Espresso: "cup", Decaf: "leaf", Food: "food" };
-export const isSignal = tag => Object.hasOwn(specialtyTags, tag);
+const specialtyTags = [
+  "Pour-over", "Roasts on-site", "Single origin", "Producer sourcing", "Seasonal sourcing",
+  "Coffee flights", "Experimental processing", "Roast profile", "Multi-roaster",
+];
+export const allTags = [...specialtyTags, "Espresso", "Decaf", "Food"];
+export const isSignal = tag => specialtyTags.includes(tag);
 export const sources = cafe => [cafe.source, ...(cafe.additionalSources ?? [])];
 
 export function validLink(value) {
@@ -35,7 +34,7 @@ function problems(cafe) {
     if (!text(cafe[key])) errors.push(`missing ${key}`);
   }
   if (!fitsMap(cafe)) errors.push("check city, state and map coordinates");
-  if (!uniqueList(cafe.tags) || !cafe.tags.every(tag => text(tag) && Object.hasOwn(tagIcons, tag))) {
+  if (!uniqueList(cafe.tags) || !cafe.tags.every(tag => allTags.includes(tag))) {
     errors.push("missing, duplicate or unsupported tags");
   }
   if (!uniqueList(cafe.highlights) || !cafe.highlights.every(text)) errors.push("invalid highlights");
