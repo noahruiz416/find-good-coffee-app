@@ -11,17 +11,17 @@ function compare(previous, next) {
     const old = before.get(cafe.id);
     before.delete(cafe.id);
     if (!old) {
-      console.log(`Added ${cafe.id} — ${cafe.name}, ${cafe.address}, ${cafe.city}`);
+      console.log(`Added ${cafe.id}: ${cafe.name}, ${cafe.address}, ${cafe.city}`);
       continue;
     }
     const keys = new Set([...Object.keys(old), ...Object.keys(cafe)]);
     for (const key of keys) {
       if (!isDeepStrictEqual(old[key], cafe[key])) {
-        console.log(`Changed ${cafe.id}.${key} — ${JSON.stringify(old[key])} → ${JSON.stringify(cafe[key])}`);
+        console.log(`Changed ${cafe.id}.${key}: ${JSON.stringify(old[key])} → ${JSON.stringify(cafe[key])}`);
       }
     }
   }
-  for (const id of before.keys()) console.log(`Removed ${id} — check existing bookmarks before publishing`);
+  for (const id of before.keys()) console.log(`Removed ${id}. Check existing bookmarks before publishing`);
 }
 
 try {
@@ -30,11 +30,11 @@ try {
   const links = new Set(cafes.flatMap(sources));
   console.log(`${cafes.length} valid cafés, ${links.size} distinct source links. Offline checks only.`);
   for (const [city, rows] of Object.entries(Object.groupBy(cafes, cafe => cafe.city))) {
-    console.log(`${city} — ${rows.length}`);
+    console.log(`${city}: ${rows.length}`);
   }
   for (const cafe of cafes) {
     const reason = reviewReason(cafe);
-    if (reason) console.warn(`${cafe.id} — ${reason} (${cafe.checkedOn}) ${cafe.source}`);
+    if (reason) console.warn(`${cafe.id}: ${reason} (${cafe.checkedOn}) ${cafe.source}`);
   }
   if (errors.length) {
     console.error(errors.join("\n"));

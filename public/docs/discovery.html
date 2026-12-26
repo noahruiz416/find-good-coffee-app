@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How cafés are ranked | Good Grounds</title>
+  <link rel="icon" href="../icons/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="guide.css">
+  <script defer src="../register-sw.js"></script>
+  <script type="module" src="examples.js"></script>
+</head>
+<body>
+<header><a class="brand" href="index.html">Good Grounds handbook</a><a href="../index.html">Open app</a></header>
+<nav aria-label="Handbook chapters">
+  <a href="index.html">Sourcing</a>
+  <a href="discovery.html" aria-current="page">Ranking</a>
+  <a href="design.html">Design</a>
+  <a href="architecture.html">Architecture</a>
+</nav>
+<main>
+<h1>How cafés are ranked</h1>
+<p class="lead">Search and filters decide which cafés qualify. Sorting decides the order in which they appear. Each can be changed without affecting the other.</p>
+<h2>Search and filters</h2>
+<p>Try <strong>pandan San Jose</strong> in All cities. “Pandan” appears in Academic Coffee’s description, and “San Jose” is its city. Words can appear in any order. The search also covers names, addresses, neighborhoods, tags and recommendations. It ignores accents and treats pour-over, pour over and pourover alike.</p>
+<p>Choosing a city narrows the search, and a café must satisfy every filter selected. A search for the word “espresso” can match a recommendation, while the Espresso filter requires the tag. The app sorts all matches before showing the first twelve, and <strong>Show more</strong> adds the next twelve.</p>
+<article><h3>Try the ranking</h3>
+<p>This example ranks the Portland cafés with the same <strong>For you</strong> function used in the app. It does not read or change your own preferences, bookmarks or location.</p>
+<div id="demo" hidden>
+<label for="taste">Preferred tag</label><select id="taste"><option>Pour-over</option><option>Roast profile</option><option>Food</option><option>Decaf</option></select>
+<label><input type="checkbox" id="bookmark"> Also save Coava in this example</label>
+<ol id="ranking" aria-live="polite"></ol>
+</div>
+<p>Choose <strong>Roast profile</strong> to see Heart Coffee Roasters move to the top of the Portland list. The app accepts several preferences at once. A preference moves matching cafés up without hiding the others.</p>
+</article>
+<h2>How the order is decided</h2>
+<ol>
+<li>Cafés are first ordered by the number of tags that match <strong>My taste</strong>. Each matching preference counts once.</li>
+<li>The remaining specialty tags are compared with those of your other saved cafés. A café cannot recommend itself, and a shared tag counts once even if several bookmarks have it.</li>
+<li>A café with any specialty tag is placed ahead of one with none. Additional tags do not add to this step.</li>
+<li>If your location is available, the closer café comes first. Any remaining ties keep the guide’s original order.</li>
+</ol>
+<p><strong>Nearest</strong> ignores taste. Distance is measured in a straight line, so the actual trip may be longer.</p>
+<h2>What leaves your device</h2>
+<p><strong>Near me</strong> asks your browser for permission and compares your location with guide entries and available community listings within two miles. The location is held in memory, and only a city you choose yourself is saved.</p>
+<p>The app sends coordinates to <a href="https://overpass-api.de/">Overpass</a> only when you request an online search. They are rounded to two decimal places, which still discloses your approximate area. The request adds 800 meters to cover rounding error, and the browser then checks the exact two-mile radius. If the search times out, local results remain available.</p>
+</main>
+<footer><a href="design.html">Next: Designing the guide</a></footer>
+</body>
+</html>

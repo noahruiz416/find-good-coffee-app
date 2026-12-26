@@ -1,14 +1,64 @@
 # Good Grounds release notes
 
-## Iteration 11 — Debugging before first use
+## Iteration 17: The redesign and the national directory together
 
 **December 26, 2026 · Draft for review**
 
-- **Safer saved data:** One damaged item no longer hides the rest or lets the next save overwrite them. The app keeps a copy of anything it can’t read.
-- **Near me** shows “Locating…” while it waits for your position.
-- **Choosing a city** on a phone no longer opens the keyboard over the list.
-- **Return** in the search field closes the keyboard.
-- **Messages** now appear above an open sheet.
+The `develop` and `main` branches had separate work that is now combined. The app has the redesign, visit journal and phone layout from `main`, together with the 194 cafés in 82 cities, offline handbook and documentation checks from `develop`.
+
+- Saved cafés, notes, tastes and the last city are now read and written in `public/preferences.js`. Existing storage keys and formats are unchanged. A damaged item is still copied before it can be replaced.
+- The handbook was rewritten in the project’s writing style and updated for the redesign. It previously described numbered pins, green tags and fonts that are no longer used. It now shares the app’s typeface, colors and dark setting, and opens from **About → Read the handbook**.
+- Map pins and screen reader labels include the street address, which distinguishes branches that share a name.
+- Among the 86 cafés added on `develop`, recommendations that begin with “Ask” fell from 54 to 9. Addresses, pins, tags, sources and review dates are unchanged.
+- Both branches had used iteration numbers 8 to 11. The December 14 entries keep those numbers, and the December 26 entries are now 12 to 16.
+
+**Owner review**
+
+- [ ] Choose Boston or Washington, DC, and check the list, map pins and a café’s page.
+- [ ] Open the handbook from About on a phone and return to the app.
+- [ ] If you already use the app in a browser, confirm that your saved cafés, notes and tastes are still present.
+
+**Checks and limits**
+
+Twenty-four JavaScript tests, two export tests, the directory validator and the documentation checks passed. Chromium checks passed offline at 1360, 390 and 320 pixels and with an iPhone profile, including the handbook. At 320 pixels, all 194 café pages and all 82 city maps opened. Bookmarks, a note, tastes and a city saved in the previous format loaded correctly, and the single-file export opened.
+
+Safari, a physical iPhone and the publishing workflow remain unchecked for this version. The café notes were edited from their existing text, and no menus, hours or websites were rechecked.
+
+## Iteration 16: Consistent writing style
+
+**December 26, 2026 · Draft for review**
+
+I revised the writing throughout the repository to be more formal and consistent. This covers the README, release notes, café notes, app text and code comments.
+
+- A [writing style skill](.claude/skills/writing-style/SKILL.md) records the rules, and `AGENTS.md` now requires it for future work.
+- The README explains finding a café in short sections instead of one long list.
+- Of the 108 café recommendations, 69 previously began with “Ask”. That number is now 25. Several descriptions were also reworded, without adding new claims about any café.
+- In the app, “Been there” is now “Visited”, and messages use complete sentences.
+- Three names that contained a dash now use a comma, such as Scout Coffee, Morro Bay. Café IDs and all other details are unchanged, so existing bookmarks and notes still apply.
+- Earlier release notes were edited for wording only. Their dates, facts, checklists, links and draft status were kept.
+
+**Owner review**
+
+- [ ] Read the writing style skill and correct anything that does not match how you write.
+- [ ] Read About in the app and the recommendations for several cafés you know.
+
+**Checks and limits**
+
+Nineteen JavaScript tests, two export tests and the directory validator passed. Chromium checks passed at 1360, 390 and 320 pixels and with an iPhone profile. A comparison of the café data confirmed that only names, descriptions and recommendations changed.
+
+The café notes were edited from their existing text, and I did not recheck any café’s menu, hours or website. The style is based on the owner’s request and public project documentation, so it needs the owner’s judgment. The `develop` branch contains later work, including a handbook and more cafés, that is not in `main`. Its text was not revised.
+
+## Iteration 15: Debugging before first use
+
+**December 26, 2026 · Draft for review**
+
+This update fixes five problems found while testing the app before its first use.
+
+- One damaged saved item could hide the others and allow the next save to overwrite them. Each item is now read separately, and the app keeps a copy of anything it cannot read.
+- Near me gave no feedback while it waited for a location. It now shows “Locating…”.
+- On a phone, choosing a city opened the keyboard over the list. The keyboard now stays closed until the field is selected.
+- Return in the search field now closes the keyboard.
+- Messages were hidden behind an open sheet and now appear above it.
 
 **Owner review**
 
@@ -17,74 +67,74 @@
 
 **Checks and limits**
 
-The app was run in WebKitGTK 2.52.6, which shares Safari’s engine. The list, map, notes, filters and city picker worked. So did a reload with the server stopped. A sweep at 320 pixels opened all 108 cafés and every city map. The JavaScript, export, directory and Chromium checks passed, with new tests for the fixes above. The single-file export opened with its font.
+I ran the app in WebKitGTK 2.52.6, which shares Safari’s engine. The list, map, notes, filters and city picker worked, as did a reload with the server stopped. A separate check at 320 pixels opened all 108 cafés and every city map. The JavaScript, export, directory and Chromium checks passed, with new tests for the fixes above. The single-file export opened with its font.
 
-WebKitGTK is not iOS. Home Screen installation, the iPhone keyboard, the location prompt, the share sheet and the publishing workflow still need a real device or a first run. Café hours and websites were not rechecked.
+These results do not confirm behavior on iOS. Home Screen installation, the iPhone keyboard, the location prompt, the share sheet and the publishing workflow still need a real device or a first run. Café hours and websites were not rechecked.
 
-## Iteration 10 — Less template, more guide
+## Iteration 14: A simpler café list and new typeface
 
 **December 26, 2026 · Draft for review**
 
-An audit against [a designer’s guide to AI defaults](https://world.hey.com/kostac/spot-the-slop-a-ui-designer-s-guide-to-fixing-ai-defaults-4c448c9c), [a list of common tells](https://raw.githubusercontent.com/referodesign/refero_skill/f78b4eccf112d7a179b92afeafdd7e8684560ac2/references/anti-ai-slop.md) and Apple’s guidance on [lists](https://developer.apple.com/design/human-interface-guidelines/lists-and-tables) and [layout](https://developer.apple.com/design/human-interface-guidelines/layout).
+I reviewed the interface against [a designer’s guide to AI defaults](https://world.hey.com/kostac/spot-the-slop-a-ui-designer-s-guide-to-fixing-ai-defaults-4c448c9c), [a list of common signs of AI design](https://raw.githubusercontent.com/referodesign/refero_skill/f78b4eccf112d7a179b92afeafdd7e8684560ac2/references/anti-ai-slop.md) and Apple’s guidance on [lists](https://developer.apple.com/design/human-interface-guidelines/lists-and-tables) and [layout](https://developer.apple.com/design/human-interface-guidelines/layout). The following changes resulted from that review.
 
-- **The writing leads.** Each café in the list opens with the first line of its note in place of a row of tags. Tags moved to the café’s page.
-- **No more cards.** Cafés sit in a plain ruled list. On a phone the map runs edge to edge.
-- **A typeface with a reason.** Titles use [Barlow](https://github.com/jpt/barlow), which draws on California’s highway signs and license plates. 95 of the 108 cafés are in California. It’s one 21 KB file, stored with the app under the SIL Open Font License. Everything else uses the system font.
-- **Color means something.** Rust marks the main action, saved cafés, map pins and active controls. Other icons and links are plain.
-- **One main action.** Directions is the only filled button on a café’s page.
-- **Plainer words.** Search suggests a real search. The filter button says how many cafés it will show. About and the empty screens were rewritten.
+- Each café in the list now opens with the first line of its note, which replaces a row of tags. The tags moved to the café’s page.
+- Cafés appear in a plain ruled list, and the map runs edge to edge on a phone.
+- Titles use [Barlow](https://github.com/jpt/barlow), a typeface that draws on California’s highway signs and license plates. It was chosen because 95 of the 108 cafés are in California. The font is one 21 KB file, stored with the app under the SIL Open Font License. All other text uses the system font.
+- Rust is reserved for the main action, saved cafés, map pins and active controls. Other icons and links are plain.
+- Directions is the only filled button on a café’s page.
+- The search field suggests a real search, and the filter button states how many cafés it will show. The About page and empty screens were rewritten.
 
 Café records, bookmarks, notes and tastes are unchanged.
 
 **Owner review**
 
-- [ ] Skim a city’s list. Do the opening lines help you choose?
+- [ ] Read through a city’s list and decide whether the opening lines help you choose.
 - [ ] Decide whether you like Barlow for titles.
 - [ ] Press and hold a café on an iPhone. The row should highlight.
-- [ ] Read About and edit anything that doesn’t sound like you.
+- [ ] Read About and edit anything that does not match your voice.
 
 **Checks and limits**
 
-Nineteen JavaScript tests, two export tests and the directory validator passed. Chromium checks passed at 1360, 390 and 320 pixels and with an iPhone profile. Light and dark screenshots were reviewed. Two of the articles found during research were blocked and weren’t used. Safari, a physical iPhone and the publishing workflow remain unchecked.
+Nineteen JavaScript tests, two export tests and the directory validator passed. Chromium checks passed at 1360, 390 and 320 pixels and with an iPhone profile. Light and dark screenshots were reviewed. Two of the articles found during research were blocked and were not used. Safari, a physical iPhone and the publishing workflow remain unchecked.
 
-## Iteration 9 — Say it once
+## Iteration 13: Simplified design
 
 **December 26, 2026 · Draft for review**
 
-A redesign that takes its cues from Dila and Vibe: one large title, the system font, plain cards, one accent color and sheets that slide up on a phone. It follows the device’s light or dark setting.
+This redesign takes its direction from Dila and Vibe. It uses one large title, the system font, plain cards, a single accent color and sheets that slide up on a phone. It also follows the device’s light or dark setting.
 
 | Before | Now |
 | --- | --- |
 | City in a button, a heading and a map caption | The city is the title. Tap it to change it. |
-| Cards with a number, description and tag pills | Name, neighborhood and one line of what it’s known for |
+| Cards with a number, description and tag pills | Name, neighborhood and one line on what it is known for |
 | Quick filters, filter chips and a filter menu | One filter button with a count |
 | Previous and Next | Show more |
 | Installation banner | A link at the bottom of the list |
 | Three custom font files and a hero image | The device’s own font and no image |
 
-Near me now sorts by distance. My taste moved under the **For you** sort. Saved no longer has its own city picker; use search, which accepts city names. Map pins no longer have numbers; tap one to open the café. Bookmarks, notes, tastes and all 108 café records are unchanged. This replaces the layout and installation tip described in iteration 8.
+Near me now sorts by distance. My taste moved under the **For you** sort. Saved no longer has its own city picker, but its search accepts city names. Map pins no longer have numbers, and selecting one opens the café. Bookmarks, notes, tastes and all 108 café records are unchanged. This replaces the layout and installation tip described in iteration 12.
 
 **Owner review**
 
 - [ ] On a phone, change the city, open a café, add a note and find it again in Saved.
 - [ ] Switch the phone between light and dark, and open a map in each.
-- [ ] Sort by **For you** and select **Edit my taste**. Check that it’s easy enough to find.
+- [ ] Sort by **For you** and select **Edit my taste**. Check that it is easy to find.
 - [ ] Decide whether you miss anything that was removed.
 
 **Checks and limits**
 
 Nineteen JavaScript tests, two export tests and the directory validator passed. Chromium checks passed at 1360, 390 and 320 pixels and with an iPhone profile, including a new check that content never exceeds the screen width. Light and dark screenshots were reviewed. Safari, a physical iPhone and the publishing workflow remain unchecked.
 
-## Iteration 8 — iPhone app feel and a visit journal
+## Iteration 12: Phone layout and a visit journal
 
 **December 26, 2026 · Draft for review**
 
-- **Phone layout:** Explore and Saved move to a tab bar at the bottom, clear of the home indicator. The page also respects the notch in landscape.
-- **Installation:** iPhones see a dismissible tip with Add to Home Screen steps. Android browsers that support it get their own install prompt. The tip stays hidden in the installed app.
-- **Visit journal:** Mark a café as visited, set the date and write a note. Entries save as you type. Saved can show All, Want to try or Been there.
-- **Near me:** When no café is within two miles, one tap lists the nearest guide cafés.
-- **Share and directions:** Share a café from its details. Directions open Apple Maps on iPhone and iPad.
-- **Hosting:** A manually started GitHub Pages workflow can publish the guide over HTTPS, which installation requires. Nothing has been published.
+- On a phone, Explore and Saved moved to a tab bar at the bottom, clear of the home indicator. The page also respects the notch in landscape.
+- iPhones show a dismissible tip with Add to Home Screen steps, and Android browsers that support installation show their own prompt. The tip stays hidden in the installed app.
+- Each café has a visit journal where you can mark it as visited, set the date and write a note. Entries save as you type. Saved can show All, Want to try or Been there.
+- When no café is within two miles, Near me offers a list of the nearest guide cafés.
+- A café can be shared from its details. Directions open Apple Maps on iPhone and iPad.
+- A GitHub Pages workflow, started by hand, can publish the guide over HTTPS, which installation requires. Nothing has been published.
 
 The café directory, maps and existing bookmarks are unchanged.
 
@@ -102,13 +152,113 @@ Nineteen JavaScript tests, two export tests and the directory validator passed. 
 
 Not yet checked: Safari, a physical iPhone, Android’s install prompt, the native share sheet and the publishing workflow. Visits and notes have no backup or sync. On iOS, data in Safari may not carry over to the Home Screen app. This is not an App Store release.
 
-## Iteration 7 — Search across cities and tasting notes
+## Iteration 11: First listings in 17 more US cities
+
+**December 14, 2026 · Draft for review**
+
+This iteration adds 49 café locations and 17 offline street maps. The guide now covers 194 cafés in 82 cities across 16 states and Washington, DC. All 145 previous listings are unchanged. Street addresses distinguish branches in the handbook picker, map tooltips and accessible button labels. The handbook now compares two Boston listings to show what evidence supports a brewing method or a roaster’s range.
+
+### Review by city
+
+Each link opens a business source. For roasters that publish one location list, the address identifies the branch.
+
+| City | Added | Locations |
+| --- | ---: | --- |
+| Atlanta, GA | 2 | [BRASH Coffee, 1168 Howell Mill Rd, Suite 0516](https://brashcoffee.com/pages/locations), [BRASH Coffee, 667 Auburn Ave NE, Suite 130](https://brashcoffee.com/pages/the-beltline) |
+| Austin, TX | 5 | [Intelligentsia Coffee, 607 W 3rd St, Suite 0110](https://www.intelligentsia.com/pages/austin-coffeebar), [Merit Coffee, 222 West Ave, Suite 120](https://meritcoffee.com/pages/seaholm), [Merit Coffee, 1105 S Lamar Blvd](https://meritcoffee.com/pages/south-lamar), [Merit Coffee, 4615 N Lamar Blvd, Suite 303A](https://meritcoffee.com/pages/triangle), [La Colombe, 525 N Lamar Blvd](https://www.lacolombe.com/pages/cafes) |
+| Boston, MA | 2 | [George Howell Coffee, 505 Washington St](https://georgehowellcoffee.com/pages/the-godfrey-hotel), [Intelligentsia Coffee, 225 Franklin St](https://www.intelligentsia.com/pages/post-office-square-coffeebar) |
+| Chicago, IL | 6 | [Intelligentsia Coffee, 3123 N Broadway](https://www.intelligentsia.com/pages/broadway-coffeebar), [Intelligentsia Coffee, 53 W Jackson Blvd](https://www.intelligentsia.com/pages/monadnock-coffeebar), [Intelligentsia Coffee, 53 E Randolph St](https://www.intelligentsia.com/pages/millennium-park-coffeebar), [La Colombe, 955 W Randolph St](https://www.lacolombe.com/pages/cafes), [La Colombe, 1552 N Damen Ave](https://www.lacolombe.com/pages/cafes), [La Colombe, 858 W Armitage Ave](https://www.lacolombe.com/pages/cafes) |
+| Dallas, TX | 2 | [Merit Coffee, 2639 Main St](https://meritcoffee.com/pages/deep-ellum), [Merit Coffee, 4124 Abrams Rd](https://meritcoffee.com/pages/lakewood) |
+| Denver, CO | 3 | [Corvus Coffee Roasters, 1740 S Broadway](https://www.corvuscoffee.com/pages/locations), [Corvus Coffee Roasters, 1557 N Logan St](https://www.corvuscoffee.com/pages/locations), [Corvus Coffee Roasters, 1580 E 39th Ave](https://www.corvuscoffee.com/pages/locations) |
+| Detroit, MI | 1 | [Madcap Coffee Company, 1413 Farmer St](https://www.madcapcoffee.com/pages/parkers-alley-detroit) |
+| Houston, TX | 1 | [Boomtown Coffee, 242 W 19th St](https://boomtowncoffee.com/pages/heights) |
+| Miami, FL | 1 | [Panther Coffee, 2390 NW 2nd Ave](https://panthercoffee.com/pages/retail-store-locations) |
+| Minneapolis, MN | 4 | [Spyhouse Coffee Roasters, 2451 Nicollet Ave S](https://spyhousecoffee.com/pages/cafes), [Spyhouse Coffee Roasters, 945 Broadway St NE](https://spyhousecoffee.com/pages/cafes), [Spyhouse Coffee Roasters, 2404 Hennepin Ave S](https://spyhousecoffee.com/pages/cafes), [Spyhouse Coffee Roasters, 907 Washington Ave N](https://spyhousecoffee.com/pages/cafes) |
+| Nashville, TN | 3 | [Crema Coffee Roasters, 15 Hermitage Ave](https://crema-coffee.com/pages/crema-downtown), [Crema Coffee Roasters, 226 Duke St](https://crema-coffee.com/pages/crema-east-nashville), [Elixr Coffee Roasters, 5045 Broadway Place](https://elixrcoffee.com/pages/about-us-and-locations) |
+| Philadelphia, PA | 7 | [Elixr Coffee Roasters, 207 S Sydenham St](https://elixrcoffee.com/pages/about-us-and-locations), [Elixr Coffee Roasters, 1600 Market St](https://elixrcoffee.com/pages/about-us-and-locations), [Elixr Coffee Roasters, 315 N 12th St](https://elixrcoffee.com/pages/about-us-and-locations), [La Colombe, 1335 Frankford Ave](https://www.lacolombe.com/pages/cafes), [La Colombe, 130 S 19th St](https://www.lacolombe.com/pages/cafes), [La Colombe, 1414 S Penn Square](https://www.lacolombe.com/pages/cafes), [La Colombe, 100 S Independence Mall W](https://www.lacolombe.com/pages/cafes) |
+| Phoenix, AZ | 2 | [Caffe Vita, 509 W McDowell Rd](https://www.caffevita.com/pages/locations), [Cartel Roasting Co., 2201 N 7th St](https://www.cartelroasting.co/pages/locations) |
+| San Antonio, TX | 1 | [Merit Coffee, 7338 Louis Pasteur Dr, Suite 204](https://meritcoffee.com/pages/medical-center) |
+| Seattle, WA | 3 | [Caffe Vita, 1005 E Pike St](https://www.caffevita.com/pages/locations), [Espresso Vivace, 532 Broadway Ave E](https://espressovivace.com/retail/brix/), [Espresso Vivace, 227 Yale Ave N](https://espressovivace.com/retail/alley-24/) |
+| St. Louis, MO | 1 | [Blueprint Coffee, 6225 Delmar Blvd](https://blueprintcoffee.com/locations/) |
+| Washington, DC | 5 | [La Colombe, 900 6th St NW](https://www.lacolombe.com/pages/cafes), [La Colombe, 1710 I St NW](https://www.lacolombe.com/pages/cafes), [La Colombe, 924 Rear N St NW](https://www.lacolombe.com/pages/cafes), [La Colombe, 201 M St NE](https://www.lacolombe.com/pages/cafes), [Lost Sock Roasters, 1100 4th St NE](https://lostsockroasters.com/pages/cafe) |
+
+### Checks and owner review
+
+- I matched named OpenStreetMap points to business listings and reviewed 42 distinct source pages. This is an initial selection. Some cities have one café and several others feature multiple branches of one roaster. No on-site checks were performed. Menus, hours and bean availability can change.
+- The directory validator, 22 Node tests and two Python tests passed. A new test checks every guide city’s map dimensions and label metadata. Offline Chromium checks passed at 320, 390 and 1360 pixels. At 390 pixels, all 49 new cards and pins loaded across 17 cities in both the served app and the portable export. The export used an offline browser test route.
+- Try **Boston** with the **Pour-over** filter, then clear it to see both locations. Compare the sources in each detail view. In **Washington, DC**, try the Blagden Alley address and check the entrance before visiting.
+
+## Iteration 10: Design rules and automatic documentation checks
+
+**December 14, 2026 · Draft for review**
+
+- The project’s engineering rules are now recorded in [AGENTS.md](AGENTS.md). The [architecture chapter](public/docs/architecture.html) shows how they apply to maps, recommendations and browser settings.
+- Map coverage and projection are now separate from drawing. Browser preferences are read separately, so corrupt community data no longer hides unrelated taste settings. Existing keys and bookmark IDs stay the same. Portable exports now pick up new app modules automatically.
+- A [Codex docs gardener](.codex/agents/docs-gardener.toml) was added for editorial review. A local pre-commit hook refreshes coverage and the offline inventory from staged files and asks for review when they change. Enable it per checkout as described in the [README](README.md#design-and-documentation). GitHub Actions checks pushes and pull requests without editing the branch.
+
+**Checks.** All 21 Node tests and two Python export tests passed. Chromium passed offline checks at 320, 390 and 1360 pixels. The exported HTML retained a bookmark after reload using an offline browser test route. Browser policy blocked direct file navigation. A temporary repository test confirmed the gardener detected stale counts and broken links, regenerated output and preserved unstaged edits.
+
+**Owner review.** Open Saved and My taste in an existing browser profile. Confirm your preferences survived and compare a city map with the previous release. Run `node tools/garden.mjs --check` and read the engineering examples. Review prose and business sources separately. Automation checks local files and cannot verify live café offerings.
+
+## Iteration 9: Offline handbook bookmarks
+
+**December 14, 2026 · Draft for review**
+
+Opening any handbook chapter now sets up offline access to the whole guide. Directory links such as `docs/` and chapter bookmarks with query parameters reopen offline. The README and architecture chapter explain the first load. The ranking exercise now gives an example you can try with its single preference selector.
+
+All 18 Node tests and two Python tests passed. Chromium verified a fresh handbook visit followed by offline navigation into the app. The ranking exercise and app checks passed at 320, 390 and 1360 pixels. Local documentation links and all 145 directory records passed offline checks. External business pages were not rechecked.
+
+**Owner review.** On your phone, open `docs/?from=bookmark` over HTTPS in a fresh browser profile. Allow the download to finish, switch to airplane mode and reload. Choose **Discovery → Roast profile** and check that Heart Coffee Roasters comes first. Select **Open app** and try a city map. Physical device behavior still needs review.
+
+## Iteration 8: California expansion and interactive handbook
+
+**December 14, 2026 · Draft for review**
+
+This iteration adds 37 California cafés, 18 new cities and 18 offline street maps. The guide now covers 145 cafés in 65 cities, including 132 in California. All 108 earlier listings retain their IDs.
+
+Open **Guide notes → How we find cafés and build the guide** in the served app. Four HTML chapters explain sourcing, recommendations, interface design and offline operation. Inspect any listing’s evidence or try the recommendation algorithm without changing your settings.
+
+### Review the additions
+
+Each link opens a primary source for that location. Check the branch address and compare the highlighted drinks with the current menu. For a map check, try Davis, then switch to San Francisco and open the second page of results.
+
+| City | New cafés |
+| --- | --- |
+| Auburn | [Depoe Bay Coffee Roasters](https://depoebaycoffee.com/) |
+| Burlingame | [Equator Coffees](https://www.equatorcoffees.com/pages/burlingame) |
+| Carlsbad | [Baba Coffee](https://babacoffee.com/) |
+| Culver City | [The Boy & The Bear](https://theboyandthebear.com/pages/the-grey-store) |
+| Davis | [Mishkas Cafe](https://www.mishkascafe.com/), [Pachamama Coffee](https://pachamamacoffee.com/pages/pachamamacoffeelocations), [Temple Coffee Roasters](https://templecoffee.com/pages/davis) |
+| Encinitas | [Pannikin Coffee & Tea](https://pannikincoffeeandtea.com/pages/locations), [Philz Coffee](https://philzcoffee.com/locations/encinitas) |
+| Escondido | [Manzanita Roasting Company](https://www.thegrandescondido.org/) |
+| Folsom | [Temple Coffee Roasters](https://templecoffee.com/pages/folsom) |
+| La Mesa | [Lightbulb Coffee](https://www.lightbulbcoffee.com/), [Dark Horse Coffee Roasters](https://www.darkhorsecoffeeroasters.com/locations-3) |
+| Manhattan Beach | [Verve Coffee Roasters](https://www.vervecoffee.com/pages/locations), [Two Guns Espresso](https://twogunsespresso.com/) |
+| Menlo Park | [Andytown Coffee Roasters](https://andytownsf.com/pages/locations), [Saint Frank Coffee](https://www.saintfrankcoffee.com/pages/our-locations) |
+| Oceanside | [Better Buzz Coffee](https://betterbuzzcoffee.com/pages/oceanside-mission-ave-location) |
+| Oxnard | [Ragamuffin Coffee Roasters](https://ragamuffinroasters.com/pages/coffee-locations) |
+| Redondo Beach | [Offset Coffee](https://www.offsetcoffee.com/pages/locations) |
+| Redwood City | [Coffeebar](https://coffeebar.com/locations/) |
+| Roseville | [Bloom Coffee & Kitchen](https://www.bloomcoffee.com/), [The Fig Tree Coffee, Art, & Music Lounge](https://figtreecoffee.com/), [World Traveler Coffee Roasters](https://worldtravelercoffee.com/) |
+| San Francisco | [Abanico Coffee Roasters](https://www.abanicocoffee.com/), [Grand Coffee](https://www.grandcoffeesf.com/), [Flywheel Coffee Roasters](https://flywheelcoffee.com/), [The Mill](https://www.themillsf.com/location), [Sextant Coffee Roasters](https://sextantcoffee.com/pages/location), [Red Bay Coffee](https://www.redbaycoffee.com/pages/cafes) |
+| Santa Monica | [Café Demitasse](https://cafedemitasse.com/pages/coffee-bars), [goodboybob Coffee Roasters](https://goodboybob.com/), [10 Speed Coffee](https://www.10speedcoffee.com/santamonica), [Dogtown Coffee](https://www.dogtowncoffee.com/) |
+| Solana Beach | [Seven Seas Roasting Co.](https://sevenseasroasting.com/pages/locations) |
+| Ventura | [Beacon Coffee Company](https://beaconcoffee.com/pages/visit-us) |
+| Woodland | [Gallery Coffee Roasters](https://www.gallerycoffeeroasters.com/) |
+
+### Checks and limits
+
+- I checked 90 distinct business and source URLs across the additions and compared pins with named map points. These were online checks. Hours, seasonal drinks and daily bean selections can change.
+- Directory validation, 18 Node tests and two Python tests passed. Browser checks covered the four chapters offline at 320, 390 and 1360 pixels. The single-file app loaded all 65 cities offline at 390 pixels.
+- Before approval, try the handbook on your phone and confirm the linked sources support the tags you expect. External links require a connection.
+
+## Iteration 7: Search across cities and tasting notes
 
 **December 13, 2026 · Draft for review**
 
 Choose **All cities** to search 108 cafés across 47 cities. Combine a place with a drink, flavor or brewing method in any order. **Search all cities** expands an empty local search while keeping the query and filters. Explore remembers your manual city or region selection. Nearby coordinates stay in memory.
 
-The more compact header leaves room for results. Remove filters directly above the list, or clear several at once. Pagination now sits below the results. Keyboard focus follows the results heading after a page change and stays with a bookmarked café when recommendations reorder. A delayed location response can no longer overwrite a newer manual city choice.
+The header is more compact, which leaves more room for results. Filters can be removed directly above the list, individually or together, and pagination now sits below the results. Keyboard focus follows the results heading after a page change and stays with a bookmarked café when recommendations reorder. A delayed location response can no longer overwrite a newer manual city choice.
 
 **20 additional California locations**
 
@@ -140,11 +290,11 @@ The directory passed validation with 196 distinct source links. All 50 distinct 
 
 Search, filtering and sorting now share a testable function. Checks covered 18 JavaScript tests, two Python export tests, and desktop and mobile Chromium checks for offline search, maps, saved locations, keyboard controls and delayed geolocation. Portable HTML testing loaded the exported contents offline. Opening local attachments still depends on the device and viewer. Live community search depends on the public Overpass service.
 
-## Iteration 6 — California expansion
+## Iteration 6: California expansion
 
 **December 13, 2026 · Draft for review**
 
-The guide now has 88 locations. California accounts for 75 across 38 cities. This draft adds 50 locations in 28 more cities and preserves the 38 existing records and IDs. Counts refer to physical locations. Several roasters have more than one café.
+The guide now has 88 locations, of which 75 are in 38 California cities. This draft adds 50 locations in 28 more cities and preserves the 38 existing records and IDs. Counts refer to physical locations, since several roasters have more than one café.
 
 Choose **California** for a statewide list or type a city into the location picker for its offline street map. The Bay Area list still covers its original nine cities. All 28 new maps are included in the portable guide, increasing its download size.
 
@@ -170,7 +320,7 @@ All 88 records passed the directory validator. The 50 additions cite 93 distinct
 
 Fourteen JavaScript tests and two export tests passed. Browser checks covered offline maps, statewide paging, city search, saves and the portable HTML contents at three screen widths. The cloud browser restricts direct navigation to local files. Device-specific download behavior remains unverified.
 
-## Iteration 5 — Open the guide offline
+## Iteration 5: Open the guide offline
 
 **December 13, 2026 · Draft for review**
 
@@ -190,11 +340,11 @@ All 13 JavaScript tests and both export tests passed. Offline browser tests of t
 
 Cloud browser policy blocked direct navigation to local files. I loaded the exported contents into an offline browser for testing. Opening a downloaded attachment on your device remains unverified. Some viewers block interactive HTML, and local bookmark storage varies by browser. Websites, map links and online search need a connection. Rebuild the portable copy after guide updates.
 
-## Iteration 4 — Sacramento and the Bay Area
+## Iteration 4: Sacramento and the Bay Area
 
 **December 12, 2026 · Draft for review**
 
-The guide grew from 18 to 38 cafés. Eight additions are in Sacramento and 12 are in the Bay Area. All 18 previous entries and their bookmark IDs are unchanged. These are new to the guide. Opening dates were not a selection criterion.
+The guide grew from 18 to 38 cafés, with eight additions in Sacramento and 12 in the Bay Area. All 18 previous entries and their bookmark IDs are unchanged. The additions are new to the guide, and opening dates were not a selection criterion.
 
 **New cafés and location sources**
 
@@ -230,19 +380,19 @@ All 38 records passed validation and all 13 automated tests passed. The 20 addit
 
 Desktop and mobile browser checks covered offline maps for all 12 cities, source links, regional paging, search, saved cafés and simulated nearby locations. The public Overpass endpoint denied requests from this environment. Online search and retry behavior were tested with simulated responses. The new directory and maps work independently of that service.
 
-## Iteration 3 — Find specialty coffee nearby
+## Iteration 3: Find specialty coffee nearby
 
 **December 12, 2026 · Draft for review**
 
 **Find coffee near me** searches within two miles. **My taste** lets people choose what they like. The **For you** order explains matches to preferences and saved cafés. Distance breaks ties after coffee preferences and evidence.
 
-**Which cafés stand out**
+**Specialty signals**
 
-Eleven of the 18 guide entries have at least one recorded specialty signal. Green tags cover pour-over, on-site roasting, single origins, producer or seasonal sourcing, flights, experimental processing, and roast profiles. The signals come from existing notes. The other seven entries remain in the guide. Missing information says nothing about the quality of a cup.
+Eleven of the 18 guide entries have at least one recorded specialty signal. Green tags cover pour-over, on-site roasting, single origins, producer or seasonal sourcing, flights, experimental processing, and roast profiles. The signals come from existing notes. The other seven entries remain in the guide, since missing information does not indicate the quality of the coffee.
 
 **Community discovery**
 
-People can separately request an online search using a rounded location. OpenStreetMap results are labeled as community listings. The app highlights explicit coffee practices and identifies listings whose specialty details are unknown. People can save them for offline use. Outside the three bundled city maps, results use a list and directions. The [candidate review command](README.md#collect-candidates-for-editorial-review) also works from a local export. No new businesses were added to the curated directory.
+A separate online search, which runs only on request, uses a rounded location. OpenStreetMap results are labeled as community listings and can be saved for offline use. The app highlights explicit coffee practices and identifies listings whose specialty details are unknown. Outside the three bundled city maps, results use a list and directions. The [candidate review command](README.md#collect-candidates-for-editorial-review) also works from a local export. No new businesses were added to the curated directory.
 
 **Owner review**
 
@@ -254,7 +404,7 @@ People can separately request an online search using a rounded location. OpenStr
 
 All 11 automated tests passed. Chromium checks covered phone and desktop layouts, location denial, saved preferences, offline bookmarks and a simulated 506-result search. Results are grouped into pages of 12 with matching pins. The cloud network returned HTTP 403 for `overpass-api.de`. Online results, retries, and duplicate handling were tested with sample responses. Live coverage and business claims still need verification.
 
-## Iteration 2 — Check café data and show sources
+## Iteration 2: Check café data and show sources
 
 **December 12, 2026 · Draft for review**
 
@@ -262,7 +412,7 @@ All 18 cafés and their IDs are unchanged. Portland has eight listings, San Fran
 
 **What changed**
 
-- The browser and [directory checker](tools/check-data.mjs) now use the same checks for duplicate IDs and addresses, required fields, tags, dates, links, and map coverage. A bad listing no longer breaks the rest of a readable directory. If two entries conflict, the first valid one is shown.
+- The browser and [directory checker](tools/check-data.mjs) now use the same checks for duplicate IDs and addresses, required fields, tags, dates, links, and map coverage. An invalid listing no longer prevents the rest of the directory from loading. If two entries conflict, the first valid one is shown.
 - A missing listing keeps its bookmark. The bookmark reappears when the same ID returns.
 - Records dated in the future or at least 90 days old get a review reminder. The 90-day interval is a suggested starting point.
 - [Compare a proposed update](README.md#review-café-data) before replacing the current directory. The comparison reports added cafés, changed fields, and removed IDs.
@@ -279,11 +429,11 @@ All six automated data tests passed. The checker accepted all 18 entries and ide
 
 The cloud network blocked access to Heart’s website. The dates came from the existing directory. The checks cover link format and map boundaries. Current menus, addresses, and exact storefront positions still need live verification.
 
-## Iteration 1 — Restore the café guide
+## Iteration 1: Restore the café guide
 
 **December 12, 2026 · Draft for review**
 
-Restored the missing front end for the 18 cafés in Portland, San Francisco, and New York. The directory and numbered map pins share search, filters, and sorting. Each café opens with a recommendation, website, directions, and a bookmark. The map is optional on smaller screens.
+This iteration restores the missing front end for the 18 cafés in Portland, San Francisco, and New York. The directory and numbered map pins share search, filters, and sorting. Each café opens with a recommendation, website, directions, and a bookmark. The map is optional on smaller screens.
 
 **Review**
 

@@ -11,7 +11,7 @@ export function distance(a, b) {
   return 2 * 3959 * Math.asin(Math.sqrt(Math.min(h, 1)));
 }
 
-// Preferences come first. A café can't recommend itself through its own bookmark.
+// Preferences come first. A café cannot recommend itself through its own bookmark.
 export function recommend(places, tastes, bookmarks) {
   const ranked = places.map(cafe => {
     const matches = cafe.tags.filter(tag => tastes.has(tag));

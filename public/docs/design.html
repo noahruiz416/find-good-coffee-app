@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Designing the guide | Good Grounds</title>
+  <link rel="icon" href="../icons/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="guide.css">
+  <script defer src="../register-sw.js"></script>
+</head>
+<body>
+<header><a class="brand" href="index.html">Good Grounds handbook</a><a href="../index.html">Open app</a></header>
+<nav aria-label="Handbook chapters">
+  <a href="index.html">Sourcing</a>
+  <a href="discovery.html">Ranking</a>
+  <a href="design.html" aria-current="page">Design</a>
+  <a href="architecture.html">Architecture</a>
+</nav>
+<main>
+<h1>Designing the guide</h1>
+<p class="lead">The interface is meant for someone standing on a sidewalk who wants to know where to find a particular kind of coffee and what to order there.</p>
+<h2>What each entry shows</h2>
+<article><h3>Camellia Coffee Roasters</h3>
+<p class="muted">R Street Corridor, Sacramento</p>
+<p>Camellia brought its roastery and café together on R Street.</p>
+</article>
+<p>An entry in the list gives the name, the neighborhood and the first sentence of the café’s note. The city is included when a list covers more than one. If you have visited the café or written a note, those details appear as well.</p>
+<p>Selecting an entry opens the address, directions, website, full note, a recommendation, tags, sources and your own notes. Several branches of one company can share a name, so map pins and screen reader labels also include the street address.</p>
+<h2>Tags</h2>
+<p>Nine tags describe documented specialty practices.</p>
+<ul>
+<li>Pour-over, Coffee flights and Multi-roaster describe preparation or the breadth of the selection at the bar.</li>
+<li>Single origin, Producer sourcing, Seasonal sourcing and Experimental processing describe the coffees and how they are sourced or processed.</li>
+<li>Roasts on-site and Roast profile describe where roasting happens and how the team develops flavor.</li>
+</ul>
+<p>Espresso, Decaf and Food are also available as filters and preferences, but they do not count as specialty practices. No tag certifies quality.</p>
+<h2>Color and type</h2>
+<p>Titles use Barlow Condensed, which draws on California’s highway signs and license plates. All other text uses the device’s own font. Rust marks the main action, saved cafés, map pins and active controls. The app follows the device’s light or dark setting.</p>
+<h2>Phones and larger screens</h2>
+<p>On a wide screen the map sits beside the list. On a phone it starts hidden so that the search field and first café are within reach, and the map button shows it. A statewide list can span hundreds of miles, so the map is available only when the list fits one city’s map.</p>
+<h2>Keyboard use</h2>
+<p>Press <kbd>/</kbd> to move to the search field. In the city picker, type Pasadena and press Enter. Open a café, press Escape, then save it. Focus stays on that café if it remains in the list. Otherwise it moves to a nearby bookmark or the page title.</p>
+<h2>Where to change the design</h2>
+<p>The page structure is in <code>public/index.html</code>, and the colors, type and responsive rules are in <code>styles.css</code>. Icons come from <code>icons.js</code>. The list and detail templates in <code>app.js</code> read the same record, so one address correction updates both.</p>
+</main>
+<footer><a href="architecture.html">Next: Architecture and offline use</a></footer>
+</body>
+</html>
