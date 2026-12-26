@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Architecture and offline use | Good Grounds</title>
+  <link rel="icon" href="../icons/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="guide.css">
+  <script defer src="../register-sw.js"></script>
+</head>
+<body>
+<header><a class="brand" href="index.html">Good Grounds handbook</a><a href="../index.html">Open app</a></header>
+<nav aria-label="Handbook chapters">
+  <a href="index.html">Sourcing</a>
+  <a href="discovery.html">Ranking</a>
+  <a href="design.html">Design</a>
+  <a href="architecture.html" aria-current="page">Architecture</a>
+</nav>
+<main>
+<h1>Architecture and offline use</h1>
+<p class="lead">Good Grounds is a static website. Python can serve it and build its offline inventory, while the browser handles search, ranking, maps and saved data.</p>
+<h2>How a page loads</h2>
+<ol>
+<li><code>index.html</code> loads <code>app.js</code>. The asset resolver in <code>assets.js</code> points to local files, or to data embedded in a portable export.</li>
+<li><code>directory.js</code> checks the café records and separates invalid rows. The browser can show the valid rows with a warning, while the command-line checker fails if any row is invalid.</li>
+<li><code>app.js</code> chooses the guide, nearby listings or bookmarks. <code>searchCafes</code> in <code>discovery.js</code> applies the text, location, filters and sort order. The list and the map pins use the same results.</li>
+<li><code>geography.js</code> converts latitude and longitude to Web Mercator coordinates relative to a local map. Each map pairs an SVG street drawing with JSON labels. <code>map.js</code> draws the labels on a canvas and places selectable buttons over it.</li>
+</ol>
+<h2>Where to make a change</h2>
+<p>The engineering rules draw on two books. <em>The Pragmatic Programmer</em> encourages keeping knowledge in one place and making changes reversible. <em>A Philosophy of Software Design</em> explains how a small interface can hide complex decisions. The following examples show how they apply here.</p>
+<ul>
+<li>To add a city, put its map definition in <code>geography.js</code> and its files in <code>maps/</code>. The validator and the map use the same definition, so a second list of cities is unnecessary.</li>
+<li>To change how cafés are ranked, edit and test <code>discovery.js</code>. The handbook and the app call the same function, so the result can be tried in the <a href="discovery.html">ranking chapter</a>.</li>
+<li>To change how bookmarks, notes or preferences are saved, edit <code>preferences.js</code>. The interface does not need to know the storage keys or formats. Each setting is read separately, and a damaged one is copied before it can be replaced. Older saved IDs must remain readable.</li>
+</ul>
+<p>After editing, run <code>node tools/garden.mjs --write</code>. It recalculates coverage and refreshes the offline inventory. Review the changed behavior and the draft release notes before committing, because automated checks cannot tell whether an explanation still makes sense to a reader.</p>
+<h2>Offline use</h2>
+<p>For the served guide, the launcher hashes the public files into <code>precache.js</code>. On localhost or HTTPS, <code>sw.js</code> stores them in a versioned browser cache. Open the app or any handbook chapter online first. Once installation finishes, both are available offline, including chapters bookmarked with query parameters. Close other guide tabs to let a pending update activate.</p>
+<p>For a portable copy, <code>tools/export-guide.py</code> embeds the app, directory, font and maps in one file, which must be rebuilt after a change. It omits the handbook and service worker. A viewer with scripts disabled can still show the text directory.</p>
+<p>The service worker cache holds the app’s files. Browser local storage separately holds bookmarks, visits and notes, saved community listings, taste preferences and the last city chosen. Clearing site data can erase both. A different host, browser profile or local file path can have separate storage.</p>
+<h2>Example of a data change</h2>
+<p>From the repository root, copy the complete directory to a draft outside <code>public/</code>. Edit one entry and run the comparison. These checks require Python 3.11 or newer and Node.js 22.12 or newer.</p>
+<pre>cp public/data/cafes.json draft.json
+node tools/check-data.mjs draft.json</pre>
+<p>Check the printed changes and preserve existing IDs. A new city needs a map definition and files under <code>public/maps/</code>. After reviewing the draft, transfer the approved edits into the directory and run the checks below.</p>
+<pre>node tools/check-data.mjs
+node --test
+python3 -m unittest discover -s tests
+python3 app.py --prepare-static
+python3 app.py --no-open</pre>
+<p>Visit <code>http://127.0.0.1:8765/</code> and check the new pin, tags, sources and saved state, then reload offline. Record the checks and anything still uncertain in <code>RELEASE_NOTES.md</code>.</p>
+<p>The command below gathers candidates from a saved map export. It prints suggestions without changing the directory. Omitting the last argument makes a live request.</p>
+<pre>node tools/discover.mjs 38.5747 -121.4776 overpass.json</pre>
+<p><a href="https://github.com/noahruiz416/find-good-coffee-app">Source and setup instructions on GitHub</a></p>
+</main>
+<footer><a href="index.html">First chapter: How cafés are selected</a></footer>
+</body>
+</html>

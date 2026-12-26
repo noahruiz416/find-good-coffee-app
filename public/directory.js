@@ -1,4 +1,4 @@
-import { fitsMap } from "./map.js";
+import { fitsMap } from "./geography.js";
 
 const specialtyTags = [
   "Pour-over", "Roasts on-site", "Single origin", "Producer sourcing", "Seasonal sourcing",
@@ -6,6 +6,7 @@ const specialtyTags = [
 ];
 export const allTags = [...specialtyTags, "Espresso", "Decaf", "Food"];
 export const isSignal = tag => specialtyTags.includes(tag);
+export const branchLabel = cafe => [cafe.name, cafe.address].filter(Boolean).join(", ");
 export const sources = cafe => [cafe.source, ...(cafe.additionalSources ?? [])];
 
 export function validLink(value) {

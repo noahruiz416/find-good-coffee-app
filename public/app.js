@@ -1,8 +1,10 @@
 import { localAsset } from "./assets.js";
 import { icon } from "./icons.js";
-import { createMap, cityForArea, covers, inBayArea, inCalifornia } from "./map.js";
-import { allTags, checkDirectory, isSignal, reviewReason, sources } from "./directory.js";
-import { collectListings, mapListing, normalize, radiusMiles, readJournal, searchCafes, searchOpenStreetMap } from "./discovery.js";
+import { createMap } from "./map.js";
+import { cityForArea, covers, inBayArea, inCalifornia } from "./geography.js";
+import { preferences } from "./preferences.js";
+import { allTags, branchLabel, checkDirectory, isSignal, reviewReason, sources } from "./directory.js";
+import { collectListings, normalize, radiusMiles, searchCafes, searchOpenStreetMap } from "./discovery.js";
 
 const byId = id => document.getElementById(id);
 const search = byId("search");
@@ -15,9 +17,7 @@ const regions = new Map([
   ["California", inCalifornia],
   ["Bay Area", inBayArea],
 ]);
-const storageKey = "good-grounds.saved";
-const journalKey = "good-grounds.journal";
-const cityKey = "good-grounds.city";
+const settings = preferences(notify);
 const pageSize = 12;
 const isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent) ||
   (navigator.userAgent.includes("Macintosh") && navigator.maxTouchPoints > 1);
@@ -79,7 +79,7 @@ panel.onclick = event => {
 
 function saveButton(cafe) {
   const active = saved.has(cafe.id);
-  return `<button class="icon-button bookmark" aria-label="Save ${html(cafe.name)}"
+  return `<button class="icon-button bookmark" aria-label="Save ${html(branchLabel(cafe))}"
     aria-pressed="${active}" data-save="${cafe.id}">${icon("bookmark", active)}</button>`;
 }
 
@@ -87,21 +87,13 @@ function toggle(set, value) {
   if (!set.delete(value)) set.add(value);
 }
 
-function storeSaved() {
-  localStorage.setItem("good-grounds.community", JSON.stringify(bookmarks().filter(c => c.osm).map(c => c.osm)));
-  localStorage.setItem(storageKey, JSON.stringify([...saved]));
-}
-
 function toggleSaved(id) {
   editedCafe = null;
   panel.close();
   toggle(saved, id);
 
-  try {
-    storeSaved();
+  if (settings.saveBookmarks(saved, community)) {
     notify(saved.has(id) ? "Saved to your guide" : "Removed from saved cafés");
-  } catch {
-    notify("Browser storage is unavailable. Changes will last until you reload.");
   }
   const index = [...cards.children].findIndex(card => card.dataset.id === id);
   render(shown);
@@ -144,12 +136,7 @@ function editJournal(event, cafe) {
   const bookmark = panel.querySelector(".bookmark");
   bookmark.setAttribute("aria-pressed", saved.has(cafe.id));
   bookmark.innerHTML = icon("bookmark", saved.has(cafe.id));
-  try {
-    localStorage.setItem(journalKey, JSON.stringify(Object.fromEntries(journal)));
-    storeSaved();
-  } catch {
-    notify("Browser storage is unavailable. Changes will last until you reload.");
-  }
+  if (settings.saveJournal(journal)) settings.saveBookmarks(saved, community);
 }
 
 panel.addEventListener("close", () => {
@@ -239,11 +226,7 @@ function selectCity(name) {
   cancelLocationRequest();
   city = name;
   exploreCity = name;
-  try {
-    localStorage.setItem(cityKey, name);
-  } catch {
-    notify("Your city selection will last until you reload.");
-  }
+  settings.saveCity(name);
 }
 
 function chooseCity() {
@@ -313,11 +296,7 @@ function chooseTags(personal = false) {
     if (personal) {
       tastes = tags;
       sort.value = tastes.size ? "personal" : "guide";
-      try {
-        localStorage.setItem("good-grounds.tastes", JSON.stringify([...tastes]));
-      } catch {
-        notify("Your taste settings will last until you reload.");
-      }
+      settings.saveTastes(tastes);
     } else {
       filters = tags;
       signalsOnly = data.has("signals");
@@ -415,7 +394,7 @@ function card(cafe) {
   const opening = cafe.osm ? "Listed on OpenStreetMap. This entry has not been checked." : cafe.description.match(/^.*?[.!?](?=\s|$)/)?.[0] ?? cafe.description;
   return `<article data-id="${cafe.id}">
     <div>
-      <h3><button class="details" aria-haspopup="dialog">${html(cafe.name)}</button></h3>
+      <h3><button class="details" aria-label="${html(branchLabel(cafe))}" aria-haspopup="dialog">${html(cafe.name)}</button></h3>
       <p class="muted">${html(place.filter(Boolean).join(", "))}</p>
       <p>${html(opening)}</p>
       ${reason ? `<p class="reason">${reason}</p>` : ""}
@@ -521,43 +500,17 @@ function setupInstall() {
   };
 }
 
-// Read each item on its own, so one damaged entry cannot take the others with it.
-function restore(key, use) {
-  let text;
-  try {
-    text = localStorage.getItem(key);
-    if (text) use(JSON.parse(text));
-  } catch {
-    notify("Some saved data could not be read.");
-    try {
-      // The next save would replace it. Keep a copy.
-      if (text) localStorage.setItem(`${key}.damaged`, text);
-    } catch { /* Storage is unavailable. */ }
-  }
-}
-
 function start() {
   cities = [...new Set(cafes.map(cafe => cafe.city))].sort();
   cities.unshift("", ...[...regions.keys()].filter(name => cafes.some(regions.get(name))));
-  try {
-    const lastCity = localStorage.getItem(cityKey);
-    if (cities.includes(lastCity)) exploreCity = lastCity;
-  } catch { /* Start with the first city. */ }
-  // Keep bookmarks even if a directory update temporarily omits a café.
-  restore(storageKey, ids => { saved = new Set(ids); });
-  restore(journalKey, entries => { journal = readJournal(entries); });
-  restore("good-grounds.community", rows => {
-    community = rows.map(mapListing).filter(cafe => cafe && saved.has(cafe.id));
-  });
-  restore("good-grounds.tastes", tags => {
-    tastes = new Set(tags.filter(tag => allTags.includes(tag)));
-    if (tastes.size) sort.value = "personal";
-  });
+  ({ saved, journal, community, tastes, exploreCity } = settings.load(cities, cafes[0].city));
+  if (tastes.size) sort.value = "personal";
 
   byId("guide-button").onclick = () => openPanel("About", `
     <p>Good Grounds covers ${cafes.length} cafés, most of them in California. The selection is based on how each one sources, roasts and brews its coffee, and star ratings are not considered.</p>
     <p>Hours change, so please check the café’s website before a visit. Each entry shows the date its details were last checked.</p>
-    <p>Your saved cafés and notes stay on this device, and clearing this site’s data deletes them. The guide and its maps work offline once they have downloaded.</p>`);
+    <p>Your saved cafés and notes stay on this device, and clearing this site’s data deletes them. The guide and its maps work offline once they have downloaded.</p>
+    ${byId("guide-assets") ? "" : '<p><a href="./docs/index.html">Read the handbook</a></p>'}`);
   byId("city-button").onclick = chooseCity;
   byId("filter-button").onclick = () => chooseTags(false);
   byId("near-me").onclick = () => locate(true);
@@ -629,7 +582,6 @@ try {
     if (!cafes.length) throw new Error("No usable café entries");
     byId("data-warning").hidden = false;
   }
-  exploreCity = cafes[0].city;
   start();
 } catch (error) {
   console.error(error);

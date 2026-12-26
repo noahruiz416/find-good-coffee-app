@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>How cafés are selected | Good Grounds</title>
+  <link rel="icon" href="../icons/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="guide.css">
+  <script defer src="../register-sw.js"></script>
+  <script type="module" src="examples.js"></script>
+</head>
+<body>
+<header><a class="brand" href="index.html">Good Grounds handbook</a><a href="../index.html">Open app</a></header>
+<nav aria-label="Handbook chapters">
+  <a href="index.html" aria-current="page">Sourcing</a>
+  <a href="discovery.html">Ranking</a>
+  <a href="design.html">Design</a>
+  <a href="architecture.html">Architecture</a>
+</nav>
+<main>
+<h1>How cafés are selected</h1>
+<p class="lead">A map shows where a coffee shop is. Deciding whether it belongs in the guide requires the café’s own account of its beans, roasting or brewing.</p>
+<!-- garden:coverage -->
+<p>The guide covers <strong>194 cafés in 82 cities</strong> and cites 300 distinct source links. California accounts for 132 locations in 63 cities, including 37 in the Bay Area.</p>
+<!-- /garden:coverage -->
+<h2>From a lead to a listing</h2>
+<p><a href="https://templecoffee.com/pages/k-street">Temple’s K Street café</a> in Sacramento is a useful example. A search for the brand returns several branches, and the guide needs evidence for the specific location.</p>
+<ol>
+<li>Find a lead. For the California expansion, research agents worked by region and checked business sites against named café points in OpenFreeMap’s snapshot of OpenStreetMap. A lead is only a candidate for review.</li>
+<li>Match the branch. Temple lists 2200 K Street, and the named point at <a href="https://www.openstreetmap.org/?mlat=38.574718&amp;mlon=-121.477579#map=18/38.574718/-121.477579">38.574718, −121.477579</a> places it near 22nd and K. Matching the brand name alone could select the wrong branch.</li>
+<li>Read the menu. K Street lists pour-over, a single-origin espresso option and decaf, which support the tags below. A bag sold online says something about a roaster’s sourcing, but it does not confirm what the café is serving that day.</li>
+<li>Write a recommendation. Asking which beans are on espresso and pour-over gives the visitor a way to compare them. The recommendation is editorial advice, and the linked menu is the evidence.</li>
+<li>Record the check. The links, review date and map point are saved in <a href="../data/cafes.json">cafes.json</a>. The ID <code>temple-k</code> does not change, so existing bookmarks survive corrections.</li>
+</ol>
+<article><h3>Inspect a listing</h3>
+<div id="picker" hidden><label for="record">Choose a café</label><select id="record"></select></div>
+<div id="evidence" aria-live="polite">
+<p>Temple Coffee Roasters, 2200 K St, Sacramento</p>
+<p>Specialty practices: pour-over, single origin. Also listed: espresso, decaf.</p>
+<p>Checked December 12, 2026. <a href="https://templecoffee.com/pages/k-street">Location and menu</a></p>
+</div></article>
+<p>The two Boston listings show how the evidence can differ. George Howell at the Godfrey Hotel describes its single-cup pour-overs. Intelligentsia lists the Post Office Square address and describes rotating single origins in its company story. The second source supports a note about the roaster’s range, but it does not establish which coffee is on the bar today.</p>
+<h2>Reasons to leave something out</h2>
+<p>If a pin and an address disagree, the cause may be a move, a second branch or an old map label, and it should be resolved before the café is added. When the evidence for a claim is thin, the claim is omitted. For example, Ernest Coffee in Palm Springs has only espresso and food recorded. It remains visible unless you filter for specialty coffee.</p>
+<p>The validator catches duplicate IDs, repeated addresses in the same city, unknown tags, malformed links and dates, and points outside the local map. It cannot prove that a business is open. A review reminder appears after 90 days or if a date is in the future, and the record stays available.</p>
+<h2>Online search</h2>
+<p>The bundled guide only changes with a release. <strong>Search OpenStreetMap</strong> is separate and asks Overpass for named cafés nearby. Community tags such as <code>coffee:pour_over=yes</code> can indicate a specialty practice. Star ratings, and words like “specialty” in a name, are never used.</p>
+<p>The app removes repeated map IDs and checks for matching names or addresses within 0.08 miles. Two counters in one building may still need human review. Saving a community result keeps a copy in your browser and does not add it to the guide.</p>
+<aside>Map data comes from <a href="https://openfreemap.org/">OpenFreeMap</a>, <a href="https://openmaptiles.org/">OpenMapTiles</a> and <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a> under the ODbL. Links to businesses and live maps require a connection.</aside>
+</main>
+<footer><a href="discovery.html">Next: How cafés are ranked</a></footer>
+</body>
+</html>

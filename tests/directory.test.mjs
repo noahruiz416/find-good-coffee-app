@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 import { checkDirectory, isSignal, reviewReason, sources } from "../public/directory.js";
-import { cityForArea, covers, inBayArea, inCalifornia } from "../public/map.js";
+import { cityForArea, covers, inBayArea, inCalifornia, sheetFor } from "../public/geography.js";
 
 const entries = JSON.parse(readFileSync(new URL("../public/data/cafes.json", import.meta.url), "utf8"));
 const [first, second] = entries;
@@ -10,6 +10,18 @@ const [first, second] = entries;
 test("the bundled directory passes without dropping any entries", () => {
   assert.ok(entries.length > 0);
   assert.deepEqual(checkDirectory(entries), { cafes: entries, errors: [] });
+});
+
+test("every guide city has a matching offline street map and label sheet", () => {
+  for (const city of new Set(entries.map(cafe => cafe.city))) {
+    const { slug, origin, size } = sheetFor(city);
+    const read = ext => readFileSync(new URL(`../public/maps/${slug}.${ext}`, import.meta.url), "utf8");
+    const sheet = JSON.parse(read("json"));
+    assert.deepEqual(sheet.origin, origin, city);
+    assert.deepEqual(sheet.size, size, city);
+    assert.ok(Array.isArray(sheet.labels), city);
+    assert.ok(read("svg").includes(`viewBox="0 0 ${size.join(" ")}"`), city);
+  }
 });
 
 test("Bay Area browsing includes San Francisco and neighboring cities, excluding Sacramento", () => {

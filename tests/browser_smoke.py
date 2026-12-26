@@ -9,8 +9,25 @@ import argparse
 import os
 import re
 import shutil
+from urllib.parse import urljoin
 
 from playwright.sync_api import expect, sync_playwright
+
+
+def check_handbook_entry(browser, url):
+    # Start with a shared handbook link in a fresh profile, without opening the app.
+    page = browser.new_page()
+    page.goto(urljoin(url, "docs/?from=bookmark"))
+    page.wait_for_function("!!navigator.serviceWorker?.controller", timeout=30000)
+    page.context.set_offline(True)
+    page.reload()
+    expect(page.locator("#record")).to_be_visible()
+    page.goto(urljoin(url, "docs/design.html?from=bookmark"))
+    expect(page.locator("h1")).to_contain_text("Designing")
+    page.locator('header a[href="../index.html"]').click()
+    expect(page.locator("#city-button")).to_be_visible()
+    page.close()
+    print("Handbook-first offline navigation passed")
 
 
 def check_guide(browser, url, width):
@@ -31,6 +48,27 @@ def check_guide(browser, url, width):
     page.wait_for_function("!!navigator.serviceWorker?.controller", timeout=30000)
     expect(find("#data-warning")).to_be_hidden()
     page.context.set_offline(True)
+
+    # The handbook uses the cached directory and ranking code, even offline.
+    find("#guide-button").click()
+    find('a[href="./docs/index.html"]').click()
+    expect(find("#record")).to_be_visible()
+    labels = find("#record option").all_text_contents()
+    assert len(labels) == len(set(labels)), "Branch choices must be distinguishable"
+    find("#record").select_option("academic-second")
+    expect(find("#evidence")).to_contain_text("pandan")
+    find('nav a[href="discovery.html"]').click()
+    expect(find("#ranking li")).to_have_count(4)
+    find("#taste").select_option(label="Roast profile")
+    expect(find("#ranking li").first).to_contain_text("Heart Coffee Roasters")
+    find("#bookmark").check()
+    expect(find("#ranking")).to_contain_text("shares")
+    find('nav a[href="design.html"]').click()
+    expect(find("h1")).to_contain_text("Designing")
+    find('nav a[href="architecture.html"]').click()
+    expect(find("h1")).to_contain_text("offline")
+    find('header a[href="../index.html"]').click()
+    expect(find("#city-button")).to_be_visible()
 
     # Enter must select the sole matching city without reopening the dialog.
     find("#city-button").press("Enter")
@@ -196,6 +234,7 @@ if __name__ == "__main__":
     args = parser.parse_args()
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch(executable_path=os.getenv("CHROMIUM_PATH") or shutil.which("chromium"))
+        check_handbook_entry(browser, args.url)
         for width in (1360, 390, 320):
             check_guide(browser, args.url, width)
         check_iphone(playwright, browser, args.url)
