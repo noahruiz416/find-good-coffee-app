@@ -11,7 +11,7 @@ See [release notes](RELEASE_NOTES.md) for changes, test results, and review chec
 - **Tap the city name** to change it. Choose a city for its map, or **All cities**, **California** or **Bay Area, CA** for a wider list. The guide remembers your last choice.
 - **Search** names, places, tags and tasting notes in any order, like `pandan San Jose` or `Sacramento pour over`. Press `/` to jump to it. If a city has no match, **Search all cities** keeps your query and filters.
 - **Near me** lists cafés within two miles, closest first. If there are none, **Show the nearest** sorts the whole guide by distance. Your location stays in memory while the page is open.
-- **Filters** requires every option you tick. **Any specialty practice** needs at least one tag that describes how a café sources, roasts or brews. Tags are a discovery aid and don’t certify quality. **Multi-roaster** covers cafés that describe serving several roasters.
+- **Filters** requires every option you tick. The button shows how many cafés you’ll get. **Any sign of specialty coffee** needs at least one tag that describes how a café sources, roasts or brews. Tags are a discovery aid and don’t certify quality. **Multi-roaster** covers cafés that describe serving several roasters.
 - **For you**, in the sort menu, puts cafés matching **Edit my taste** first, then those sharing specialty traits with your saved cafés, then any with a specialty trait. Closer cafés win ties when location is available.
 - **Tap a café** for directions, its website, what to try, and your own visit and notes. These save as you type and bookmark the café. Directions open Apple Maps on iPhone and iPad and Google Maps elsewhere.
 - **Saved** holds your bookmarks, split into **Want to try** and **Been there**. It shows a map when the cafés listed are all in one city. Removing a bookmark hides the café but keeps its visit and note on the device.
@@ -30,7 +30,7 @@ The command prints candidates and their sources without editing the directory. I
 
 ## Open a single file
 
-Open the exported **Good-Grounds-Offline.html** in a current browser. Build it with the command below whenever you want an updated copy. It contains the guide and maps. A viewer with JavaScript disabled can still display an alphabetical list of cafés by city. The portable copy reflects the directory on the day it was exported.
+Open the exported **Good-Grounds-Offline.html** in a current browser. Build it with the command below whenever you want an updated copy. It contains the guide, maps and font. A viewer with JavaScript disabled can still display an alphabetical list of cafés by city. The portable copy reflects the directory on the day it was exported.
 
 From the project root, use Python 3.11 or newer. Choose a new output filename outside `public/` each time.
 

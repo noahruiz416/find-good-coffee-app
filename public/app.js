@@ -190,18 +190,19 @@ function showCafe(id) {
   const address = [cafe.address, cafe.city, cafe.state].filter(Boolean).join(", ");
   const destination = cafe.osm ? `${cafe.lat},${cafe.lng}` : address;
   openPanel(html(cafe.name), `
-    <p class="muted">${html(address || "See map for location")}<br>${cafe.tags.join(" · ")}</p>
+    <p class="muted">${html(address || "See map for location")}</p>
     <div class="actions">
       <a class="button primary" href="${directionsUrl(destination)}" target="_blank" rel="noopener">Directions</a>
-      ${cafe.website ? `<a class="button" href="${html(cafe.website)}" target="_blank" rel="noopener noreferrer">Website</a>` : ""}
-      ${navigator.share ? '<button class="button share">Share</button>' : ""}
+      ${cafe.website ? `<a href="${html(cafe.website)}" target="_blank" rel="noopener noreferrer">Website</a>` : ""}
+      ${navigator.share ? '<button class="link share">Share</button>' : ""}
     </div>
     ${cafe.osm ? `
       <p>${communityNote(cafe)} Check the menu and ask about the beans before visiting.</p>
     ` : `
       <p>${html(cafe.description)}</p>
-      <div class="card"><h3>What to try</h3>${cafe.highlights.map(text => `<p>${html(text)}</p>`).join("")}</div>
+      <div><h3>What to try</h3>${cafe.highlights.map(text => `<p>${html(text)}</p>`).join("")}</div>
     `}
+    ${cafe.tags.length ? `<div><h3>Filed under</h3><p>${sentence(cafe.tags)}</p></div>` : ""}
     ${journalForm(cafe)}
     ${cafe.osm
       ? `<p class="source"><a href="${cafe.source}" target="_blank" rel="noopener">© OpenStreetMap contributors</a></p>`
@@ -211,6 +212,11 @@ function showCafe(id) {
   form.onsubmit = event => event.preventDefault();
   const share = panel.querySelector(".share");
   if (share) share.onclick = () => shareCafe(cafe, address);
+}
+
+function sentence(tags) {
+  const text = tags.join(", ").toLowerCase();
+  return text[0].toUpperCase() + text.slice(1);
 }
 
 function communityNote(cafe) {
@@ -239,7 +245,7 @@ function selectCity(name) {
 }
 
 function chooseCity() {
-  openPanel("Choose a city", `
+  openPanel("Where to?", `
     <input id="city-search" type="search" aria-label="Find a city" placeholder="Find a city" autocomplete="off">
     <p id="city-empty" class="muted" role="status" hidden>No matching cities.</p>
     <div class="rows">${cities.map(name => `
@@ -274,19 +280,29 @@ function chooseTags(personal = false) {
     <form>
       ${personal ? '<p class="muted">Cafés that match come first.</p>' : ""}
       <div class="rows">
-        ${personal ? "" : `<label>Any specialty practice<input type="checkbox" name="signals" ${signalsOnly ? "checked" : ""}></label>`}
+        ${personal ? "" : `<label>Any sign of specialty coffee<input type="checkbox" name="signals" ${signalsOnly ? "checked" : ""}></label>`}
         ${allTags.map(tag => `
           <label>${tag}<input type="checkbox" name="tag" value="${tag}" ${selected.has(tag) ? "checked" : ""}></label>`).join("")}
       </div>
       <div class="actions">
         <button type="button" class="button">Clear</button>
-        <button class="button primary">Done</button>
+        <button class="button primary">${personal ? "Save" : ""}</button>
       </div>
     </form>`);
   const form = panel.querySelector("form");
+  // Say what the button will do before it's pressed.
+  const preview = () => {
+    if (personal) return;
+    const data = new FormData(form);
+    const count = results(bookmarks(), { filters: new Set(data.getAll("tag")), signalsOnly: data.has("signals") }).length;
+    form.querySelector(".primary").textContent = count ? `Show ${countCafes(count)}` : "No cafés match";
+  };
+  form.oninput = preview;
   form.querySelector("button").onclick = () => {
     for (const input of form.querySelectorAll("input")) input.checked = false;
+    preview();
   };
+  preview();
   form.onsubmit = event => {
     event.preventDefault();
     const data = new FormData(form);
@@ -368,13 +384,15 @@ async function loadNearby() {
   }
 }
 
-function results(savedCafes) {
+const countCafes = count => `${count} ${count === 1 ? "café" : "cafés"}`;
+
+function results(savedCafes, choices = { filters, signalsOnly }) {
   const shelf = savedView
     ? savedCafes.filter(cafe => !!journal.get(cafe.id)?.visited === (savedView === "visited"))
     : savedCafes;
   const directory = savedOnly ? shelf : city === "nearby" ? allCafes() : cafes;
   return searchCafes(directory, {
-    city, region: regions.get(city), query: search.value, filters, signalsOnly,
+    city, region: regions.get(city), query: search.value, ...choices,
     sort: sort.value, position, tastes, bookmarks: savedCafes,
   });
 }
@@ -384,14 +402,16 @@ function card(cafe) {
   const { visited, note } = journal.get(cafe.id) ?? {};
   const place = cafe.osm ? [cafe.address, cafe.city] : [cafe.neighborhood, city !== cafe.city && cafe.city];
   if (cafe.miles != null) place.push(`${cafe.miles.toFixed(1)} mi`);
-  const known = cafe.matches?.length ? "Your taste: " + cafe.matches.join(", ") :
-    cafe.similar?.length ? "Like your saved cafés: " + cafe.similar.join(", ") :
-    cafe.tags.join(" · ") || "Community listing";
+  const reason = cafe.matches?.length ? "Your taste: " + cafe.matches.join(", ").toLowerCase() :
+    cafe.similar?.length ? "Like your saved cafés: " + cafe.similar.join(", ").toLowerCase() : "";
+  // The opening line of each note is written to stand alone. The sheet has the rest.
+  const opening = cafe.osm ? "Listed on OpenStreetMap. We haven’t checked it." : cafe.description.match(/^.*?[.!?](?=\s|$)/)?.[0] ?? cafe.description;
   return `<article data-id="${cafe.id}">
     <div>
       <h3><button class="details" aria-haspopup="dialog">${html(cafe.name)}</button></h3>
-      <p class="muted">${html(place.filter(Boolean).join(" · "))}</p>
-      <p class="known">${known}</p>
+      <p class="muted">${html(place.filter(Boolean).join(", "))}</p>
+      <p>${html(opening)}</p>
+      ${reason ? `<p class="reason">${reason}</p>` : ""}
       ${visited ? `<p class="visited">Been there ${shortDate(visited)}</p>` : ""}
       ${note ? `<p class="note">“${html(note)}”</p>` : ""}
     </div>
@@ -401,11 +421,11 @@ function card(cafe) {
 
 function emptyState(savedCount) {
   const empty = (glyph, title, content) => `<div class="empty">${icon(glyph)}<h3>${title}</h3>${content}</div>`;
-  if (savedOnly && !savedCount) return empty("bookmark", "No saved cafés", "<p>Bookmark a café to keep it here.</p>");
+  if (savedOnly && !savedCount) return empty("bookmark", "Nothing saved yet", "<p>Tap the bookmark next to a café you want to visit.</p>");
   if (city === "nearby" && !savedOnly && !search.value && !filters.size && !signalsOnly) {
     return empty("locate", `Nothing within ${radiusMiles} miles`, '<button class="button" id="nearest">Show the nearest</button>');
   }
-  return empty("search", "No cafés found",
+  return empty("search", "No café matches that",
     (city && !savedOnly ? '<button class="button" id="search-all">Search all cities</button>' : "") +
     `<button class="link" id="reset">${savedOnly ? "Show all saved" : "Clear search and filters"}</button>`);
 }
@@ -418,7 +438,7 @@ function render(count = pageSize) {
   const nearby = city === "nearby" && !savedOnly;
   byId("more").hidden = matches.length <= shown;
   byId("city-label").textContent = nearby || !city ? cityLabel(city) : city;
-  byId("result-count").textContent = `${matches.length} ${matches.length === 1 ? "café" : "cafés"}` +
+  byId("result-count").textContent = countCafes(matches.length) +
     (nearby ? ` within ${radiusMiles} miles` : "");
   byId("nearby").hidden = !nearby;
   byId("nearby-status").textContent = onlineStatus || "Finds more cafés by sharing your approximate location.";
@@ -513,9 +533,9 @@ function start() {
   }
 
   byId("guide-button").onclick = () => openPanel("About", `
-    <p>A guide to cafés that care about coffee: where the beans come from, how they’re roasted and how they’re brewed. No star ratings.</p>
-    <p>Each café shows when it was last checked and the sources used. Look at its website for today’s hours.</p>
-    <p>Your bookmarks, visits and notes stay on this device. Clearing this site’s data erases them. Once downloaded, the guide and maps work offline.</p>`);
+    <p>${cafes.length} cafés, most of them in California. We looked at how each one sources, roasts and brews its coffee, and ignored star ratings.</p>
+    <p>Hours change, so check the café’s website before you go. The date on each page is when we last checked it.</p>
+    <p>What you save and write stays on this device. If you clear this site’s data, it’s gone. The guide and its maps work without a signal once they’ve downloaded.</p>`);
   byId("city-button").onclick = chooseCity;
   byId("filter-button").onclick = () => chooseTags(false);
   byId("near-me").onclick = () => locate(true);
@@ -567,6 +587,8 @@ function start() {
       search.focus();
     }
   });
+  // Safari only shows pressed states when the page listens for touches.
+  document.addEventListener("touchstart", () => {}, { passive: true });
   window.addEventListener("hashchange", navigate);
   setupInstall();
   navigate();

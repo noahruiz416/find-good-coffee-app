@@ -1,5 +1,5 @@
 const drawings = {
-  compass: '<circle cx="12" cy="12" r="9"/><path d="m16.6 7.4-3 6.2-6.2 3 3-6.2z"/>',
+  cup: '<path d="M3.5 9h13v4a6.5 6.5 0 0 1-13 0zM16.5 10H18a3 3 0 0 1 0 6h-2M3 21h15M7 3v2m4-3v3"/>',
   bookmark: '<path d="M6 5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16l-6-4-6 4z"/>',
   chevron: '<path d="m6.5 9 5.5 5.5L17.5 9"/>',
   search: '<circle cx="10.5" cy="10.5" r="6.75"/><path d="m16 16 4.75 4.75"/>',

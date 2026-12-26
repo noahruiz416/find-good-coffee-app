@@ -1,5 +1,31 @@
 # Good Grounds release notes
 
+## Iteration 10 — Less template, more guide
+
+**December 26, 2026 · Draft for review**
+
+An audit against [a designer’s guide to AI defaults](https://world.hey.com/kostac/spot-the-slop-a-ui-designer-s-guide-to-fixing-ai-defaults-4c448c9c), [a list of common tells](https://raw.githubusercontent.com/referodesign/refero_skill/f78b4eccf112d7a179b92afeafdd7e8684560ac2/references/anti-ai-slop.md) and Apple’s guidance on [lists](https://developer.apple.com/design/human-interface-guidelines/lists-and-tables) and [layout](https://developer.apple.com/design/human-interface-guidelines/layout).
+
+- **The writing leads.** Each café in the list opens with the first line of its note in place of a row of tags. Tags moved to the café’s page.
+- **No more cards.** Cafés sit in a plain ruled list. On a phone the map runs edge to edge.
+- **A typeface with a reason.** Titles use [Barlow](https://github.com/jpt/barlow), which draws on California’s highway signs and license plates. 95 of the 108 cafés are in California. It’s one 21 KB file, stored with the app under the SIL Open Font License. Everything else uses the system font.
+- **Color means something.** Rust marks the main action, saved cafés, map pins and active controls. Other icons and links are plain.
+- **One main action.** Directions is the only filled button on a café’s page.
+- **Plainer words.** Search suggests a real search. The filter button says how many cafés it will show. About and the empty screens were rewritten.
+
+Café records, bookmarks, notes and tastes are unchanged.
+
+**Owner review**
+
+- [ ] Skim a city’s list. Do the opening lines help you choose?
+- [ ] Decide whether you like Barlow for titles.
+- [ ] Press and hold a café on an iPhone. The row should highlight.
+- [ ] Read About and edit anything that doesn’t sound like you.
+
+**Checks and limits**
+
+Nineteen JavaScript tests, two export tests and the directory validator passed. Chromium checks passed at 1360, 390 and 320 pixels and with an iPhone profile. Light and dark screenshots were reviewed. Two of the articles found during research were blocked and weren’t used. Safari, a physical iPhone and the publishing workflow remain unchecked.
+
 ## Iteration 9 — Say it once
 
 **December 26, 2026 · Draft for review**

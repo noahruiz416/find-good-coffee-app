@@ -88,6 +88,7 @@ def check_guide(browser, url, width):
     expect(find("#filter-count")).to_have_text("3")
     find("#filter-button").click()
     find("#panel form .actions button").first.click()
+    expect(find("#panel form .primary")).to_have_text("Show 1 café")
     find("#panel form .primary").click()
     expect(find("#filter-count")).to_be_hidden()
     expect(search).to_have_value("pandan san jose")
