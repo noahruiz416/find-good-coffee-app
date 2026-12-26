@@ -97,7 +97,7 @@ def check_guide(browser, url, width):
     expect(search).to_have_value("pandan san jose")
     academic.locator(".bookmark").click()
 
-    # Saved shows everything, with a map when it's all in one city.
+    # Saved shows everything, with a map when it is all in one city.
     choose_city("Sacramento")
     find("#nav-saved").click()
     expect(find("#saved-title")).to_be_visible()
@@ -119,7 +119,7 @@ def check_guide(browser, url, width):
     expect(heart.locator(".note")).to_have_text("“Order <the> washed Ethiopia”")
     expect(heart.locator(".details")).to_be_focused()
     page.reload()
-    expect(heart.locator(".visited")).to_contain_text("Been there")
+    expect(heart.locator(".visited")).to_contain_text("Visited")
     find("#nav-saved").click()
     find('[data-view="visited"]').click()
     expect(find("article")).to_have_count(1)
@@ -146,7 +146,7 @@ def check_guide(browser, url, width):
 
 
 def check_iphone(playwright, browser, url):
-    """Chromium with an iPhone profile covers our logic. It can't test Safari itself."""
+    """Chromium with an iPhone profile covers our logic. It cannot test Safari itself."""
     device = {k: v for k, v in playwright.devices["iPhone 13"].items() if k != "default_browser_type"}
     context = browser.new_context(**device)
     page = context.new_page()
@@ -170,14 +170,14 @@ def check_iphone(playwright, browser, url):
     }""")
     page.reload()
     expect(page.locator(".note")).to_have_text("“Keep me”")
-    expect(page.locator("#toast")).to_contain_text("couldn’t be read")
+    expect(page.locator("#toast")).to_contain_text("could not be read")
     assert page.evaluate("localStorage['good-grounds.saved.damaged']") == '["heart-burnside"'
 
     # Messages must show above an open sheet.
     page.evaluate("() => { navigator.share = () => Promise.reject(new Error('test')); }")
     page.locator(".details").first.click()
     page.locator("#panel .share").click()
-    expect(page.locator("#panel > #toast")).to_have_text("Couldn’t share this café.")
+    expect(page.locator("#panel > #toast")).to_have_text("This café could not be shared.")
     context.close()
 
     context = browser.new_context(**device)

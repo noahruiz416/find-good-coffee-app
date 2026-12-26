@@ -17,9 +17,9 @@
       "Roast profile",
       "Espresso"
     ],
-    "description": "Heart roasts for sweetness and clear fruit flavors. The Burnside bar stocks the whole bean lineup, so you can take home the coffee you came for.",
+    "description": "Heart roasts for sweetness and clear fruit flavors. The Burnside bar stocks the whole bean lineup.",
     "highlights": [
-      "Ask for a coffee with the most pronounced fruit notes; that’s the starting point for Heart’s roasting style."
+      "Choose the coffee with the most pronounced fruit notes, which are the starting point for Heart’s roasting style."
     ],
     "checkedOn": "2026-12-12"
   },
@@ -68,7 +68,7 @@
       "Decaf",
       "Food"
     ],
-    "description": "Melbourne-style flat whites meet a dedicated pour-over menu on Alberta. The coffee flights make it easy to taste what changes from farm to farm.",
+    "description": "Proud Mary serves Melbourne-style flat whites alongside a dedicated pour-over menu on Alberta. Its coffee flights allow a comparison between farms.",
     "highlights": [
       "Check the showcase pour-over flight if you want to compare multiple coffees side by side."
     ],
@@ -88,9 +88,9 @@
     "tags": [
       "Espresso"
     ],
-    "description": "Pull up a chair on the Raleigh Street patio for a cortado. The seasonal latte menu is the other reason to stop here.",
+    "description": "The Raleigh Street café has a patio and serves a seasonal latte menu alongside straight espresso.",
     "highlights": [
-      "Compare the seasonal drinks with the straight espresso menu; they’re two very different ways into the same bar."
+      "Compare a seasonal drink with a cortado from the straight espresso menu."
     ],
     "checkedOn": "2026-12-12"
   },
@@ -133,7 +133,7 @@
       "Experimental processing",
       "Espresso"
     ],
-    "description": "If your favorite coffees taste more like fruit than chocolate, start here. This Portland roaster seeks out naturals, honeys, and experimental processes.",
+    "description": "This Portland roaster suits people who prefer fruit flavors to chocolate. It seeks out naturals, honeys and experimental processes.",
     "highlights": [
       "Ask for the fruitiest natural on the current lineup."
     ],
@@ -177,7 +177,7 @@
       "Espresso",
       "Food"
     ],
-    "description": "A Brazilian café tradition sets this counter apart: the cafezinho is a small, sweet espresso with hot water and raw sugar.",
+    "description": "This counter follows a Brazilian café tradition. Its cafezinho is a small, sweet espresso with hot water and raw sugar.",
     "highlights": [
       "Pair a cafezinho with pão de queijo, the café’s Brazilian cheese bread."
     ],
@@ -200,7 +200,7 @@
     ],
     "description": "At the Seventh Street flagship, an open coffee bar shares space with the production roastery. You can see where the beans in your cup are roasted.",
     "highlights": [
-      "Look for the Probat roaster behind the bar; this is a working production site."
+      "Look for the Probat roaster behind the bar. This is a working production site."
     ],
     "checkedOn": "2026-12-12"
   },
@@ -220,7 +220,7 @@
     ],
     "description": "Ritual’s original café is a former furniture store on Valencia. This is where the team once roasted and packed its coffees before the roastery moved.",
     "highlights": [
-      "Make this the starting point for a walk along Valencia; Four Barrel is farther north on the same street."
+      "Begin a walk along Valencia here. Four Barrel is farther north on the same street."
     ],
     "checkedOn": "2026-12-12"
   },
@@ -242,7 +242,7 @@
       "Espresso",
       "Food"
     ],
-    "description": "Andytown began on this Outer Sunset corner. The original café doubles as a bakery, so it’s a good pick for an espresso and something warm from the oven.",
+    "description": "Andytown began on this Outer Sunset corner. The original café doubles as a bakery, so it is a good choice for an espresso and something warm from the oven.",
     "highlights": [
       "Ask about the bakery counter before you order your drink."
     ],
@@ -266,7 +266,7 @@
       "Producer sourcing",
       "Espresso"
     ],
-    "description": "Saint Frank builds its lineup through long-term relationships with growers. The Polk Street shop is a good place to ask who produced the coffee in your cup.",
+    "description": "Saint Frank builds its lineup through long-term relationships with growers. The Polk Street shop is a good place to learn who produced the coffee in your cup.",
     "highlights": [
       "Ask which producer the baristas have been working with the longest."
     ],
@@ -290,9 +290,9 @@
       "Producer sourcing",
       "Espresso"
     ],
-    "description": "An independent San Francisco roaster that sources most of its coffees directly. Stop at the Valencia bar to explore the lineup one espresso at a time.",
+    "description": "Four Barrel is an independent San Francisco roaster that sources most of its coffees directly. The Valencia bar serves the lineup as espresso.",
     "highlights": [
-      "Ask what’s new from a producer the roasting team works with directly."
+      "Try a recent coffee from one of the producers the team buys from directly."
     ],
     "checkedOn": "2026-12-12"
   },
@@ -315,9 +315,9 @@
       "Roast profile",
       "Espresso"
     ],
-    "description": "SEY seeks out small lots and roasts for clarity. Its airy Brooklyn café is a place to slow down and taste the differences between producers.",
+    "description": "SEY seeks out small lots and roasts for clarity. Its airy Brooklyn café is a good place to taste the differences between producers.",
     "highlights": [
-      "Look up the producer notes on the bag; SEY publishes details about how it buys its coffees."
+      "Read the producer notes on the bag. SEY publishes details about how it buys its coffees."
     ],
     "checkedOn": "2026-12-12"
   },
@@ -341,7 +341,7 @@
       "Espresso",
       "Food"
     ],
-    "description": "Colombian coffee is the whole focus here. Compare a house espresso with a single-estate pour-over at the Grand Street café and training lab.",
+    "description": "Devoción focuses entirely on Colombian coffee. The Grand Street café and training lab serves house espresso and single-estate pour-overs.",
     "highlights": [
       "Check the current pour-over bar for a Colombian lot outside the house blends."
     ],
@@ -363,7 +363,7 @@
     ],
     "description": "Grumpy’s first café opened on Meserole Avenue in 2005. Its roomy neighborhood shop is still right next door to the roastery.",
     "highlights": [
-      "Choose this branch if you want to linger; Grumpy calls it the most spacious of its cafés."
+      "Choose this branch for a longer visit. Grumpy calls it the most spacious of its cafés."
     ],
     "checkedOn": "2026-12-12"
   },
@@ -406,9 +406,9 @@
       "Seasonal sourcing",
       "Espresso"
     ],
-    "description": "A Chelsea stop for coffees roasted daily in Brooklyn. Variety follows harvest seasons rather than keeping the same origins on the menu all year.",
+    "description": "The Chelsea café serves coffees roasted daily in Brooklyn. Variety follows harvest seasons, so the origins on the menu change during the year.",
     "highlights": [
-      "Ask what has just arrived from the newest harvest."
+      "Look for a coffee from the newest harvest."
     ],
     "checkedOn": "2026-12-12"
   },
@@ -429,7 +429,7 @@
       "Espresso",
       "Decaf"
     ],
-    "description": "The K Street bar offers pour-over and a single-origin espresso option. There’s a patio at the corner of 22nd and K.",
+    "description": "The K Street bar offers pour-over and a single-origin espresso option. It has a patio at the corner of 22nd and K.",
     "highlights": [
       "Ask which beans are on espresso and pour-over today. For something cold, try the espresso tonic."
     ],
@@ -617,7 +617,7 @@
     ],
     "description": "The Coffee Movement started out of a 1969 Volkswagen bus. Its first permanent bar in Chinatown rotates coffees from roasters around the world.",
     "highlights": [
-      "Ask which guest roaster arrived most recently and what the team likes about that coffee."
+      "Try the most recent guest roaster and ask what the team likes about that coffee."
     ],
     "checkedOn": "2026-12-12"
   },
@@ -665,7 +665,7 @@
     ],
     "description": "Inside Rockridge Market Hall near BART, Highwire offers a range of roasts from bright single origins to full-bodied, chocolatey coffees.",
     "highlights": [
-      "Ask for a bright single origin or a deeper roast, depending on whether you prefer fruit or chocolate notes."
+      "Choose a bright single origin for fruit notes or a deeper roast for chocolate."
     ],
     "checkedOn": "2026-12-12"
   },
@@ -690,7 +690,7 @@
     ],
     "description": "Timeless pairs a fully plant-based bakery with its own coffee roasting program. Its coffee lineup includes single origins and seasonal blends.",
     "highlights": [
-      "Ask about the current single origin and pick a pastry from the plant-based bakery."
+      "Pair the current single origin with a pastry from the plant-based bakery."
     ],
     "checkedOn": "2026-12-12"
   },
@@ -715,7 +715,7 @@
     ],
     "description": "The Coffee Room rotates coffees from more than 30 brands that roast in the shared facility next door.",
     "highlights": [
-      "Ask which member roasters are on the bar and try two different interpretations of the same origin if available."
+      "Try coffees from two member roasters, using the same origin if both are available."
     ],
     "checkedOn": "2026-12-12"
   },
@@ -739,7 +739,7 @@
     ],
     "description": "Equator’s flagship faces Lytton Square and the Depot. The roaster works with producers and cooperatives, including partners it has bought from for years.",
     "highlights": [
-      "Ask for a coffee from a longtime producer partner and pair it with a waffle."
+      "Pair a coffee from a longtime producer partner with a waffle."
     ],
     "checkedOn": "2026-12-12"
   },
@@ -763,7 +763,7 @@
     ],
     "description": "Black Oak’s Center Street café is a stop for exploring the roaster’s single origins. Its light roasts have included a naturally processed Ethiopian coffee from Wush Wush.",
     "highlights": [
-      "Ask for a light roast with cherry or floral notes and taste it before adding milk."
+      "Look for a light roast with cherry or floral notes and taste it before adding milk."
     ],
     "checkedOn": "2026-12-12"
   },
@@ -811,7 +811,7 @@
     ],
     "description": "Voyager’s original Santa Clara shop serves pastries and creative coffee drinks. The group’s menu lists a medium-roasted Cascade cold brew and a Manila espresso drink with ube, mango and vanilla.",
     "highlights": [
-      "Ask whether the Manila is available by the cup, or try the Cascade cold brew."
+      "Try the Cascade cold brew, or the Manila if it is available by the cup."
     ],
     "checkedOn": "2026-12-12"
   },
@@ -861,7 +861,7 @@
     ],
     "description": "Academic is known for its pandan latte and cold brew. The roaster also offers a medium-dark Colombian decaf with cocoa and toasted marshmallow notes.",
     "highlights": [
-      "Ask for the pandan latte or check whether the Colombian decaf is available on the bar."
+      "Order the pandan latte, or check whether the Colombian decaf is available on the bar."
     ],
     "checkedOn": "2026-12-12"
   },
@@ -934,7 +934,7 @@
     ],
     "description": "Theory roasts in small batches in Redding. Its range has included an Ethiopian Gori Gesha processed with carbonic maceration.",
     "highlights": [
-      "Ask the Mount Shasta team what’s available from Ethiopia and how the coffee was processed."
+      "Find out what is available from Ethiopia and how the coffee was processed."
     ],
     "checkedOn": "2026-12-13"
   },
@@ -959,7 +959,7 @@
     ],
     "description": "Theory’s downtown café shares its space with the roastery. The team has offered a natural coffee from La Yerba in Mexico and a washed coffee from La Poza in Guatemala.",
     "highlights": [
-      "Ask the barista to compare a washed coffee with a natural from the current lineup."
+      "Compare a washed coffee with a natural from the current lineup."
     ],
     "checkedOn": "2026-12-13"
   },
@@ -983,7 +983,7 @@
     ],
     "description": "Stoble names the producers behind its coffees. Its Flagship blend combines washed and natural coffees with notes of chocolate, almond and berry.",
     "highlights": [
-      "Ask whether La Nueva Montaña Natural is available and look for green grape and caramel as the coffee cools."
+      "Look for La Nueva Montaña Natural, with green grape and caramel notes as the coffee cools."
     ],
     "checkedOn": "2026-12-13"
   },
@@ -1035,7 +1035,7 @@
     ],
     "description": "Dark Horse works directly with farmers on selected lots. Its whole-bean lineup ranges from a medium-dark Brazilian coffee to the Night Rider half-caf blend and a decaf.",
     "highlights": [
-      "Ask which farm-direct coffee is on the bar or pick up a bag of Night Rider for a lower-caffeine brew."
+      "Try the farm-direct coffee on the bar, or pick up a bag of Night Rider for a lower-caffeine brew."
     ],
     "checkedOn": "2026-12-13"
   },
@@ -1059,7 +1059,7 @@
     ],
     "description": "This Tahoe roaster works at 6,000 feet and aims to bring out sweetness and the character of each origin. The downtown Truckee café sits on Donner Pass Road.",
     "highlights": [
-      "Ask for a single origin with pronounced sweetness and see how its flavor changes as it cools."
+      "Choose a single origin with pronounced sweetness and notice how its flavor changes as it cools."
     ],
     "checkedOn": "2026-12-13"
   },
@@ -1109,7 +1109,7 @@
     ],
     "description": "Trail roasts in small batches each week and sources Arabica from its own farm. Its Trailblazer is a light roast from Nicaragua.",
     "highlights": [
-      "Ask if Trailblazer is on the bar and look for peach and orange blossom as the cup cools."
+      "If Trailblazer is on the bar, look for peach and orange blossom as the cup cools."
     ],
     "checkedOn": "2026-12-13"
   },
@@ -1155,7 +1155,7 @@
     ],
     "description": "Kuppa Joy began in Old Town Clovis. The original coffeehouse serves V60 pour-overs and has both indoor and patio seating.",
     "highlights": [
-      "Ask for a single origin on the V60 and take a pastry out to the patio."
+      "Order a single origin on the V60 and take a pastry out to the patio."
     ],
     "checkedOn": "2026-12-13"
   },
@@ -1225,7 +1225,7 @@
     ],
     "description": "Component opened its Tower District café in 2023. Its single origins have included a naturally processed coffee from the Bochessa community in Ethiopia’s Sidama region.",
     "highlights": [
-      "Ask which coffee on the bar has the most pronounced berry notes."
+      "Look for the coffee with the most pronounced berry notes."
     ],
     "checkedOn": "2026-12-13"
   },
@@ -1273,7 +1273,7 @@
     ],
     "description": "The Center Street café is 11th Hour’s downtown stop. The roaster’s single origins have included La Joya from Nicaragua and a Geisha from Colombia’s El Diviso.",
     "highlights": [
-      "Ask which single origin is brewing and whether you can take the same beans home."
+      "Try the single origin being brewed and check whether the same beans are sold to take home."
     ],
     "checkedOn": "2026-12-13"
   },
@@ -1296,7 +1296,7 @@
     ],
     "description": "The original Cat & Cloud opened on Portola Drive in 2016. The roaster sells single origins alongside The Answer, a blend with notes of caramel, berries and chocolate.",
     "highlights": [
-      "Ask how the day’s single origin compares with The Answer, especially if you like a sweeter cup."
+      "Compare the day’s single origin with The Answer, especially if you prefer a sweeter cup."
     ],
     "checkedOn": "2026-12-13"
   },
@@ -1348,7 +1348,7 @@
   },
   {
     "id": "scout-morro-bay",
-    "name": "Scout Coffee — Morro Bay",
+    "name": "Scout Coffee, Morro Bay",
     "city": "Morro Bay",
     "state": "CA",
     "neighborhood": "Downtown",
@@ -1373,7 +1373,7 @@
   },
   {
     "id": "scout-garden",
-    "name": "Scout Coffee — Garden Street",
+    "name": "Scout Coffee, Garden Street",
     "city": "San Luis Obispo",
     "state": "CA",
     "neighborhood": "Downtown",
@@ -1469,7 +1469,7 @@
     ],
     "description": "Canyon buys from longtime farm partners and rotates seasonal single origins alongside its year-round coffees. The team explores a range of medium roasts.",
     "highlights": [
-      "Ask how the current seasonal coffee compares with Beachwood, a year-round coffee with milk chocolate notes."
+      "Compare the current seasonal coffee with Beachwood, a year-round coffee with milk chocolate notes."
     ],
     "checkedOn": "2026-12-13"
   },
@@ -1540,7 +1540,7 @@
     ],
     "description": "Dayglow curates coffees from roasters in the United States and abroad. The Silver Lake shop is on Sunset Boulevard.",
     "highlights": [
-      "Ask for a coffee from a roaster you’ve never tried and find out why the team chose it."
+      "Try a coffee from a roaster that is new to you and ask why the team chose it."
     ],
     "checkedOn": "2026-12-13"
   },
@@ -1561,7 +1561,7 @@
     ],
     "description": "The first Go Get Em Tiger opened here in 2013. The team now partners with producers to roast some coffees in the country where they were grown.",
     "highlights": [
-      "Ask whether a coffee roasted at origin is available and how the grower helped shape its roast profile."
+      "Look for a coffee roasted at origin and learn how the grower helped shape its roast profile."
     ],
     "checkedOn": "2026-12-13"
   },
@@ -1586,7 +1586,7 @@
     ],
     "description": "Groundwork serves organic coffee and house-made baked goods on Traction Avenue. Its light roasts have included a Peruvian single origin from Finca Churupampa.",
     "highlights": [
-      "Ask for a light roast with fruit and chocolate notes to pair with a pastry."
+      "Pair a pastry with a light roast that has fruit and chocolate notes."
     ],
     "checkedOn": "2026-12-13"
   },
@@ -1633,7 +1633,7 @@
     ],
     "description": "Maru roasts in Glassell Park for its cafés, including this Los Feliz bar. Its limited releases have included a washed coffee from Onésimo Ramírez in Chiapas, Mexico.",
     "highlights": [
-      "Ask for a washed coffee with a bright citrus note and taste it again as it cools."
+      "Choose a washed coffee with a bright citrus note and taste it again as it cools."
     ],
     "checkedOn": "2026-12-13"
   },
@@ -1705,7 +1705,7 @@
     ],
     "description": "Martin and Karen Diedrich’s coffeehouse draws on the family’s coffee farming roots in Guatemala. Kéan roasts daily, with offerings that have included washed coffee from Chiapas and natural coffee from Honduras.",
     "highlights": [
-      "Ask which washed and natural coffees are available and how their fruit flavors compare."
+      "Compare the fruit flavors of the washed and natural coffees available that day."
     ],
     "checkedOn": "2026-12-13"
   },
@@ -1753,7 +1753,7 @@
     ],
     "description": "Jedidiah sources from farms and cooperatives and roasts in small batches in Laguna Canyon. The coffeehouse on North Coast Highway serves the neighborhood closer to the water.",
     "highlights": [
-      "Ask whether the Mexican sugarcane decaf or a washed Costa Rican coffee is on the bar."
+      "Look for the Mexican sugarcane decaf or a washed Costa Rican coffee on the bar."
     ],
     "checkedOn": "2026-12-13"
   },
@@ -1777,13 +1777,13 @@
     ],
     "description": "MoonGoat’s single-origin selection spans washed, natural, honey and experimental processing. The roaster has offered both washed and natural versions of Tulise from Ethiopia.",
     "highlights": [
-      "Ask whether the two Tulise coffees are available together to compare what processing changes in the cup."
+      "If both Tulise coffees are available, compare them to taste what processing changes in the cup."
     ],
     "checkedOn": "2026-12-13"
   },
   {
     "id": "arcade-chicago",
-    "name": "Arcade Coffee Roasters — Tasting Room",
+    "name": "Arcade Coffee Roasters, Tasting Room",
     "city": "Riverside",
     "state": "CA",
     "neighborhood": "Eastside",
@@ -1825,7 +1825,7 @@
     ],
     "description": "Slow Bloom lists its current pour-overs in the shop. The cooperative has featured Colombian Tabi from Hacienda La Pradera fermented for 120 hours without oxygen.",
     "highlights": [
-      "Ask about the latest anaerobic lot on pour-over, or try the espresso tonic for a cold drink."
+      "Try the latest anaerobic lot as a pour-over, or the espresso tonic for a cold drink."
     ],
     "checkedOn": "2026-12-13"
   },
@@ -1870,7 +1870,7 @@
     ],
     "description": "Koffi South looks out toward the mountains beside the Ace Hotel. The roaster’s selection includes a Guatemalan single-origin blend and a decaf house blend.",
     "highlights": [
-      "Ask for the Guatemala if available and look for fig, roasted almond and milk chocolate notes."
+      "If the Guatemala is available, look for fig, roasted almond and milk chocolate notes."
     ],
     "checkedOn": "2026-12-13"
   },
@@ -1896,7 +1896,7 @@
     ],
     "description": "Joshua Tree roasts organic coffee in small batches in the Mojave Desert. Its range includes a naturally processed Ethiopian coffee, a full-bodied dark espresso roast and a water-processed decaf.",
     "highlights": [
-      "Ask whether Mellow Ethiopian is brewing for a fruitier cup with a lighter body."
+      "Try Mellow Ethiopian, if it is brewing, for a fruitier cup with a lighter body."
     ],
     "checkedOn": "2026-12-13"
   },
@@ -1989,7 +1989,7 @@
     ],
     "description": "This North Park café features locally roasted blends and single origins. The collective’s offerings have included separate lots from Remera and Busambo in Burundi.",
     "highlights": [
-      "Ask which single origin is brewing today and how its flavors compare with the house blend."
+      "Compare the single origin being brewed with the house blend."
     ],
     "checkedOn": "2026-12-13"
   },
@@ -2062,7 +2062,7 @@
     ],
     "description": "James began as a family roasting project in a Poway metal shop. The Sabre Springs café has outdoor seating, and the roaster’s range includes single origins and the Last Light decaf blend.",
     "highlights": [
-      "Ask if Last Light is available and look for the graham cracker and milk chocolate notes the roaster describes."
+      "If Last Light is available, look for the graham cracker and milk chocolate notes the roaster describes."
     ],
     "checkedOn": "2026-12-13"
   },
@@ -2107,7 +2107,7 @@
     ],
     "description": "This Rockridge espresso bar stocks bags from Bay Area and international roasters. Its selection has included co-fermented coffees with flavors reminiscent of strawberry yogurt and watermelon candy.",
     "highlights": [
-      "Give the team a flavor you like and ask which roaster has a bag that matches it."
+      "Name a flavor you like and let the team suggest a roaster to match it."
     ],
     "checkedOn": "2026-12-13"
   },
@@ -2133,7 +2133,7 @@
     ],
     "description": "At Bicycle’s Oakland flagship you can watch the roasting when the team is at work. Its lineup spans a fruit-forward natural light roast, an espresso blend and a water-processed decaf.",
     "highlights": [
-      "Ask about the light roast, then see if the team is roasting a fresh batch in the café."
+      "Try the light roast, and see whether the team is roasting a fresh batch in the café."
     ],
     "checkedOn": "2026-12-13"
   },
@@ -2158,7 +2158,7 @@
     ],
     "description": "Mother Tongue pairs coffee with pastries and small plates near Temescal. Its beans have included washed coffees from Yirgacheffe and Chiapas alongside medium-light and darker blends.",
     "highlights": [
-      "Ask what’s currently available from a single cooperative, or look for the medium-light Mugshots blend."
+      "Look for the medium-light Mugshots blend, or a coffee from a single cooperative."
     ],
     "checkedOn": "2026-12-13"
   },
@@ -2184,7 +2184,7 @@
     ],
     "description": "This nonprofit provides barista training and jobs for refugees and other newcomers. Its lineup has included Cloud King espresso and decaf from Huila, Colombia.",
     "highlights": [
-      "Ask which single origin is on the bar and whether you can try it alongside Cloud King."
+      "Try the single origin on the bar alongside Cloud King, if both are available."
     ],
     "checkedOn": "2026-12-13"
   },
@@ -2232,7 +2232,7 @@
     ],
     "description": "The Ward Street shop roasts coffee on site in downtown Martinez and offers baked goods alongside the coffee.",
     "highlights": [
-      "Ask about the latest roast and which baked good the team would pair with it."
+      "Pair the latest roast with one of the baked goods."
     ],
     "checkedOn": "2026-12-13"
   },
@@ -2331,7 +2331,7 @@
     ],
     "description": "The family behind Naysayer roasts in Napa. The shop menu has featured a Colombian pour-over from El Diviso and a washed Ethiopian coffee from Halo Beriti.",
     "highlights": [
-      "Ask for the single-origin spotlight and compare its acidity with the day’s pour-over."
+      "Compare the acidity of the single-origin spotlight with that of the day’s pour-over."
     ],
     "checkedOn": "2026-12-13"
   },
@@ -2355,7 +2355,7 @@
     ],
     "description": "The original Rose Park shop has a mural about the roasting process. Its coffees have included Banko Taratu, a washed Ethiopian lot that undergoes two fermentations.",
     "highlights": [
-      "Ask which coffee on the bar has floral notes like the jasmine in Banko Taratu."
+      "Look for a coffee with floral notes similar to the jasmine in Banko Taratu."
     ],
     "checkedOn": "2026-12-13"
   },
@@ -2432,7 +2432,7 @@
     ],
     "description": "The Jones family traces its coffee roots to Finca Dos Marias in Guatemala. Their medium-roasted Pasadena Blend combines East African and Indonesian coffees.",
     "highlights": [
-      "Ask if the Pasadena Blend is brewing and look for citrus peel and strawberry as it cools."
+      "If the Pasadena Blend is brewing, look for citrus peel and strawberry as it cools."
     ],
     "checkedOn": "2026-12-13"
   },
@@ -2456,7 +2456,7 @@
     ],
     "description": "The Green Store brings the roaster’s Colombian focus to Pasadena. The team works directly with Colombian growers and features single-origin coffees.",
     "highlights": [
-      "Ask for two coffees from different parts of Colombia and compare the fruit notes."
+      "Try two coffees from different parts of Colombia and compare the fruit notes."
     ],
     "checkedOn": "2026-12-13"
   },
@@ -2476,7 +2476,7 @@
     ],
     "description": "Jameson Brown has roasted small batches in Pasadena since 2006. The team roasts in the café five days a week.",
     "highlights": [
-      "Ask what the team roasted this week and which batch is ready to brew."
+      "Try the most recent batch that is ready to brew."
     ],
     "checkedOn": "2026-12-13"
   },
@@ -2571,7 +2571,7 @@
     ],
     "description": "The Klatch counter inside Sprouts in Fullerton offers pour-overs from its monthly Bru Bar selection of single origins and blends.",
     "highlights": [
-      "Ask for this month’s single-origin pour-over or try the Shakerado, a chilled oat milk cappuccino."
+      "Order this month’s single-origin pour-over, or try the Shakerado, a chilled oat milk cappuccino."
     ],
     "checkedOn": "2026-12-13"
   }

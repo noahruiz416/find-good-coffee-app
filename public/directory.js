@@ -65,7 +65,7 @@ export function checkDirectory(rows) {
     if (ids.has(cafe.id)) issues.push("duplicate id");
     if (locations.has(location)) issues.push("duplicate street address");
     if (issues.length) {
-      errors.push(`Row ${index + 1} (${cafe.id ?? "no id"}) — ${issues.join(", ")}`);
+      errors.push(`Row ${index + 1} (${cafe.id ?? "no id"}): ${issues.join(", ")}`);
       continue;
     }
     ids.add(cafe.id);

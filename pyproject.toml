@@ -1,7 +1,7 @@
 [project]
 name = "good-grounds"
 version = "0.1.0"
-description = "A desktop and mobile field guide to specialty coffee in the United States."
+description = "A desktop and mobile guide to specialty coffee in the United States."
 requires-python = ">=3.11"
 dependencies = []
 

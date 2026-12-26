@@ -1,21 +1,36 @@
 # Good Grounds
 
-A desktop and mobile field guide to specialty coffee. Browse cafés across California and in Portland and New York, then save places you want to visit. Café entries link to the business, so you can check current hours and offerings before a trip.
+Good Grounds is a guide to specialty coffee for desktop and mobile. It covers cafés across California, along with Portland and New York, and lets you save the places you want to visit. Each entry links to the business so that you can confirm current hours and offerings before a trip.
 
 The [directory](public/data/cafes.json) covers **108 cafés in 47 cities**. California accounts for 95 locations in 45 cities, including 27 in the Bay Area. Portland has eight and New York has five.
 
-See [release notes](RELEASE_NOTES.md) for changes, test results, and review checklists.
+The [release notes](RELEASE_NOTES.md) record changes, test results and review checklists.
 
 ## Find a café
 
-- **Tap the city name** to change it. Choose a city for its map, or **All cities**, **California** or **Bay Area, CA** for a wider list. The guide remembers your last choice.
-- **Search** names, places, tags and tasting notes in any order, like `pandan San Jose` or `Sacramento pour over`. Press `/` to jump to it. If a city has no match, **Search all cities** keeps your query and filters.
-- **Near me** lists cafés within two miles, closest first. If there are none, **Show the nearest** sorts the whole guide by distance. Your location stays in memory while the page is open.
-- **Filters** requires every option you tick. The button shows how many cafés you’ll get. **Any sign of specialty coffee** needs at least one tag that describes how a café sources, roasts or brews. Tags are a discovery aid and don’t certify quality. **Multi-roaster** covers cafés that describe serving several roasters.
-- **For you**, in the sort menu, puts cafés matching **Edit my taste** first, then those sharing specialty traits with your saved cafés, then any with a specialty trait. Closer cafés win ties when location is available.
-- **Tap a café** for directions, its website, what to try, and your own visit and notes. These save as you type and bookmark the café. Directions open Apple Maps on iPhone and iPad and Google Maps elsewhere.
-- **Saved** holds your bookmarks, split into **Want to try** and **Been there**. It shows a map when the cafés listed are all in one city. Removing a bookmark hides the café but keeps its visit and note on the device.
-- **Search OpenStreetMap**, below the Near me results, is optional. The browser sends a point rounded to two decimal places to `overpass-api.de`, then filters locally using the exact location. Community data comes from [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) under the ODbL. Coverage varies. Saved community listings are snapshots kept in the browser.
+### Choose a location
+
+Select the city name to change it. An individual city includes a map, while **All cities**, **California** and **Bay Area, CA** show wider lists. The guide remembers your last choice.
+
+**Near me** lists cafés within two miles, closest first. If there are none, **Show the nearest** sorts the whole guide by distance. Your location is held in memory only while the page is open.
+
+### Search and filter
+
+Search accepts names, places, tags and tasting notes in any order, such as `pandan San Jose` or `Sacramento pour over`. Press `/` to move to the search field. If a city has no match, **Search all cities** keeps your query and filters.
+
+Results must match every filter you select, and the button shows how many cafés will appear. **Any sign of specialty coffee** requires at least one tag that describes how a café sources, roasts or brews. **Multi-roaster** covers cafés that describe serving several roasters. Tags help with discovery and do not certify quality.
+
+The **For you** sort order lists cafés that match **Edit my taste** first. Cafés that share specialty traits with your saved places come next, followed by any others with a specialty trait. Closer cafés win ties when your location is available.
+
+### Save cafés and keep notes
+
+Select a café to see directions, its website, what to try, and fields for your own visit and notes. Entries save as you type and also bookmark the café. Directions open Apple Maps on iPhone and iPad, and Google Maps on other devices.
+
+**Saved** holds your bookmarks and can be narrowed to **Want to try** or **Visited**. It includes a map when the cafés listed are all in one city. Removing a bookmark hides the café but keeps its visit and note on the device.
+
+### Search OpenStreetMap
+
+**Search OpenStreetMap** is an optional search below the Near me results. The browser sends a point rounded to two decimal places to `overpass-api.de`, then filters locally using the exact location. Community data comes from [OpenStreetMap contributors](https://www.openstreetmap.org/copyright) under the ODbL, and coverage varies. Saved community listings are snapshots kept in the browser.
 
 ## Collect candidates for editorial review
 
@@ -26,11 +41,11 @@ node tools/discover.mjs 45.523 -122.643
 node tools/discover.mjs 45.523 -122.643 /path/to/overpass.json
 ```
 
-The command prints candidates and their sources without editing the directory. It skips duplicate map IDs and likely repeats with the same normalized name or address within 0.08 miles. Check each candidate against the business’s own information before adding it. Confirm that the branch fits a bundled map and review any OpenStreetMap attribution and licensing requirements before redistribution. The public endpoint may be unavailable or rate limited.
+The command prints candidates and their sources without editing the directory. It skips duplicate map IDs and likely repeats with the same normalized name or address within 0.08 miles. Before adding a candidate, check it against the business’s own information. Confirm that the branch fits a bundled map and review any OpenStreetMap attribution and licensing requirements before redistribution. The public endpoint may be unavailable or rate limited.
 
 ## Open a single file
 
-Open the exported **Good-Grounds-Offline.html** in a current browser. Build it with the command below whenever you want an updated copy. It contains the guide, maps and font. A viewer with JavaScript disabled can still display an alphabetical list of cafés by city. The portable copy reflects the directory on the day it was exported.
+Open the exported **Good-Grounds-Offline.html** in a current browser. The file contains the guide, maps and font as they were on the day of export, so run the command below whenever you need an updated copy. A viewer with JavaScript disabled can still display an alphabetical list of cafés by city.
 
 From the project root, use Python 3.11 or newer. Choose a new output filename outside `public/` each time.
 
@@ -39,7 +54,7 @@ python3 tools/export-guide.py Good-Grounds-Offline.html
 python3 -m unittest discover -s tests
 ```
 
-Some mobile viewers restrict local HTML. Use the served version below for installation. Location and browser storage permissions vary for local files. Bookmarks can be specific to the file path and browser. Websites, directions and community search require a connection.
+Some mobile viewers restrict local HTML, so use the served version below for installation. Location and storage permissions vary for local files, and bookmarks can be specific to the file path and browser. Websites, directions and community search require a connection.
 
 ## Run on desktop
 
@@ -51,7 +66,7 @@ uv run --locked app.py
 
 This creates a project-local, ignored virtual environment using the committed [uv.lock](uv.lock). The app uses Python 3.11 or newer and standard browser APIs. It runs without third-party runtime packages, a JavaScript build step, accounts or map API keys.
 
-The launcher opens a standalone app window in a supported Chromium browser if available, otherwise a tab in your default browser. It serves the guide at **http://127.0.0.1:8765/**. Keep the terminal running while using the local app. Press Ctrl+C to stop the server. For a launcher icon, use your browser's **Install** action if offered.
+The launcher opens a standalone app window in a supported Chromium browser if available, otherwise a tab in your default browser. It serves the guide at **http://127.0.0.1:8765/**. Keep the terminal running while you use the local app, and press Ctrl+C to stop the server. If your browser offers an **Install** action, you can use it to add a launcher icon.
 
 To start just the server, or choose another port:
 
@@ -72,19 +87,17 @@ uv run --locked app.py --lan --no-open
 
 On your phone, open `http://<your-computer-LAN-IP>:8765/`. The default launcher only listens on your computer. The `--lan` option enables network access.
 
-**For installation and offline use on mobile, use HTTPS.** Refresh the offline release and serve the contents of [public/](public/) on any HTTPS static host:
+Installation and offline use on a phone require HTTPS. Ordinary HTTP on a local network is suitable for a preview, but browsers do not allow service workers or device location there. Refresh the offline release, then serve the contents of [public/](public/) from any HTTPS static host:
 
 ```sh
 uv run --locked app.py --prepare-static
 ```
 
-Open the HTTPS address in Safari on iOS (**Share → Add to Home Screen**) or Chrome on Android (**Install app** or **Add to Home screen**). On an iPhone, **Add to Home Screen** at the bottom of the list shows these steps. On iOS, install before saving cafés: the Home Screen app keeps its own bookmarks and notes, separate from Safari.
+Open the HTTPS address in Safari on iOS (**Share → Add to Home Screen**) or Chrome on Android (**Install app** or **Add to Home screen**). On an iPhone, the **Add to Home Screen** link at the bottom of the list shows these steps. Install the app before saving cafés on iOS, because the Home Screen app keeps its own bookmarks and notes, separate from Safari.
 
-To host with GitHub Pages, merge [the publishing workflow](.github/workflows/pages.yml) to `main`, set **Settings → Pages → Source** to **GitHub Actions**, then run **Publish guide** from the Actions tab. It never runs by itself. **The published site is normally public even when the repository is private**, and Pages on a private repository needs a paid GitHub plan. Without one, upload the `public/` folder to another HTTPS static host.
+To host with GitHub Pages, set **Settings → Pages → Source** to **GitHub Actions**, then run **Publish guide** from the Actions tab. The [publishing workflow](.github/workflows/pages.yml) only runs when started by hand. **The published site is normally public even when the repository is private.** Pages also requires a paid GitHub plan for a private repository. Without one, upload the `public/` folder to another HTTPS static host.
 
-This is a Home Screen web app, not an App Store download. An App Store or TestFlight version would need a native wrapper, a Mac or cloud Mac build with Xcode, a paid Apple Developer account and Apple’s review.
-
- Ordinary LAN HTTP is suitable for preview but is not a secure context for a service worker or device location.
+Good Grounds installs as a Home Screen web app and is not available from the App Store. An App Store or TestFlight version would need a native wrapper, a Mac or cloud Mac build with Xcode, a paid Apple Developer account and Apple’s review.
 
 ## Offline and updates
 
@@ -112,7 +125,7 @@ After reviewing the changes, update `public/data/cafes.json`, run the checks aga
 
 ## Verify locally
 
-Start the server, open the guide, switch cities, select a map marker, and save a café. Reload to check that the saved place persists. In a browser with service-worker support, wait for the worker to become active, switch the network to offline in Developer Tools, then reload. The directory and maps should still be usable.
+Start the server and open the guide. Switch cities, select a map marker and save a café, then reload to check that the saved place persists. In a browser with service-worker support, wait for the worker to become active, switch the network to offline in Developer Tools, then reload. The directory and maps should still be usable.
 
 ### Browser smoke tests
 

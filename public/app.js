@@ -101,7 +101,7 @@ function toggleSaved(id) {
     storeSaved();
     notify(saved.has(id) ? "Saved to your guide" : "Removed from saved cafés");
   } catch {
-    notify("Browser storage unavailable. Changes only last until reload.");
+    notify("Browser storage is unavailable. Changes will last until you reload.");
   }
   const index = [...cards.children].findIndex(card => card.dataset.id === id);
   render(shown);
@@ -121,13 +121,13 @@ function today() {
 function journalForm(cafe) {
   const { visited = "", note = "" } = journal.get(cafe.id) ?? {};
   return `<form class="journal rows">
-    <label>I’ve been here<input type="checkbox" name="been" ${visited ? "checked" : ""}></label>
+    <label>I have visited<input type="checkbox" name="been" ${visited ? "checked" : ""}></label>
     <label ${visited ? "" : "hidden"}>Date<input type="date" name="visited" value="${visited}" max="${today()}"></label>
     <textarea name="note" rows="2" maxlength="1000" aria-label="Your notes" placeholder="Notes">${html(note)}</textarea>
   </form>`;
 }
 
-// Save as you type, so closing the panel or the app can't discard a note.
+// Save as you type, so closing the panel or the app cannot discard a note.
 function editJournal(event, cafe) {
   const { been, visited, note } = event.currentTarget.elements;
   if (event.target === been) visited.value = been.checked ? today() : "";
@@ -148,7 +148,7 @@ function editJournal(event, cafe) {
     localStorage.setItem(journalKey, JSON.stringify(Object.fromEntries(journal)));
     storeSaved();
   } catch {
-    notify("Browser storage unavailable. Changes only last until reload.");
+    notify("Browser storage is unavailable. Changes will last until you reload.");
   }
 }
 
@@ -169,7 +169,7 @@ async function shareCafe(cafe, address) {
   try {
     await navigator.share({ title: cafe.name, text: [cafe.name, address].filter(Boolean).join("\n"), url: cafe.website || cafe.source });
   } catch (error) {
-    if (error.name !== "AbortError") notify("Couldn’t share this café.");
+    if (error.name !== "AbortError") notify("This café could not be shared.");
   }
 }
 
@@ -242,12 +242,12 @@ function selectCity(name) {
   try {
     localStorage.setItem(cityKey, name);
   } catch {
-    notify("Your city selection will last until reload.");
+    notify("Your city selection will last until you reload.");
   }
 }
 
 function chooseCity() {
-  openPanel("Where to?", `
+  openPanel("Choose a city", `
     <input id="city-search" type="search" aria-label="Find a city" placeholder="Find a city" autocomplete="off">
     <p id="city-empty" class="muted" role="status" hidden>No matching cities.</p>
     <div class="rows">${cities.map(name => `
@@ -293,7 +293,7 @@ function chooseTags(personal = false) {
       </div>
     </form>`);
   const form = panel.querySelector("form");
-  // Say what the button will do before it's pressed.
+  // Say what the button will do before it is pressed.
   const preview = () => {
     if (personal) return;
     const data = new FormData(form);
@@ -316,7 +316,7 @@ function chooseTags(personal = false) {
       try {
         localStorage.setItem("good-grounds.tastes", JSON.stringify([...tastes]));
       } catch {
-        notify("Your taste settings will last until reload.");
+        notify("Your taste settings will last until you reload.");
       }
     } else {
       filters = tags;
@@ -352,7 +352,7 @@ function locate(nearby) {
     if (request !== locationRequest) return;
     setLocating(false);
     if (sort.value === "distance") sort.value = "guide";
-    notify("Location unavailable. Allow location access or choose a city.");
+    notify("Your location is unavailable. Allow location access or choose a city.");
     render();
   }
   if (!navigator.geolocation) return unavailable();
@@ -382,9 +382,9 @@ async function loadNearby() {
     const added = collectListings(data, center, cafes);
     const freshIds = new Set(added.map(c => c.id));
     community = [...community.filter(c => saved.has(c.id) && !freshIds.has(c.id)), ...added];
-    onlineStatus = added.length ? "Includes community listings." : "No additional community cafés found.";
+    onlineStatus = added.length ? "Includes community listings." : "No additional community cafés were found.";
   } catch {
-    if (position === center) onlineStatus = "Online search unavailable. Showing local results.";
+    if (position === center) onlineStatus = "Online search is unavailable. Local results are shown.";
   } finally {
     byId("online").disabled = false;
     if (city === "nearby" && position === center) render(shown);
@@ -412,14 +412,14 @@ function card(cafe) {
   const reason = cafe.matches?.length ? "Your taste: " + cafe.matches.join(", ").toLowerCase() :
     cafe.similar?.length ? "Like your saved cafés: " + cafe.similar.join(", ").toLowerCase() : "";
   // The opening line of each note is written to stand alone. The sheet has the rest.
-  const opening = cafe.osm ? "Listed on OpenStreetMap. We haven’t checked it." : cafe.description.match(/^.*?[.!?](?=\s|$)/)?.[0] ?? cafe.description;
+  const opening = cafe.osm ? "Listed on OpenStreetMap. This entry has not been checked." : cafe.description.match(/^.*?[.!?](?=\s|$)/)?.[0] ?? cafe.description;
   return `<article data-id="${cafe.id}">
     <div>
       <h3><button class="details" aria-haspopup="dialog">${html(cafe.name)}</button></h3>
       <p class="muted">${html(place.filter(Boolean).join(", "))}</p>
       <p>${html(opening)}</p>
       ${reason ? `<p class="reason">${reason}</p>` : ""}
-      ${visited ? `<p class="visited">Been there ${shortDate(visited)}</p>` : ""}
+      ${visited ? `<p class="visited">Visited ${shortDate(visited)}</p>` : ""}
       ${note ? `<p class="note">“${html(note)}”</p>` : ""}
     </div>
     ${saveButton(cafe)}
@@ -428,11 +428,11 @@ function card(cafe) {
 
 function emptyState(savedCount) {
   const empty = (glyph, title, content) => `<div class="empty">${icon(glyph)}<h3>${title}</h3>${content}</div>`;
-  if (savedOnly && !savedCount) return empty("bookmark", "Nothing saved yet", "<p>Tap the bookmark next to a café you want to visit.</p>");
+  if (savedOnly && !savedCount) return empty("bookmark", "No saved cafés", "<p>Select the bookmark next to a café you want to visit.</p>");
   if (city === "nearby" && !savedOnly && !search.value && !filters.size && !signalsOnly) {
-    return empty("locate", `Nothing within ${radiusMiles} miles`, '<button class="button" id="nearest">Show the nearest</button>');
+    return empty("locate", `No cafés within ${radiusMiles} miles`, '<button class="button" id="nearest">Show the nearest</button>');
   }
-  return empty("search", "No café matches that",
+  return empty("search", "No matching cafés",
     (city && !savedOnly ? '<button class="button" id="search-all">Search all cities</button>' : "") +
     `<button class="link" id="reset">${savedOnly ? "Show all saved" : "Clear search and filters"}</button>`);
 }
@@ -463,7 +463,7 @@ function render(count = pageSize) {
   note.innerHTML = (personal ? '<button class="link" id="edit-taste">Edit my taste</button> ' : "") +
     (credit ? '<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>' : "");
 
-  // A map needs one city. Saved cafés get one when they're all in the same place.
+  // A map needs one city. Saved cafés get one when they are all in the same place.
   const mapCity = nearby ? cityForArea(position) : savedOnly ? places[0] && cityForArea(places[0]) : city;
   const canMap = mapCity && !regions.has(mapCity) && places.every(cafe => covers(mapCity, cafe));
   mapToggle.hidden = !canMap;
@@ -495,7 +495,7 @@ function navigate() {
 function setupInstall() {
   const button = byId("install-button");
   const installed = matchMedia("(display-mode: standalone)").matches || navigator.standalone;
-  // Installation needs HTTPS. The portable file and LAN preview can't offer it.
+  // Installation needs HTTPS. The portable file and LAN preview cannot offer it.
   button.hidden = !isIOS || installed || !window.isSecureContext || location.protocol === "file:";
   window.addEventListener("beforeinstallprompt", event => {
     event.preventDefault();
@@ -521,14 +521,14 @@ function setupInstall() {
   };
 }
 
-// Read each item on its own, so one damaged entry can't take the others with it.
+// Read each item on its own, so one damaged entry cannot take the others with it.
 function restore(key, use) {
   let text;
   try {
     text = localStorage.getItem(key);
     if (text) use(JSON.parse(text));
   } catch {
-    notify("Some saved data couldn’t be read.");
+    notify("Some saved data could not be read.");
     try {
       // The next save would replace it. Keep a copy.
       if (text) localStorage.setItem(`${key}.damaged`, text);
@@ -555,9 +555,9 @@ function start() {
   });
 
   byId("guide-button").onclick = () => openPanel("About", `
-    <p>${cafes.length} cafés, most of them in California. We looked at how each one sources, roasts and brews its coffee, and ignored star ratings.</p>
-    <p>Hours change, so check the café’s website before you go. The date on each page is when we last checked it.</p>
-    <p>What you save and write stays on this device. If you clear this site’s data, it’s gone. The guide and its maps work without a signal once they’ve downloaded.</p>`);
+    <p>Good Grounds covers ${cafes.length} cafés, most of them in California. The selection is based on how each one sources, roasts and brews its coffee, and star ratings are not considered.</p>
+    <p>Hours change, so please check the café’s website before a visit. Each entry shows the date its details were last checked.</p>
+    <p>Your saved cafés and notes stay on this device, and clearing this site’s data deletes them. The guide and its maps work offline once they have downloaded.</p>`);
   byId("city-button").onclick = chooseCity;
   byId("filter-button").onclick = () => chooseTags(false);
   byId("near-me").onclick = () => locate(true);
@@ -633,5 +633,5 @@ try {
   start();
 } catch (error) {
   console.error(error);
-  cards.innerHTML = '<p class="empty">Couldn’t open the guide. <a href="./">Try again</a></p>';
+  cards.innerHTML = '<p class="empty">The guide could not be opened. <a href="./">Try again</a></p>';
 }
