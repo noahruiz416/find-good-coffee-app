@@ -1,5 +1,82 @@
 # Good Grounds release notes
 
+## Iteration 20: Protecting saved cafés and notes
+
+**December 27, 2026 · Draft for review**
+
+Saved cafés and notes exist only in the browser, so this iteration looked for ways in which the app could lose them and corrected the ones that could be reproduced. Iterations 18 and 19 were made on separate branches and are combined here. Since both had used the number 18, the later one is now 19.
+
+- With the guide open in two tabs, a bookmark or note saved in one was erased by the next save in the other. The same could happen between a browser and an installed app that share storage. Each window now takes in what the others have saved or removed before it saves anything itself. An open café shows the newer note, but text that you are typing stays as it is and the cursor does not move. Additionally, a change that the browser could not store is kept when another window saves.
+- When a backup did not fit in the browser’s storage, only part of it could be stored and the warning disappeared with the sheet. Notes written afterward in the same window were not saved either. The app now says that the backup could not be stored and leaves everything as it was.
+- Clearing **I have visited** by mistake and selecting it again replaced the date of an earlier visit with today’s date. The recorded date now returns, including one that you corrected a moment earlier. However, it returns only while the café is still open.
+- A backup file with its notes missing is no longer reported as restored. In addition, a backup from a newer version of the app has its own message, and the number of cafés added counts only those that the guide can show.
+- Text pasted into a note was cut at 1,000 characters without a message. The app now says when a note is full.
+- Removing the bookmark of a community café also deletes its details, which leaves its visit and note stored but out of view. The app now asks first if the café has a visit or a note.
+- The README and the Home Screen instructions now mention that Safari deletes a site’s saved data after seven days of Safari use without interaction with the site. According to WebKit, Home Screen apps are exempt.
+
+The existing storage keys, storage formats and backup format are unchanged. No café entries were edited. The README, HANDOFF.md and this entry were also reworded in places to follow the owner’s writing guide, without changing any facts. The guide is now in [WRITING_STYLE.md](WRITING_STYLE.md). `AGENTS.md` requires it for future work, and the writing style skill keeps only the rules for this project.
+
+**Owner review**
+
+- [ ] Open the guide in two tabs, save a different café in each, reload both and confirm that both cafés are present.
+- [ ] Read the question that appears before a community café with a note is removed.
+- [ ] Open a visited café, clear **I have visited**, select it again and confirm that the date is unchanged.
+- [ ] Read the instructions under **Add to Home Screen** on an iPhone.
+
+**Checks and limits**
+
+Thirty-two JavaScript tests passed with Node.js 22 and 24. Two export tests, the directory validator and the documentation checks passed with Node.js 22. The Chromium checks passed at 1360, 390 and 320 pixels and with an iPhone profile, using a copy of the guide served from `/find-good-coffee-app/`, as GitHub Pages would serve it. The checks for two windows, backups and the new warnings also passed in the single-file export opened directly from disk. A simulated failure at each write of a restore, with and without a failure while undoing it, never removed an existing café or note.
+
+The following checks were made before the last corrections to this iteration and were not repeated. First, the version on `main` was updated to this one in a browser that had it cached offline. The new version appeared after every window was closed, the saved note remained, and an update with a missing file left the working version in place. Backup files that were empty, cut short, unrelated or contained HTML did not damage saved data or run any script. Blocked storage, a refused location request and a failed OpenStreetMap search showed a message and left the guide usable. An axe-core audit in light and dark mode found no issues in the app or the handbook.
+
+A window that still runs an earlier version does not notice other windows. If it saves something, it erases what this version saved after it was opened, and the note then also disappears here. Because of this, close old windows and old exported files first. If two windows change the same café at the same moment, the last change is kept.
+
+Nothing was tested in Safari, Firefox or on a physical device, and the publishing workflow was not run. The statement about Safari comes from WebKit’s tracking prevention policy and was not reproduced.
+
+## Iteration 19: Backup and restore
+
+**December 27, 2026 · Draft for review**
+
+Bookmarks and notes were stored in one browser with no way to move or recover them. They can now be saved to a file, which is useful before changing hosts or when moving from Safari to the Home Screen app.
+
+- **Saved → Back up or restore** creates a file with your saved cafés, visits, notes and tastes. On iPhone and iPad it opens the share sheet, where the file can be saved to Files. Other devices download it.
+- Restoring adds missing cafés and notes. If a café has a note in both places, the one on the device is kept. The file is not encrypted.
+- The installed app asks the browser not to clear its data when storage runs low. The browser may decline.
+- After you select Near me, the button reads **Update** instead of repeating the title.
+- Café names now use the correct heading level for screen readers. An accessibility audit found this one issue.
+
+The existing storage keys and formats are unchanged.
+
+**Owner review**
+
+- [ ] On an iPhone, save a café with a note, create a backup and save it to Files.
+- [ ] Restore that file in the Home Screen app and confirm that the note appears.
+
+**Checks and limits**
+
+Twenty-seven JavaScript tests, two export tests, the directory validator and the documentation checks passed. Chromium checks passed at 1360, 390 and 320 pixels and with an iPhone profile. They include moving a backup to a new profile and rejecting an unrelated file. The accessibility audit used axe-core and found no remaining issues in the app or handbook, in light or dark mode. WebKitGTK 2.52.6, which shares Safari’s engine, passed the main flow, offline use and restoring a backup.
+
+The iPhone share sheet was simulated. Saving to Files, choosing a file in the Home Screen app and the request to keep data still need a real device.
+
+## Iteration 18: Shared notes for AI agents
+
+**December 26, 2026 · Draft for review**
+
+Different AI tools can now continue each other's work in this repository. The app is unchanged.
+
+- [HANDOFF.md](HANDOFF.md) records the current state, the work in progress, what comes next and what an agent should know before making changes.
+- `AGENTS.md` now explains how to check for overlapping work before starting and what to write down before finishing. The owner's other active projects use the same steps.
+- A small setting makes Gemini CLI read `AGENTS.md`, which it does not do by default.
+
+**Owner review**
+
+- [ ] Read HANDOFF.md and correct the order of the next steps if needed.
+- [ ] Start a task with another AI tool and confirm that it reads both files without being told.
+
+**Checks and limits**
+
+The documentation checks, JavaScript tests and export tests passed. No other AI tool was run against these files. The browser checks were not repeated, because nothing in the app changed.
+
 ## Iteration 17: The redesign and the national directory together
 
 **December 26, 2026 · Draft for review**

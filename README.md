@@ -23,7 +23,7 @@ The handbook explains how the guide is made and how the app works. [Start the ap
 
 Select the city name to change it. An individual city includes a map, while **All cities**, **California** and **Bay Area, CA** show wider lists. The guide remembers your last choice.
 
-**Near me** lists cafés within two miles, closest first. If there are none, **Show the nearest** sorts the whole guide by distance. Your location is held in memory only while the page is open.
+**Near me** lists cafés within two miles, closest first. If there are none, **Show the nearest** sorts the whole guide by distance. Select **Update** to refresh your location, which is held in memory only while the page is open.
 
 ### Search and filter
 
@@ -37,7 +37,11 @@ The **For you** sort order lists cafés that match **Edit my taste** first. Caf�
 
 Select a café to see directions, its website, what to try, and fields for your own visit and notes. Entries save as you type and also bookmark the café. Directions open Apple Maps on iPhone and iPad, and Google Maps on other devices.
 
-**Saved** holds your bookmarks and can be narrowed to **Want to try** or **Visited**. It includes a map when the cafés listed are all in one city. Removing a bookmark hides the café but keeps its visit and note on the device.
+**Saved** holds your bookmarks and can be narrowed to **Want to try** or **Visited**. It includes a map when the cafés listed are all in one city. Removing a bookmark hides the café but keeps its visit and note on the device. However, a community café is not in the directory, and because of this the guide asks before removing one that has a visit or note. A note holds up to 1,000 characters.
+
+Saved data belongs to one browser and one web address. To move it, open **Saved → Back up or restore** and create a backup file, then restore that file in the new location. Restoring adds missing cafés, visits and notes, and keeps the note already on the device if both have one. If the browser cannot store the whole backup, nothing is changed. The file is not encrypted, so anyone who has it can read your notes.
+
+Browser tabs and an installed app that share the same storage show each other’s changes. Safari deletes a site’s saved data [after seven days of Safari use in which you do not interact with the site](https://webkit.org/tracking-prevention/#7-day-cap-on-all-script-writeable-storage). Since Home Screen apps are exempt, it is best to install the guide or to keep a recent backup.
 
 ### Search OpenStreetMap
 
@@ -45,7 +49,7 @@ Select a café to see directions, its website, what to try, and fields for your 
 
 ## Collect candidates for editorial review
 
-With Node.js 22.12 or newer, run one bounded search around a point of interest. The first example contacts the public Overpass API. The second processes an existing Overpass JSON export offline.
+With Node.js 22.12 or newer, run one bounded search around a point of interest. The first example contacts the public Overpass API, while the second processes an existing Overpass JSON export offline.
 
 ```sh
 node tools/discover.mjs 45.523 -122.643
@@ -104,7 +108,7 @@ Installation and offline use on a phone require HTTPS. Ordinary HTTP on a local 
 uv run --locked app.py --prepare-static
 ```
 
-Open the HTTPS address in Safari on iOS (**Share → Add to Home Screen**) or Chrome on Android (**Install app** or **Add to Home screen**). On an iPhone, the **Add to Home Screen** link at the bottom of the list shows these steps. Install the app before saving cafés on iOS, because the Home Screen app keeps its own bookmarks and notes, separate from Safari.
+Open the HTTPS address in Safari on iOS (**Share → Add to Home Screen**) or Chrome on Android (**Install app** or **Add to Home screen**). On an iPhone, the **Add to Home Screen** link at the bottom of the list shows these steps. Install the app before saving cafés on iOS, because the Home Screen app keeps its own bookmarks and notes, separate from Safari. A backup file can move any you have already saved.
 
 To host with GitHub Pages, set **Settings → Pages → Source** to **GitHub Actions**, then run **Publish guide** from the Actions tab. The [publishing workflow](.github/workflows/pages.yml) only runs when started by hand. **The published site is normally public even when the repository is private.** Pages also requires a paid GitHub plan for a private repository. Without one, upload the `public/` folder to another HTTPS static host.
 
@@ -136,7 +140,7 @@ After reviewing the changes, update `public/data/cafes.json`, run the checks aga
 
 ## Design and documentation
 
-Read the [engineering rules](AGENTS.md), the [writing style](.claude/skills/writing-style/SKILL.md) and the [architecture chapter](public/docs/architecture.html) before making changes.
+Read the [engineering rules](AGENTS.md), the [writing style guide](WRITING_STYLE.md), the [project rules for writing](.claude/skills/writing-style/SKILL.md) and the [architecture chapter](public/docs/architecture.html) before making changes.
 
 The [docs gardener](.codex/agents/docs-gardener.toml) is a set of instructions for an AI agent that reviews changed behavior, examples and release notes. A separate script derives the marked coverage text in the README and handbook from validated listings, checks local links and refreshes the offline inventory. It requires Node.js 22.12 or newer and Python 3.11 or newer.
 
@@ -159,4 +163,4 @@ With the server running, open a second terminal in the repository. The optional 
 uv run --no-project --with playwright python tests/browser_smoke.py
 ```
 
-Pass a different localhost or HTTPS URL as the last argument if needed. The tests first open the handbook directly and confirm that it leads into the app offline. They then use fresh browser profiles at three screen widths to check the handbook examples, map loading, service worker caching, city selection, keyboard controls, search, filters, bookmarks, notes and simulated location requests offline. A final check uses an iPhone profile.
+Pass a different localhost or HTTPS URL as the last argument if needed. The tests first open the handbook directly and confirm that it leads into the app offline. They then use fresh browser profiles at three screen widths to check the handbook examples, map loading, service worker caching, city selection, keyboard controls, search, filters, bookmarks, notes and simulated location requests offline. Separate checks move a backup to a new profile, reject one that does not fit, save from two windows at once, look for the warnings about full notes and community cafés, and open the app with an iPhone profile.
