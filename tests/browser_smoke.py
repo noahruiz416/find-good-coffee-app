@@ -215,6 +215,34 @@ def check_backup(browser, url):
     print("Backup and restore passed")
 
 
+def check_two_windows(browser, url):
+    """Two tabs share one set of saved data. Neither may discard what the other saved."""
+    context = browser.new_context()
+    first, second = context.new_page(), context.new_page()
+    for page in (first, second):
+        page.goto(url)
+        page.locator("article").first.wait_for()
+    heart, other = '[data-id="heart-burnside"]', '[data-id="good-coffee-slabtown"]'
+
+    # The second window has the same café open while the first one adds a note.
+    second.locator(heart + " .details").click()
+    first.locator(heart + " .details").click()
+    first.locator('.journal [name="note"]').fill("From the first window")
+    expect(second.locator('.journal [name="note"]')).to_have_value("From the first window")
+    second.locator("#panel .close").click()
+    expect(second.locator(heart + " .details")).to_be_focused()
+
+    second.locator(other + " .bookmark").click()
+    expect(first.locator(other + " .bookmark")).to_have_attribute("aria-pressed", "true")
+    second.locator(other + " .details").click()
+    second.locator('.journal [name="note"]').fill("From the second window")
+    first.reload()
+    expect(first.locator(heart + " .note")).to_have_text("“From the first window”")
+    expect(first.locator(other + " .note")).to_have_text("“From the second window”")
+    context.close()
+    print("Two open windows kept each other's bookmarks and notes")
+
+
 def check_iphone(playwright, browser, url):
     """Chromium with an iPhone profile covers our logic. It cannot test Safari itself."""
     device = {k: v for k, v in playwright.devices["iPhone 13"].items() if k != "default_browser_type"}
@@ -281,5 +309,6 @@ if __name__ == "__main__":
         for width in (1360, 390, 320):
             check_guide(browser, args.url, width)
         check_backup(browser, args.url)
+        check_two_windows(browser, args.url)
         check_iphone(playwright, browser, args.url)
         browser.close()

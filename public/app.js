@@ -69,7 +69,7 @@ function openPanel(title, content, action = "") {
       <button class="icon-button close" aria-label="Close" autofocus>${icon("x")}</button>
     </header>${content}`;
   panel.querySelector(".close").onclick = () => panel.close();
-  panel.showModal();
+  if (!panel.open) panel.showModal();
   panel.scrollTop = 0;
 }
 
@@ -112,7 +112,7 @@ function today() {
 
 function journalForm(cafe) {
   const { visited = "", note = "" } = journal.get(cafe.id) ?? {};
-  return `<form class="journal rows">
+  return `<form class="journal rows" data-cafe="${cafe.id}">
     <label>I have visited<input type="checkbox" name="been" ${visited ? "checked" : ""}></label>
     <label ${visited ? "" : "hidden"}>Date<input type="date" name="visited" value="${visited}" max="${today()}"></label>
     <textarea name="note" rows="2" maxlength="1000" aria-label="Your notes" placeholder="Notes">${html(note)}</textarea>
@@ -146,6 +146,28 @@ panel.addEventListener("close", () => {
   render(shown);
   (cards.querySelector(`[data-id="${id}"] .details`) ?? byId("title")).focus({ preventScroll: true });
 });
+
+// Another tab or the installed app shares this storage. Pick up what it saved, since the
+// next save here writes the whole list and would otherwise discard it.
+function syncSaved() {
+  if (!settings.changedElsewhere()) return;
+  const open = panel.open && panel.querySelector(".journal")?.dataset.cafe;
+  const entry = () => JSON.stringify([saved.has(open), journal.get(open)]);
+  const before = entry();
+  const focused = document.activeElement.closest("article")?.dataset.id;
+  const stored = settings.load(cities, "");
+  const known = new Set(stored.community.map(cafe => cafe.id));
+  ({ saved, journal, tastes } = stored);
+  community = [...stored.community, ...community.filter(cafe => !known.has(cafe.id))];
+  render(shown);
+  if (focused) cards.querySelector(`[data-id="${focused}"] .details`)?.focus({ preventScroll: true });
+  if (!open) return;
+  editedCafe = open; // Closing the sheet then returns focus to the new card.
+  if (entry() === before) return;
+  // The open form holds the older note, and typing in it would replace the newer one.
+  showCafe(open);
+  panel.querySelector(".close").focus();
+}
 
 function directionsUrl(destination) {
   const place = encodeURIComponent(destination);
@@ -629,6 +651,10 @@ function start() {
   // Safari only shows pressed states when the page listens for touches.
   document.addEventListener("touchstart", () => {}, { passive: true });
   window.addEventListener("hashchange", navigate);
+  // A window in the background may miss the storage event, so check again on return.
+  window.addEventListener("storage", syncSaved);
+  window.addEventListener("pageshow", syncSaved);
+  document.addEventListener("visibilitychange", syncSaved);
   setupInstall();
   navigate();
 }

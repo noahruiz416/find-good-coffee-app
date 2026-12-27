@@ -49,11 +49,15 @@ export function restoreBackup(text, current) {
 // Keep the original storage keys and formats. Each setting is read separately, so
 // a damaged one cannot prevent the others from loading or cause them to be overwritten.
 export function preferences(notify, storage = () => window.localStorage) {
+  // What this window last read or wrote, to notice when another window has saved something.
+  const known = new Map();
+
   function read(key, fallback, decode) {
     const name = "good-grounds." + key;
     let value = null;
     try {
       value = storage().getItem(name);
+      known.set(key, value);
       return value === null ? fallback : decode(value);
     } catch {
       notify("Some saved data could not be read.");
@@ -76,6 +80,7 @@ export function preferences(notify, storage = () => window.localStorage) {
   function write(key, value) {
     try {
       storage().setItem("good-grounds." + key, value);
+      known.set(key, value);
       return true;
     } catch {
       notify("Browser storage is unavailable. Changes will last until you reload.");
@@ -101,6 +106,18 @@ export function preferences(notify, storage = () => window.localStorage) {
       // Keep IDs even when a directory update temporarily omits a café.
       return write("community", JSON.stringify(encode.community(community, saved))) &&
         write("saved", JSON.stringify(encode.saved(saved)));
+    },
+    // Another window can save while this one is open. Deleted items are ignored, because
+    // the app never deletes one and this window may hold the last copy.
+    changedElsewhere() {
+      try {
+        return ["saved", "journal", "community", "tastes"].some(key => {
+          const value = storage().getItem("good-grounds." + key);
+          return value !== null && value !== known.get(key);
+        });
+      } catch {
+        return false;
+      }
     },
   };
 }

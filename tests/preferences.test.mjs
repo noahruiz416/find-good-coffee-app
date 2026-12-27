@@ -88,6 +88,21 @@ test("files that are not backups are rejected", () => {
   }
 });
 
+test("a window notices what another window saved, but not its own changes or deleted data", () => {
+  const { settings, values } = profile();
+  const other = profile(values).settings;
+  settings.load([], "");
+  assert.equal(settings.changedElsewhere(), false);
+  settings.saveBookmarks(new Set(["a"]), []);
+  assert.equal(settings.changedElsewhere(), false);
+  other.saveJournal(new Map([["b", { visited: "", note: "From the other window" }]]));
+  assert.equal(settings.changedElsewhere(), true);
+  assert.equal(settings.load([], "").journal.get("b").note, "From the other window");
+  assert.equal(settings.changedElsewhere(), false);
+  for (const key of Object.keys(values)) delete values[key];
+  assert.equal(settings.changedElsewhere(), false);
+});
+
 test("blocked browser storage leaves the guide usable", () => {
   const settings = preferences(() => {}, () => { throw new Error("disabled"); });
   assert.equal(settings.load([], "Davis").exploreCity, "Davis");
