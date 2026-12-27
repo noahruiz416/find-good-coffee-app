@@ -6,6 +6,7 @@ the first load.
 """
 
 import argparse
+import json
 import os
 import re
 import shutil
@@ -210,6 +211,22 @@ def check_backup(browser, url):
     expect(fresh.locator("article")).to_have_count(1)
     expect(fresh.locator(".note")).to_have_text("“Order <the> Ethiopia”")
     assert fresh.evaluate("document.documentElement.scrollWidth <= innerWidth")
+
+    # A backup that does not fit must say so and leave everything as it was.
+    before = fresh.evaluate("JSON.stringify(localStorage)")
+    notes = {f"café-{i}": {"visited": "", "note": "x" * 1000} for i in range(6000)}
+    large = {"app": "good-grounds", "version": 1, "saved": ["temple-k"], "journal": notes, "community": [], "tastes": []}
+    fresh.locator("#backup-button").click()
+    fresh.locator("#backup-file").set_input_files(
+        {"name": "x.json", "mimeType": "application/json", "buffer": json.dumps(large).encode()})
+    expect(fresh.locator("#toast")).to_contain_text("Nothing was changed")
+    assert fresh.evaluate("JSON.stringify(localStorage)") == before
+    fresh.locator("#panel .close").click()
+    expect(fresh.locator("#toast")).to_be_visible()
+    fresh.locator(".details").click()
+    fresh.locator('.journal [name="note"]').fill("Still saving")
+    fresh.reload()
+    expect(fresh.locator(".note")).to_have_text("“Still saving”")
     fresh.close()
     page.close()
     print("Backup and restore passed")

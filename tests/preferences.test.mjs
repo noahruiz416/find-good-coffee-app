@@ -1,12 +1,17 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { createBackup, preferences, restoreBackup } from "../public/preferences.js";
+import { createBackup, NewerBackup, preferences, restoreBackup } from "../public/preferences.js";
 
-function profile(values = {}) {
+function profile(values = {}, capacity = Infinity) {
   const warnings = [];
   const storage = {
     getItem: key => values[key] ?? null,
-    setItem: (key, value) => { values[key] = value; },
+    setItem: (key, value) => {
+      const size = JSON.stringify({ ...values, [key]: value }).length;
+      if (size > capacity) throw new Error("full");
+      values[key] = value;
+    },
+    removeItem: key => { delete values[key]; },
   };
   return { settings: preferences(message => warnings.push(message), () => storage), warnings, values };
 }
@@ -83,9 +88,36 @@ test("restoring a backup never replaces what is already on the device", () => {
 });
 
 test("files that are not backups are rejected", () => {
-  for (const text of ["", "[]", "null", '{"app":"other"}', '{"app":"good-grounds","version":2}', '{"app":"good-grounds","version":1,"saved":"x"}']) {
+  for (const text of ["", "[]", "null", '{"app":"other"}', '{"app":"good-grounds","version":1,"saved":"x"}']) {
     assert.throws(() => restoreBackup(text, empty()), text);
   }
+  const { journal, ...withoutNotes } = JSON.parse(createBackup(empty()));
+  assert.throws(() => restoreBackup(JSON.stringify(withoutNotes), empty()), /Incomplete/);
+  assert.throws(() => restoreBackup(JSON.stringify({ ...withoutNotes, journal: ["x"] }), empty()), /Incomplete/);
+});
+
+test("a backup from a newer version is told apart from an unrelated file", () => {
+  assert.throws(() => restoreBackup('{"app":"good-grounds","version":2}', empty()), NewerBackup);
+  assert.throws(() => restoreBackup('{"app":"good-grounds"}', empty()), TypeError);
+});
+
+test("a backup that does not fit leaves storage as it was", () => {
+  const values = { "good-grounds.journal": '{"a":{"visited":"","note":"Mine"}}', "good-grounds.saved": '["a"]' };
+  const original = { ...values };
+  const restored = {
+    ...empty(), saved: new Set(["a", ...Array.from({ length: 50 }, (_, i) => `added-${i}`)]),
+    journal: new Map([["a", { visited: "", note: "Mine" }], ["b", { visited: "", note: "Added" }]]),
+  };
+  // There is room for the notes, but not for the bookmarks that follow them.
+  const { settings } = profile(values, 300);
+  settings.load([], "");
+  assert.equal(settings.saveAll(restored), false);
+  assert.deepEqual(values, original);
+  assert.equal(settings.changedElsewhere(), false);
+
+  assert.equal(profile(values).settings.saveAll(restored), true);
+  assert.equal(JSON.parse(values["good-grounds.saved"]).length, 51);
+  assert.equal(JSON.parse(values["good-grounds.journal"]).b.note, "Added");
 });
 
 test("a window notices what another window saved, but not its own changes or deleted data", () => {

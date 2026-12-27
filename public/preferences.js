@@ -25,12 +25,18 @@ export function createBackup({ saved, journal, community, tastes }) {
   }, null, 2);
 }
 
+export class NewerBackup extends Error {}
+
 // Add a backup to the current data. Notes and tastes already on this device are kept.
 export function restoreBackup(text, current) {
   const data = JSON.parse(text);
-  if (data?.app !== "good-grounds" || data.version !== 1) throw new TypeError("Unrecognized backup");
+  if (data?.app !== "good-grounds" || !Number.isInteger(data.version) || data.version < 1) {
+    throw new TypeError("Unrecognized backup");
+  }
+  if (data.version > 1) throw new NewerBackup();
   const lists = ["saved", "community", "tastes"];
-  if (!lists.every(key => Array.isArray(data[key]))) throw new TypeError("Incomplete backup");
+  if (!lists.every(key => Array.isArray(data[key])) || !data.journal || typeof data.journal !== "object" ||
+      Array.isArray(data.journal)) throw new TypeError("Incomplete backup");
   const incoming = savedIds(data.saved);
   const journal = readJournal(data.journal);
   for (const [id, { visited, note }] of current.journal) {
@@ -77,10 +83,14 @@ export function preferences(notify, storage = () => window.localStorage) {
     });
   }
 
+  function put(key, value) {
+    storage().setItem("good-grounds." + key, value);
+    known.set(key, value);
+  }
+
   function write(key, value) {
     try {
-      storage().setItem("good-grounds." + key, value);
-      known.set(key, value);
+      put(key, value);
       return true;
     } catch {
       notify("Browser storage is unavailable. Changes will last until you reload.");
@@ -106,6 +116,33 @@ export function preferences(notify, storage = () => window.localStorage) {
       // Keep IDs even when a directory update temporarily omits a café.
       return write("community", JSON.stringify(encode.community(community, saved))) &&
         write("saved", JSON.stringify(encode.saved(saved)));
+    },
+    // Store a restored backup in full or leave storage as it was. A backup that only
+    // partly fits would also stop later notes from being saved.
+    saveAll({ saved, journal, community, tastes }) {
+      const values = Object.entries({
+        journal: encode.journal(journal),
+        community: encode.community(community, saved),
+        saved: encode.saved(saved),
+        tastes: encode.tastes(tastes),
+      });
+      const previous = [];
+      try {
+        for (const [key, value] of values) {
+          const before = storage().getItem("good-grounds." + key);
+          put(key, JSON.stringify(value));
+          previous.push([key, before]);
+        }
+        return true;
+      } catch {
+        // Undo the last write first, so that there is always room for the smaller values.
+        for (const [key, before] of previous.reverse()) {
+          if (before === null) storage().removeItem("good-grounds." + key);
+          else storage().setItem("good-grounds." + key, before);
+          known.set(key, before);
+        }
+        return false;
+      }
     },
     // Another window can save while this one is open. Deleted items are ignored, because
     // the app never deletes one and this window may hold the last copy.

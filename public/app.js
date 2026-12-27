@@ -2,7 +2,7 @@ import { localAsset } from "./assets.js";
 import { icon } from "./icons.js";
 import { createMap } from "./map.js";
 import { cityForArea, covers, inBayArea, inCalifornia } from "./geography.js";
-import { createBackup, preferences, restoreBackup } from "./preferences.js";
+import { createBackup, NewerBackup, preferences, restoreBackup } from "./preferences.js";
 import { allTags, branchLabel, checkDirectory, isSignal, reviewReason, sources } from "./directory.js";
 import { collectListings, normalize, radiusMiles, searchCafes, searchOpenStreetMap } from "./discovery.js";
 
@@ -140,6 +140,8 @@ function editJournal(event, cafe) {
 }
 
 panel.addEventListener("close", () => {
+  // A message shown in the sheet would otherwise disappear with it.
+  if (panel.contains(byId("toast"))) document.body.append(byId("toast"));
   if (!editedCafe) return;
   const id = editedCafe;
   editedCafe = null;
@@ -521,16 +523,23 @@ async function restoreFrom(file) {
   let restored;
   try {
     restored = restoreBackup(await file.text(), { saved, journal, community, tastes });
-  } catch {
-    notify("This file is not a Good Grounds backup.");
+  } catch (error) {
+    notify(error instanceof NewerBackup
+      ? "This backup needs a newer version of Good Grounds. Close the guide, then open it while online to update."
+      : "This file is not a Good Grounds backup.");
     return;
   }
-  const added = restored.saved.size - saved.size;
+  if (!settings.saveAll(restored)) {
+    notify("This browser has no room to store the backup. Nothing was changed.");
+    return;
+  }
+  const before = bookmarks().length;
   ({ saved, journal, community, tastes } = restored);
-  const stored = settings.saveJournal(journal) && settings.saveBookmarks(saved, community) && settings.saveTastes(tastes);
+  // Count the cafés that can be shown. A backup may name some that have left the guide.
+  const added = bookmarks().length - before;
   panel.close();
   render();
-  if (stored) notify(added ? `Backup restored. ${countCafes(added)} added.` : "Backup restored. No new cafés were added.");
+  notify(added ? `Backup restored. ${countCafes(added)} added.` : "Backup restored. No new cafés were added.");
 }
 
 function openBackup() {
