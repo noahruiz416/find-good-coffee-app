@@ -160,6 +160,17 @@ def check_guide(browser, url, width):
     expect(heart.locator(".details")).to_be_focused()
     page.reload()
     expect(heart.locator(".visited")).to_contain_text("Visited")
+
+    # Clearing the box by mistake must not lose the date of an earlier visit.
+    heart.locator(".details").click()
+    find('.journal [name="visited"]').fill("2025-03-09")
+    find("#panel .close").click()
+    heart.locator(".details").click()
+    find('.journal [name="been"]').uncheck()
+    find('.journal [name="been"]').check()
+    expect(find('.journal [name="visited"]')).to_have_value("2025-03-09")
+    find("#panel .close").click()
+    expect(heart.locator(".visited")).to_have_text("Visited Mar 9, 2025")
     find("#nav-saved").click()
     find('[data-view="visited"]').click()
     expect(find("article")).to_have_count(1)

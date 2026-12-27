@@ -122,7 +122,8 @@ function journalForm(cafe) {
 // Save as you type, so closing the panel or the app cannot discard a note.
 function editJournal(event, cafe) {
   const { been, visited, note } = event.currentTarget.elements;
-  if (event.target === been) visited.value = been.checked ? today() : "";
+  // Selecting the box again after clearing it by mistake brings back the recorded date.
+  if (event.target === been) visited.value = been.checked ? visited.defaultValue || today() : "";
   // Typing a date passes through incomplete values. Keep the last complete one.
   if (event.target === visited && (!visited.value || !visited.validity.valid)) return;
   visited.parentElement.hidden = !been.checked;
