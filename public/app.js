@@ -531,7 +531,7 @@ async function restoreFrom(file) {
     return;
   }
   if (!settings.saveAll(restored)) {
-    notify("This browser has no room to store the backup. Nothing was changed.");
+    notify("This browser could not store the backup. Nothing was changed.");
     return;
   }
   const before = bookmarks().length;
@@ -588,7 +588,7 @@ function setupInstall() {
         <li>Tap <strong>Add to Home Screen</strong>, then <strong>Add</strong>.</li>
         <li>Open the app once while online to download the maps.</li>
       </ol>
-      <p class="muted">Do this before saving cafés. The app keeps its own list, separate from Safari. If you have already saved cafés here, open <strong>Saved</strong>, choose <strong>Back up or restore</strong>, then restore the file in the app.</p>`);
+      <p class="muted">Do this before saving cafés. The app keeps its own list, separate from Safari, and Safari may delete its list after seven days of browsing without a visit to this guide. If you have already saved cafés here, open <strong>Saved</strong>, choose <strong>Back up or restore</strong>, then restore the file in the app.</p>`);
   };
 }
 

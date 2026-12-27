@@ -39,7 +39,9 @@ Select a café to see directions, its website, what to try, and fields for your 
 
 **Saved** holds your bookmarks and can be narrowed to **Want to try** or **Visited**. It includes a map when the cafés listed are all in one city. Removing a bookmark hides the café but keeps its visit and note on the device.
 
-Saved data belongs to one browser and one web address. To move it, open **Saved → Back up or restore** and create a backup file, then restore that file in the new location. Restoring adds missing cafés, visits and notes, and keeps the note already on the device if both have one. The file is not encrypted.
+Saved data belongs to one browser and one web address. To move it, open **Saved → Back up or restore** and create a backup file, then restore that file in the new location. Restoring adds missing cafés, visits and notes, and keeps the note already on the device if both have one. If the browser cannot store the whole backup, nothing is changed. The file is not encrypted.
+
+Browser tabs and an installed app that share the same storage show each other’s changes. Safari may delete a site’s saved data [after seven days of browsing without a visit](https://webkit.org/blog/10218/full-third-party-cookie-blocking-and-more/) to it. WebKit does not expect this to affect Home Screen apps, so install the guide or keep a recent backup.
 
 ### Search OpenStreetMap
 
@@ -161,4 +163,4 @@ With the server running, open a second terminal in the repository. The optional 
 uv run --no-project --with playwright python tests/browser_smoke.py
 ```
 
-Pass a different localhost or HTTPS URL as the last argument if needed. The tests first open the handbook directly and confirm that it leads into the app offline. They then use fresh browser profiles at three screen widths to check the handbook examples, map loading, service worker caching, city selection, keyboard controls, search, filters, bookmarks, notes and simulated location requests offline. Separate checks move a backup to a new profile and open the app with an iPhone profile.
+Pass a different localhost or HTTPS URL as the last argument if needed. The tests first open the handbook directly and confirm that it leads into the app offline. They then use fresh browser profiles at three screen widths to check the handbook examples, map loading, service worker caching, city selection, keyboard controls, search, filters, bookmarks, notes and simulated location requests offline. Separate checks move a backup to a new profile, reject one that does not fit, save from two windows at once, and open the app with an iPhone profile.

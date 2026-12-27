@@ -1,5 +1,33 @@
 # Good Grounds release notes
 
+## Iteration 20: Protecting saved cafés and notes
+
+**December 27, 2026 · Draft for review**
+
+I looked for ways in which the app could lose bookmarks or notes and corrected the ones I could reproduce. Iterations 18 and 19 were made on separate branches and are combined here. Both had used the number 18, and the later one is now 19.
+
+- With the guide open in two tabs, a bookmark or note saved in one was erased by the next save in the other. The same could happen between a browser and an installed app that share storage. Each window now picks up what the others save, and an open café shows the newer note.
+- When a backup did not fit in the browser’s storage, only part of it could be stored and the warning disappeared with the sheet. Notes written afterward in the same window were not saved either. The app now says that the backup could not be stored and leaves everything as it was.
+- Clearing **I have visited** by mistake and selecting it again replaced the date of an earlier visit with today’s date. The date shown when the café was opened now returns.
+- A backup file with its notes missing is no longer reported as restored. A backup from a newer version of the app has its own message. The number of cafés added counts only those that the guide can show.
+- The README and the Home Screen instructions now mention that Safari may delete a site’s saved data after seven days of browsing without a visit to it.
+
+The existing storage keys, storage formats and backup format are unchanged. No café entries were edited.
+
+**Owner review**
+
+- [ ] Open the guide in two tabs, save a different café in each, reload both and confirm that both cafés are present.
+- [ ] Open a visited café, clear **I have visited**, select it again and confirm that the date is unchanged.
+- [ ] Read the instructions under **Add to Home Screen** on an iPhone.
+
+**Checks and limits**
+
+Thirty JavaScript tests, two export tests, the directory validator and the documentation checks passed with Node.js 22 and 24. The Chromium checks passed at 1360, 390 and 320 pixels and with an iPhone profile, using a copy of the guide served from `/find-good-coffee-app/`, as GitHub Pages would serve it. The new checks for two windows and for a backup that does not fit fail on the previous version. Both also passed in the single-file export.
+
+I also updated the version on `main` to this one in a browser that had it cached offline. The new version appeared after every window was closed, the saved note remained, and an update with a missing file left the working version in place. Backup files that were empty, cut short, unrelated or contained HTML did not damage saved data or run any script. Blocked storage, a refused location request and a failed OpenStreetMap search showed a message and left the guide usable. An axe-core audit in light and dark mode found no issues in the app or the handbook.
+
+Nothing was tested in Safari, Firefox or on a physical device, and the publishing workflow was not run. The statement about Safari comes from WebKit’s own description, and I did not reproduce it. If two windows change the same café at the same moment, the last change is kept.
+
 ## Iteration 19: Backup and restore
 
 **December 27, 2026 · Draft for review**

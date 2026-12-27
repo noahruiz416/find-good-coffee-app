@@ -8,20 +8,26 @@ The current state of this repository, for the next person or agent. [AGENTS.md](
 
 The guide covers 194 cafés in 82 cities. [RELEASE_NOTES.md](RELEASE_NOTES.md) records what changed in each iteration, what was tested and what the owner still needs to review. Every entry is a draft until the owner approves it.
 
+Iterations 18 to 20 are on `claude/sharp-maxwell-ig09au` and are not merged into `main`. That branch contains everything in `claude/youthful-allen-b9fidb` (pull request 5) and `claude/youthful-ramanujan-gfixta`, so merging it covers all three.
+
 ## In progress
 
 | Task | Branch | Who | Where it stands |
 | --- | --- | --- | --- |
-| Audit saved-data safety, offline updates and accessibility, and fix what is found | `claude/sharp-maxwell-ig09au` | Claude Code | Started December 27, 2026 |
+| None | | | |
 
 ## Next
 
-1. The owner turns on GitHub Pages and runs the **Publish guide** workflow, or uploads `public/` to another HTTPS host.
-2. Test the published guide on an iPhone, including installation, Near me and offline use.
+1. The owner reviews and merges `claude/sharp-maxwell-ig09au`.
+2. The owner turns on GitHub Pages and runs the **Publish guide** workflow, or uploads `public/` to another HTTPS host.
+3. Test the published guide on an iPhone, including installation, Near me, offline use, and saving and restoring a backup file.
+4. Recheck the café entries against their sources. Every entry was last checked between December 12 and 14, 2026, and the app marks them **Due for review** from March 12, 2027.
 
 ## Good to know
 
 - Bookmarks and notes exist only in each person's browser. Changing a café `id` or a storage key loses them.
+- Every save writes a complete list. Code that adds a stored setting must also add it to `changedElsewhere` and `saveAll` in `preferences.js`, or two open windows can erase each other's changes.
+- A new release takes effect only after every open window of the guide is closed. Reloading is not enough.
 - After changing anything in `public/`, run `node tools/garden.mjs --write`. Otherwise the offline copy is out of date and the documentation check fails.
 - Iteration numbers in the release notes were once used twice, by two branches. Check both the notes and the open branches before choosing the next number.
 - Publishing makes the guide public, even though the repository is private.
