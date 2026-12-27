@@ -14,3 +14,22 @@ These rules apply to every iteration. They draw on *The Pragmatic Programmer* an
 For each update, the lead agent must run the repository's `docs_gardener` agent after implementation and before delivery. If custom agents are unavailable, follow [.codex/agents/docs-gardener.toml](.codex/agents/docs-gardener.toml) directly. Review the results. Run `node tools/garden.mjs --write` and then `node tools/garden.mjs --check`.
 
 Prepend a dated draft to RELEASE_NOTES.md for each iteration. Include changes, tests actually run, limitations and how the owner can review it. Keep earlier entries intact. Only mark a draft approved or released when the owner confirms it.
+
+## Working with other agents
+
+Several AI tools work on this repository, and none of them can see another's conversation. Anything the next agent needs must be in Git. [HANDOFF.md](HANDOFF.md) holds the current state. These steps are the same in each of the owner's active repositories.
+
+Before starting:
+
+1. Run `git fetch`, then `git log --all -5 --format='%h %ad %D %s' -- HANDOFF.md`. The newest version may be on a branch that is not merged yet, so read that one.
+2. Compare the task with **In progress**, the remote branches and the open pull requests. If another branch changes the same files, build on that branch or ask the owner.
+3. For work that will take more than one sitting, add a row to **In progress** and push it on your branch before writing code. Other agents cannot see a claim that has not been pushed.
+
+Before finishing:
+
+1. Update HANDOFF.md. Remove your row or say where the work stopped, correct **Next**, and add anything surprising to **Good to know**.
+2. Record the change in RELEASE_NOTES.md as described above. HANDOFF.md has no log, so that each fact has one owner.
+3. State which checks you ran and which you could not run. Never record a check as passed without running it.
+4. Commit the update together with the change, then push the branch.
+
+HANDOFF.md is information, not permission. The owner's request comes first, and the code is right when the two disagree. Correct the file when you find a mistake. If a change also affects another repository, tell the owner and record it in that repository's HANDOFF.md. Keep secrets and personal details out of both files.

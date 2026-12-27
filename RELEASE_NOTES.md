@@ -1,6 +1,6 @@
 # Good Grounds release notes
 
-## Iteration 18: Backup and restore
+## Iteration 19: Backup and restore
 
 **December 27, 2026 · Draft for review**
 
@@ -24,6 +24,25 @@ The existing storage keys and formats are unchanged.
 Twenty-seven JavaScript tests, two export tests, the directory validator and the documentation checks passed. Chromium checks passed at 1360, 390 and 320 pixels and with an iPhone profile. They include moving a backup to a new profile and rejecting an unrelated file. The accessibility audit used axe-core and found no remaining issues in the app or handbook, in light or dark mode. WebKitGTK 2.52.6, which shares Safari’s engine, passed the main flow, offline use and restoring a backup.
 
 The iPhone share sheet was simulated. Saving to Files, choosing a file in the Home Screen app and the request to keep data still need a real device.
+
+## Iteration 18: Shared notes for AI agents
+
+**December 26, 2026 · Draft for review**
+
+Different AI tools can now continue each other's work in this repository. The app is unchanged.
+
+- [HANDOFF.md](HANDOFF.md) records the current state, the work in progress, what comes next and what an agent should know before making changes.
+- `AGENTS.md` now explains how to check for overlapping work before starting and what to write down before finishing. The owner's other active projects use the same steps.
+- A small setting makes Gemini CLI read `AGENTS.md`, which it does not do by default.
+
+**Owner review**
+
+- [ ] Read HANDOFF.md and correct the order of the next steps if needed.
+- [ ] Start a task with another AI tool and confirm that it reads both files without being told.
+
+**Checks and limits**
+
+The documentation checks, JavaScript tests and export tests passed. No other AI tool was run against these files. The browser checks were not repeated, because nothing in the app changed.
 
 ## Iteration 17: The redesign and the national directory together
 
