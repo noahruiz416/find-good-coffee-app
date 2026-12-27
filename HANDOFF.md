@@ -2,7 +2,7 @@
 
 The current state of this repository, for the next person or agent. [AGENTS.md](AGENTS.md) explains when to read and update it.
 
-**Updated:** 2026-12-26
+**Updated:** 2026-12-27
 
 ## State
 
@@ -12,13 +12,12 @@ The guide covers 194 cafés in 82 cities. [RELEASE_NOTES.md](RELEASE_NOTES.md) r
 
 | Task | Branch | Who | Where it stands |
 | --- | --- | --- | --- |
-| Combine the redesign with `develop` and revise the writing | `claude/youthful-ramanujan-gfixta` | Claude Code | Pull request 4 is open and waiting for the owner. This file was added on top of that branch, so merge the pull request first. |
+| None | | | |
 
 ## Next
 
-1. The owner reviews and merges pull request 4.
-2. The owner turns on GitHub Pages and runs the **Publish guide** workflow, which has never been run.
-3. Test the published guide on an iPhone, including installation, Near me and offline use.
+1. The owner turns on GitHub Pages and runs the **Publish guide** workflow, or uploads `public/` to another HTTPS host.
+2. Test the published guide on an iPhone, including installation, Near me and offline use.
 
 ## Good to know
 
