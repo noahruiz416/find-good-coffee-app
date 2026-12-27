@@ -110,29 +110,91 @@ test("a backup that does not fit leaves storage as it was", () => {
   };
   // There is room for the notes, but not for the bookmarks that follow them.
   const { settings } = profile(values, 300);
-  settings.load([], "");
+  const current = settings.load([], "");
   assert.equal(settings.saveAll(restored), false);
   assert.deepEqual(values, original);
-  assert.equal(settings.changedElsewhere(), false);
+  assert.equal(settings.merge(current), null);
 
   assert.equal(profile(values).settings.saveAll(restored), true);
   assert.equal(JSON.parse(values["good-grounds.saved"]).length, 51);
   assert.equal(JSON.parse(values["good-grounds.journal"]).b.note, "Added");
 });
 
-test("a window notices what another window saved, but not its own changes or deleted data", () => {
-  const { settings, values } = profile();
+test("a restore that fails at any write keeps what was here, even if undoing it fails too", () => {
+  const original = { "good-grounds.journal": '{"a":{"visited":"","note":"Mine"}}', "good-grounds.saved": '["a"]' };
+  const added = { saved: new Set(["a", "b"]), community: [], tastes: new Set(["Decaf"]),
+    journal: new Map([["a", { visited: "", note: "Mine" }], ["b", { visited: "", note: "Added" }]]) };
+  for (const failing of [1, 2, 3, 4]) {
+    for (const undoFails of [false, true]) {
+      const values = { ...original };
+      let writes = 0;
+      const settings = preferences(() => {}, () => ({
+        getItem: key => values[key] ?? null,
+        setItem(key, value) {
+          writes++;
+          if (writes === failing || undoFails && writes > failing) throw new Error("full");
+          values[key] = value;
+        },
+        removeItem: key => { if (undoFails) throw new Error("blocked"); delete values[key]; },
+      }));
+      const current = settings.load([], "");
+      assert.equal(settings.saveAll(added), false);
+      if (!undoFails) assert.deepEqual(values, original);
+      const next = settings.merge(current) ?? current;
+      assert.ok(next.saved.has("a"));
+      assert.equal(next.journal.get("a").note, "Mine");
+      assert.equal(JSON.parse(values["good-grounds.journal"]).a.note, "Mine");
+    }
+  }
+});
+
+const note = text => ({ visited: "", note: text });
+
+test("a window takes in what another window saved or deleted, but not cleared or damaged data", () => {
+  const { settings, values } = profile({ "good-grounds.saved": '["a","b"]', "good-grounds.journal": '{"a":{"visited":"","note":"Old"}}' });
   const other = profile(values).settings;
-  settings.load([], "");
-  assert.equal(settings.changedElsewhere(), false);
-  settings.saveBookmarks(new Set(["a"]), []);
-  assert.equal(settings.changedElsewhere(), false);
-  other.saveJournal(new Map([["b", { visited: "", note: "From the other window" }]]));
-  assert.equal(settings.changedElsewhere(), true);
-  assert.equal(settings.load([], "").journal.get("b").note, "From the other window");
-  assert.equal(settings.changedElsewhere(), false);
+  let state = settings.load([], "");
+  assert.equal(settings.merge(state), null);
+  other.load([], "");
+  other.saveJournal(new Map([["b", note("From the other window")]]));
+  other.saveBookmarks(new Set(["b", "osm-node-1"]), [{ id: "osm-node-1", osm }]);
+  state = settings.merge(state);
+  assert.deepEqual([...state.saved], ["b", "osm-node-1"]);
+  assert.deepEqual([...state.journal], [["b", note("From the other window")]]);
+  assert.deepEqual(state.community.map(cafe => cafe.id), ["osm-node-1"]);
+  assert.equal(settings.merge(state), null);
+
+  values["good-grounds.journal"] = "{";
+  assert.equal(settings.merge(state), null);
   for (const key of Object.keys(values)) delete values[key];
-  assert.equal(settings.changedElsewhere(), false);
+  assert.equal(settings.merge(state), null);
+  other.saveBookmarks(new Set(["c"]), []);
+  state = settings.merge(state);
+  assert.deepEqual([...state.saved], ["c"]);
+  assert.equal(state.journal.get("b").note, "From the other window");
+});
+
+test("changes that could not be stored survive a change in another window", () => {
+  const values = { "good-grounds.saved": '["a","b"]', "good-grounds.journal": '{"a":{"visited":"","note":"Old"},"b":{"visited":"","note":"Old"}}' };
+  const { settings } = profile(values, 10);
+  const current = settings.load([], "");
+  current.journal.set("c", note("Not stored"));
+  current.journal.delete("a");
+  current.saved.add("c").delete("a");
+  assert.equal(settings.saveJournal(current.journal), false);
+  assert.equal(settings.saveBookmarks(current.saved, []), false);
+
+  const other = profile(values).settings;
+  other.saveJournal(new Map([["a", note("Old")], ["b", note("New")]]));
+  other.saveBookmarks(new Set(["a", "b", "d"]), []);
+  // The second change must not drop them either.
+  for (const id of ["e", "f"]) {
+    const next = settings.merge(current);
+    assert.deepEqual(Object.fromEntries(next.journal), { b: note("New"), c: note("Not stored") });
+    assert.ok(next.saved.has("c") && next.saved.has("d") && !next.saved.has("a"));
+    Object.assign(current, next);
+    other.saveBookmarks(new Set(["a", "b", "d", id]), []);
+  }
 });
 
 test("blocked browser storage leaves the guide usable", () => {

@@ -14,6 +14,38 @@ const encode = {
   tastes: tastes => [...tastes],
 };
 
+function parseList(value) {
+  const items = JSON.parse(value);
+  if (!Array.isArray(items)) throw new TypeError("Expected a list");
+  return items;
+}
+
+const decode = {
+  saved: value => savedIds(parseList(value)),
+  journal: value => readJournal(JSON.parse(value)),
+  community: parseList,
+  tastes: value => knownTastes(parseList(value)),
+};
+
+// Start from what another window stored. A difference between this window's data and the
+// value it last read or wrote is a change that could not be stored, so apply that again.
+function mergeSets(mine, base, theirs) {
+  return new Set([...theirs, ...mine].filter(id => base.has(id) ? theirs.has(id) && mine.has(id) : true));
+}
+
+function mergeJournals(mine, base, theirs) {
+  const merged = new Map(theirs);
+  const text = entry => entry && JSON.stringify([entry.visited, entry.note]);
+  for (const id of new Set([...mine.keys(), ...base.keys()])) {
+    if (text(mine.get(id)) === text(base.get(id))) continue;
+    if (mine.has(id)) merged.set(id, mine.get(id));
+    else merged.delete(id);
+  }
+  return merged;
+}
+
+const combine = { saved: mergeSets, journal: mergeJournals, tastes: mergeSets };
+
 export function createBackup({ saved, journal, community, tastes }) {
   return JSON.stringify({
     app: "good-grounds",
@@ -75,12 +107,13 @@ export function preferences(notify, storage = () => window.localStorage) {
     }
   }
 
-  function list(key) {
-    return read(key, [], value => {
-      const items = JSON.parse(value);
-      if (!Array.isArray(items)) throw new TypeError("Expected a list");
-      return items;
-    });
+  // The value this window last read or wrote, or an empty one.
+  function lastKnown(key) {
+    try {
+      return decode[key](known.get(key));
+    } catch {
+      return decode[key](key === "journal" ? "{}" : "[]");
+    }
   }
 
   function put(key, value) {
@@ -100,13 +133,13 @@ export function preferences(notify, storage = () => window.localStorage) {
 
   return {
     load(cities, defaultCity) {
-      const saved = savedIds(list("saved"));
+      const saved = read("saved", new Set(), decode.saved);
       return {
         saved,
-        journal: read("journal", new Map(), value => readJournal(JSON.parse(value))),
+        journal: read("journal", new Map(), decode.journal),
         exploreCity: read("city", defaultCity, city => cities.includes(city) ? city : defaultCity),
-        community: listings(list("community"), saved),
-        tastes: knownTastes(list("tastes")),
+        community: listings(read("community", [], decode.community), saved),
+        tastes: read("tastes", new Set(), decode.tastes),
       };
     },
     saveCity: city => write("city", city),
@@ -137,24 +170,37 @@ export function preferences(notify, storage = () => window.localStorage) {
       } catch {
         // Undo the last write first, so that there is always room for the smaller values.
         for (const [key, before] of previous.reverse()) {
-          if (before === null) storage().removeItem("good-grounds." + key);
-          else storage().setItem("good-grounds." + key, before);
+          // If this fails too, merge adds the restored items that stayed in storage.
           known.set(key, before);
+          try {
+            if (before === null) storage().removeItem("good-grounds." + key);
+            else storage().setItem("good-grounds." + key, before);
+          } catch { /* The restored value also contains everything that was here before. */ }
         }
         return false;
       }
     },
-    // Another window can save while this one is open. Deleted items are ignored, because
-    // the app never deletes one and this window may hold the last copy.
-    changedElsewhere() {
-      try {
-        return ["saved", "journal", "community", "tastes"].some(key => {
+    // Another window can save while this one is open. Return this window's data with those
+    // changes, or null if there are none. A deleted or damaged item is ignored, because the
+    // app never deletes one and this window may hold the last copy.
+    merge(current) {
+      const merged = { ...current };
+      let changed = false;
+      for (const key of Object.keys(decode)) {
+        try {
           const value = storage().getItem("good-grounds." + key);
-          return value !== null && value !== known.get(key);
-        });
-      } catch {
-        return false;
+          if (value === null || value === known.get(key)) continue;
+          const theirs = decode[key](value);
+          if (combine[key]) merged[key] = combine[key](current[key], lastKnown(key), theirs);
+          known.set(key, value);
+          changed = true;
+        } catch { /* Keep what this window has. */ }
       }
+      if (!changed) return null;
+      const stored = listings(lastKnown("community"), merged.saved);
+      const ids = new Set(stored.map(cafe => cafe.id));
+      merged.community = [...stored, ...current.community.filter(cafe => !ids.has(cafe.id))];
+      return merged;
     },
   };
 }

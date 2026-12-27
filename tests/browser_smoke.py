@@ -169,6 +169,12 @@ def check_guide(browser, url, width):
     find('.journal [name="been"]').uncheck()
     find('.journal [name="been"]').check()
     expect(find('.journal [name="visited"]')).to_have_value("2025-03-09")
+    # A date corrected in the same sheet is the one that returns.
+    find('.journal [name="visited"]').fill("2025-04-10")
+    find('.journal [name="been"]').uncheck()
+    find('.journal [name="been"]').check()
+    expect(find('.journal [name="visited"]')).to_have_value("2025-04-10")
+    find('.journal [name="visited"]').fill("2025-03-09")
     find("#panel .close").click()
     expect(heart.locator(".visited")).to_have_text("Visited Mar 9, 2025")
     find("#nav-saved").click()
@@ -267,8 +273,60 @@ def check_two_windows(browser, url):
     first.reload()
     expect(first.locator(heart + " .note")).to_have_text("“From the first window”")
     expect(first.locator(other + " .note")).to_have_text("“From the second window”")
+
+    # A change to the open café from another window must not touch text being typed here.
+    note = second.locator('.journal [name="note"]')
+    note.press("End")
+    note.press_sequentially(", today ")
+    note.press("ArrowLeft")
+    first.locator(other + " .bookmark").click()
+    expect(second.locator("#panel .bookmark")).to_have_attribute("aria-pressed", "false")
+    second.keyboard.type("!")
+    expect(note).to_have_value("From the second window, today! ")
+
+    # Even if the message about a change is late, a save must include that change.
+    second.locator("#panel .close").click()
+    second.evaluate("window.addEventListener('storage', event => event.stopImmediatePropagation(), true)")
+    first.locator(heart + " .details").click()
+    first.locator('.journal [name="note"]').fill("")
+    first.locator("#panel .close").click()
+    first.locator(heart + " .bookmark").click()
+    second.locator(other + " .bookmark").click()
+    second.locator(other + " .details").click()
+    second.locator('.journal [name="note"]').fill("Last")
+    first.reload()
+    expect(first.locator(heart + " .bookmark")).to_have_attribute("aria-pressed", "false")
+    expect(first.locator(heart + " .note")).to_have_count(0)
+    expect(first.locator(other + " .note")).to_have_text("“Last”")
     context.close()
-    print("Two open windows kept each other's bookmarks and notes")
+    print("Two open windows kept each other's changes and the text being typed")
+
+
+def check_easily_lost(browser, url):
+    """Say so when a note is full or when a community café would take its note out of view."""
+    page = browser.new_page()
+    page.goto(url)
+    page.locator('[data-id="heart-burnside"] .details').click()
+    page.locator('.journal [name="note"]').focus()
+    expect(page.locator(".journal [role=status]")).to_be_hidden()
+    page.evaluate("document.execCommand('insertText', false, 'word '.repeat(300))")
+    expect(page.locator(".journal [role=status]")).to_contain_text("1,000 characters")
+    page.evaluate("""() => {
+        const osm = {type: 'node', id: 1, lat: 45.52, lon: -122.67, tags: {amenity: 'cafe', name: 'Test'}};
+        localStorage['good-grounds.saved'] = '["osm-node-1"]';
+        localStorage['good-grounds.community'] = JSON.stringify([osm]);
+        localStorage['good-grounds.journal'] = '{"osm-node-1":{"visited":"","note":"Keep me"}}';
+    }""")
+    page.reload()
+    page.locator("#nav-saved").click()
+    page.once("dialog", lambda dialog: dialog.dismiss())
+    page.locator("article .bookmark").click()
+    expect(page.locator("article")).to_have_count(1)
+    page.once("dialog", lambda dialog: dialog.accept())
+    page.locator("article .bookmark").click()
+    expect(page.locator("article")).to_have_count(0)
+    page.close()
+    print("Full notes and community café removal give a warning")
 
 
 def check_iphone(playwright, browser, url):
@@ -338,5 +396,6 @@ if __name__ == "__main__":
             check_guide(browser, args.url, width)
         check_backup(browser, args.url)
         check_two_windows(browser, args.url)
+        check_easily_lost(browser, args.url)
         check_iphone(playwright, browser, args.url)
         browser.close()

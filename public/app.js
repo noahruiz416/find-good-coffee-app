@@ -69,7 +69,7 @@ function openPanel(title, content, action = "") {
       <button class="icon-button close" aria-label="Close" autofocus>${icon("x")}</button>
     </header>${content}`;
   panel.querySelector(".close").onclick = () => panel.close();
-  if (!panel.open) panel.showModal();
+  panel.showModal();
   panel.scrollTop = 0;
 }
 
@@ -83,14 +83,23 @@ function saveButton(cafe) {
     aria-pressed="${active}" data-save="${cafe.id}">${icon("bookmark", active)}</button>`;
 }
 
-function toggle(set, value) {
-  if (!set.delete(value)) set.add(value);
+// Every save writes a complete list, so take in what other windows have saved first.
+function mergeSaved() {
+  const merged = settings.merge({ saved, journal, community, tastes });
+  if (merged) ({ saved, journal, community, tastes } = merged);
+  return !!merged;
 }
 
 function toggleSaved(id) {
+  const remove = saved.has(id);
+  // Search cannot find a community café again, so its visit and note would be out of reach.
+  if (remove && journal.has(id) && community.some(cafe => cafe.id === id) &&
+      !confirm("Remove this community café? Its visit and note stay on this device, but you will not see them until you find the café again with Near me and an OpenStreetMap search.")) return;
   editedCafe = null;
   panel.close();
-  toggle(saved, id);
+  mergeSaved();
+  if (remove) saved.delete(id);
+  else saved.add(id);
 
   if (settings.saveBookmarks(saved, community)) {
     notify(saved.has(id) ? "Saved to your guide" : "Removed from saved cafés");
@@ -116,14 +125,59 @@ function journalForm(cafe) {
     <label>I have visited<input type="checkbox" name="been" ${visited ? "checked" : ""}></label>
     <label ${visited ? "" : "hidden"}>Date<input type="date" name="visited" value="${visited}" max="${today()}"></label>
     <textarea name="note" rows="2" maxlength="1000" aria-label="Your notes" placeholder="Notes">${html(note)}</textarea>
+    <p class="muted" role="status" hidden></p>
   </form>`;
+}
+
+function showBookmark(id) {
+  const bookmark = panel.querySelector(".bookmark");
+  bookmark.setAttribute("aria-pressed", saved.has(id));
+  bookmark.innerHTML = icon("bookmark", saved.has(id));
+}
+
+// The browser silently cuts off text that goes past the limit.
+function showNoteLimit({ note }) {
+  const status = panel.querySelector(".journal [role=status]");
+  const full = note.value.length >= note.maxLength;
+  if (status.hidden !== full) return;
+  status.hidden = !full;
+  status.textContent = full ? `This note is full. A note holds up to ${note.maxLength.toLocaleString("en-US")} characters, and anything beyond that is not saved.` : "";
+}
+
+// Bring the open form up to date with another window, except for a field in use here.
+function updateJournal(form, changed) {
+  const { been, visited, note } = form.elements;
+  const entry = journal.get(form.dataset.cafe) ?? { visited: "", note: "" };
+  const inUse = field => field === changed ||
+    (field === document.activeElement && document.hasFocus() && field.value !== field.defaultValue);
+  if (note.value.trim() !== entry.note && !inUse(note)) {
+    const { selectionStart, selectionEnd } = note;
+    note.value = note.defaultValue = entry.note;
+    if (note === document.activeElement) note.setSelectionRange(selectionStart, selectionEnd);
+    showNoteLimit(form.elements);
+  }
+  if (visited.value !== entry.visited && !inUse(visited) && been !== changed) {
+    visited.value = entry.visited;
+    visited.defaultValue = entry.visited || visited.defaultValue;
+    been.checked = !!entry.visited;
+    visited.parentElement.hidden = !entry.visited;
+  }
+  showBookmark(form.dataset.cafe);
 }
 
 // Save as you type, so closing the panel or the app cannot discard a note.
 function editJournal(event, cafe) {
-  const { been, visited, note } = event.currentTarget.elements;
-  // Selecting the box again after clearing it by mistake brings back the recorded date.
-  if (event.target === been) visited.value = been.checked ? visited.defaultValue || today() : "";
+  const form = event.currentTarget;
+  const { been, visited, note } = form.elements;
+  editedCafe = cafe.id;
+  if (mergeSaved()) updateJournal(form, event.target);
+  showNoteLimit(form.elements);
+  if (event.target === been) {
+    // Selecting the box again after clearing it by mistake brings back the recorded date.
+    if (!been.checked) visited.defaultValue = journal.get(cafe.id)?.visited || visited.defaultValue;
+    else visited.defaultValue ||= today();
+    visited.value = been.checked ? visited.defaultValue : "";
+  }
   // Typing a date passes through incomplete values. Keep the last complete one.
   if (event.target === visited && (!visited.value || !visited.validity.valid)) return;
   visited.parentElement.hidden = !been.checked;
@@ -133,10 +187,7 @@ function editJournal(event, cafe) {
     journal.set(cafe.id, entry);
     saved.add(cafe.id);
   } else journal.delete(cafe.id);
-  editedCafe = cafe.id;
-  const bookmark = panel.querySelector(".bookmark");
-  bookmark.setAttribute("aria-pressed", saved.has(cafe.id));
-  bookmark.innerHTML = icon("bookmark", saved.has(cafe.id));
+  showBookmark(cafe.id);
   if (settings.saveJournal(journal)) settings.saveBookmarks(saved, community);
 }
 
@@ -150,26 +201,16 @@ panel.addEventListener("close", () => {
   (cards.querySelector(`[data-id="${id}"] .details`) ?? byId("title")).focus({ preventScroll: true });
 });
 
-// Another tab or the installed app shares this storage. Pick up what it saved, since the
-// next save here writes the whole list and would otherwise discard it.
+// Another tab or the installed app shares this storage. Show what it saved.
 function syncSaved() {
-  if (!settings.changedElsewhere()) return;
-  const open = panel.open && panel.querySelector(".journal")?.dataset.cafe;
-  const entry = () => JSON.stringify([saved.has(open), journal.get(open)]);
-  const before = entry();
+  if (!mergeSaved()) return;
   const focused = document.activeElement.closest("article")?.dataset.id;
-  const stored = settings.load(cities, "");
-  const known = new Set(stored.community.map(cafe => cafe.id));
-  ({ saved, journal, tastes } = stored);
-  community = [...stored.community, ...community.filter(cafe => !known.has(cafe.id))];
   render(shown);
   if (focused) cards.querySelector(`[data-id="${focused}"] .details`)?.focus({ preventScroll: true });
-  if (!open) return;
-  editedCafe = open; // Closing the sheet then returns focus to the new card.
-  if (entry() === before) return;
-  // The open form holds the older note, and typing in it would replace the newer one.
-  showCafe(open);
-  panel.querySelector(".close").focus();
+  const form = panel.open && panel.querySelector(".journal");
+  if (!form) return;
+  editedCafe = form.dataset.cafe; // Closing the sheet then returns focus to the new card.
+  updateJournal(form);
 }
 
 function directionsUrl(destination) {
@@ -224,6 +265,7 @@ function showCafe(id) {
   const form = panel.querySelector(".journal");
   form.oninput = event => editJournal(event, cafe);
   form.onsubmit = event => event.preventDefault();
+  showNoteLimit(form.elements);
   const share = panel.querySelector(".share");
   if (share) share.onclick = () => shareCafe(cafe, address);
 }
@@ -523,7 +565,9 @@ async function downloadBackup() {
 async function restoreFrom(file) {
   let restored;
   try {
-    restored = restoreBackup(await file.text(), { saved, journal, community, tastes });
+    const text = await file.text();
+    syncSaved();
+    restored = restoreBackup(text, { saved, journal, community, tastes });
   } catch (error) {
     notify(error instanceof NewerBackup
       ? "This backup needs a newer version of Good Grounds. Close the guide, then open it while online to update."
@@ -588,7 +632,7 @@ function setupInstall() {
         <li>Tap <strong>Add to Home Screen</strong>, then <strong>Add</strong>.</li>
         <li>Open the app once while online to download the maps.</li>
       </ol>
-      <p class="muted">Do this before saving cafés. The app keeps its own list, separate from Safari, and Safari may delete its list after seven days of browsing without a visit to this guide. If you have already saved cafés here, open <strong>Saved</strong>, choose <strong>Back up or restore</strong>, then restore the file in the app.</p>`);
+      <p class="muted">Do this before saving cafés. The app keeps its own list, separate from Safari, and Safari may delete the list in the browser if you use Safari for seven days without using this guide. If you have already saved cafés here, open <strong>Saved</strong>, choose <strong>Back up or restore</strong>, then restore the file in the app.</p>`);
   };
 }
 
