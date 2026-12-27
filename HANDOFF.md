@@ -22,7 +22,6 @@ Iterations 18 to 20 are on `claude/sharp-maxwell-ig09au` and are not merged into
 2. The owner turns on GitHub Pages and runs the **Publish guide** workflow, or uploads `public/` to another HTTPS host.
 3. Test the published guide on an iPhone, including installation, Near me, offline use, and saving and restoring a backup file.
 4. Recheck the café entries against their sources. Every entry was last checked between December 12 and 14, 2026, and the app marks them **Due for review** from March 12, 2027.
-5. The owner decides whether `AGENTS.md` and the writing style skill should point to the `WRITING_STYLE.md` guide in the project hub. The wording of the README, this file and iteration 20 already follows it, but the instructions for agents are unchanged.
 
 ## Good to know
 
@@ -32,4 +31,5 @@ Iterations 18 to 20 are on `claude/sharp-maxwell-ig09au` and are not merged into
 - A new release takes effect only after every open window of the guide is closed, so reloading is not enough.
 - After changing anything in `public/`, run `node tools/garden.mjs --write`. Otherwise the offline copy is out of date and the documentation check fails.
 - Two branches once used the same iteration number in the release notes. Because of this, check both the notes and the open branches before choosing the next number.
+- `WRITING_STYLE.md` is a copy of the guide in the project hub. Change it there first, and then copy it here unchanged.
 - Publishing makes the guide public, even though the repository is private.

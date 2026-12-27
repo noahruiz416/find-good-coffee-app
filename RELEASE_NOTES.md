@@ -14,7 +14,7 @@ Saved cafés and notes exist only in the browser, so this iteration looked for w
 - Removing the bookmark of a community café also deletes its details, which leaves its visit and note stored but out of view. The app now asks first if the café has a visit or a note.
 - The README and the Home Screen instructions now mention that Safari deletes a site’s saved data after seven days of Safari use without interaction with the site. According to WebKit, Home Screen apps are exempt.
 
-The existing storage keys, storage formats and backup format are unchanged. No café entries were edited. The README, HANDOFF.md and this entry were also reworded in places to follow the owner’s writing guide, without changing any facts.
+The existing storage keys, storage formats and backup format are unchanged. No café entries were edited. The README, HANDOFF.md and this entry were also reworded in places to follow the owner’s writing guide, without changing any facts. The guide is now in [WRITING_STYLE.md](WRITING_STYLE.md). `AGENTS.md` requires it for future work, and the writing style skill keeps only the rules for this project.
 
 **Owner review**
 

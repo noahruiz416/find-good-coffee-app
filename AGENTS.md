@@ -7,7 +7,7 @@ These rules apply to every iteration. They draw on *The Pragmatic Programmer* an
 - Hide decisions behind small interfaces. A caller should describe its goal without knowing the storage format, projection math or ranking algorithm. Keep browser effects at the edges, and explain constraints and surprising behavior in comments.
 - Reduce the cost of the next change. Keep unrelated concerns independent. Preserve existing café IDs, stored settings and offline behavior. Explain any migration and recovery path before changing a persisted format.
 - Verify behavior. Reproduce a defect, add a regression check and test the public behavior. Run the relevant checks in README.md. Exercise both served and portable paths when changing delivery.
-- Follow the [writing style](.claude/skills/writing-style/SKILL.md) for documentation, the handbook, release notes, café notes, app text and comments.
+- Follow [WRITING_STYLE.md](WRITING_STYLE.md) and the [project rules for writing](.claude/skills/writing-style/SKILL.md) for documentation, the handbook, release notes, café notes, app text and comments.
 
 ## Required documentation pass
 
@@ -16,6 +16,8 @@ For each update, the lead agent must run the repository's `docs_gardener` agent 
 Prepend a dated draft to RELEASE_NOTES.md for each iteration. Include changes, tests actually run, limitations and how the owner can review it. Keep earlier entries intact. Only mark a draft approved or released when the owner confirms it.
 
 ## Working with other agents
+
+Write everything in the owner's voice, following [WRITING_STYLE.md](WRITING_STYLE.md) in the root and the [project rules for writing](.claude/skills/writing-style/SKILL.md). This covers docs, notes, code comments, commits and pull requests. Leave text the owner wrote by hand as it is.
 
 Several AI tools work on this repository, and none of them can see another's conversation. Anything the next agent needs must be in Git. [HANDOFF.md](HANDOFF.md) holds the current state. These steps are the same in each of the owner's active repositories.
 

@@ -140,7 +140,7 @@ After reviewing the changes, update `public/data/cafes.json`, run the checks aga
 
 ## Design and documentation
 
-Read the [engineering rules](AGENTS.md), the [writing style](.claude/skills/writing-style/SKILL.md) and the [architecture chapter](public/docs/architecture.html) before making changes.
+Read the [engineering rules](AGENTS.md), the [writing style guide](WRITING_STYLE.md), the [project rules for writing](.claude/skills/writing-style/SKILL.md) and the [architecture chapter](public/docs/architecture.html) before making changes.
 
 The [docs gardener](.codex/agents/docs-gardener.toml) is a set of instructions for an AI agent that reviews changed behavior, examples and release notes. A separate script derives the marked coverage text in the README and handbook from validated listings, checks local links and refreshes the offline inventory. It requires Node.js 22.12 or newer and Python 3.11 or newer.
 
