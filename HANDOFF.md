@@ -26,7 +26,8 @@ Iterations 18 to 20 are on `claude/sharp-maxwell-ig09au` and are not merged into
 ## Good to know
 
 - Bookmarks and notes exist only in each person's browser. Changing a café `id` or a storage key loses them.
-- Every save writes a complete list. Code that adds a stored setting must also add it to `changedElsewhere` and `saveAll` in `preferences.js`, or two open windows can erase each other's changes.
+- Every save writes a complete list. Code that adds a stored setting must also add it to `decode`, `combine` and `saveAll` in `preferences.js`, and `app.js` must call `mergeSaved` before saving. Otherwise two open windows can erase each other's changes.
+- A window that still runs iteration 19 or earlier does not notice other windows and overwrites what they saved. Close old windows and old exported files before using the new version.
 - A new release takes effect only after every open window of the guide is closed. Reloading is not enough.
 - After changing anything in `public/`, run `node tools/garden.mjs --write`. Otherwise the offline copy is out of date and the documentation check fails.
 - Iteration numbers in the release notes were once used twice, by two branches. Check both the notes and the open branches before choosing the next number.

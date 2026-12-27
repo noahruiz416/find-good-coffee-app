@@ -6,27 +6,32 @@
 
 I looked for ways in which the app could lose bookmarks or notes and corrected the ones I could reproduce. Iterations 18 and 19 were made on separate branches and are combined here. Both had used the number 18, and the later one is now 19.
 
-- With the guide open in two tabs, a bookmark or note saved in one was erased by the next save in the other. The same could happen between a browser and an installed app that share storage. Each window now picks up what the others save, and an open café shows the newer note.
+- With the guide open in two tabs, a bookmark or note saved in one was erased by the next save in the other. The same could happen between a browser and an installed app that share storage. Each window now takes in what the others have saved or removed before it saves anything itself. An open café shows the newer note, but text that you are typing stays as it is and the cursor does not move. A change that the browser could not store is kept when another window saves.
 - When a backup did not fit in the browser’s storage, only part of it could be stored and the warning disappeared with the sheet. Notes written afterward in the same window were not saved either. The app now says that the backup could not be stored and leaves everything as it was.
-- Clearing **I have visited** by mistake and selecting it again replaced the date of an earlier visit with today’s date. The date shown when the café was opened now returns.
+- Clearing **I have visited** by mistake and selecting it again replaced the date of an earlier visit with today’s date. The recorded date now returns, including one that you corrected a moment earlier. It returns only while the café is still open.
 - A backup file with its notes missing is no longer reported as restored. A backup from a newer version of the app has its own message. The number of cafés added counts only those that the guide can show.
-- The README and the Home Screen instructions now mention that Safari may delete a site’s saved data after seven days of browsing without a visit to it.
+- Text pasted into a note was cut at 1,000 characters without a message. The app now says when a note is full.
+- Removing the bookmark of a community café also deletes its details, which leaves its visit and note stored but out of view. The app now asks first if the café has a visit or a note.
+- The README and the Home Screen instructions now mention that Safari deletes a site’s saved data after seven days of Safari use without interaction with the site. According to WebKit, Home Screen apps are exempt.
 
 The existing storage keys, storage formats and backup format are unchanged. No café entries were edited.
 
 **Owner review**
 
 - [ ] Open the guide in two tabs, save a different café in each, reload both and confirm that both cafés are present.
+- [ ] Read the question that appears before a community café with a note is removed.
 - [ ] Open a visited café, clear **I have visited**, select it again and confirm that the date is unchanged.
 - [ ] Read the instructions under **Add to Home Screen** on an iPhone.
 
 **Checks and limits**
 
-Thirty JavaScript tests, two export tests, the directory validator and the documentation checks passed with Node.js 22 and 24. The Chromium checks passed at 1360, 390 and 320 pixels and with an iPhone profile, using a copy of the guide served from `/find-good-coffee-app/`, as GitHub Pages would serve it. The new checks for two windows and for a backup that does not fit fail on the previous version. Both also passed in the single-file export.
+Thirty-two JavaScript tests passed with Node.js 22 and 24. Two export tests, the directory validator and the documentation checks passed with Node.js 22. The Chromium checks passed at 1360, 390 and 320 pixels and with an iPhone profile, using a copy of the guide served from `/find-good-coffee-app/`, as GitHub Pages would serve it. The checks for two windows, backups and the new warnings also passed in the single-file export opened directly from disk. A simulated failure at each write of a restore, with and without a failure while undoing it, never removed an existing café or note.
 
-I also updated the version on `main` to this one in a browser that had it cached offline. The new version appeared after every window was closed, the saved note remained, and an update with a missing file left the working version in place. Backup files that were empty, cut short, unrelated or contained HTML did not damage saved data or run any script. Blocked storage, a refused location request and a failed OpenStreetMap search showed a message and left the guide usable. An axe-core audit in light and dark mode found no issues in the app or the handbook.
+The following checks were made before the last corrections to this iteration and were not repeated. I updated the version on `main` to this one in a browser that had it cached offline. The new version appeared after every window was closed, the saved note remained, and an update with a missing file left the working version in place. Backup files that were empty, cut short, unrelated or contained HTML did not damage saved data or run any script. Blocked storage, a refused location request and a failed OpenStreetMap search showed a message and left the guide usable. An axe-core audit in light and dark mode found no issues in the app or the handbook.
 
-Nothing was tested in Safari, Firefox or on a physical device, and the publishing workflow was not run. The statement about Safari comes from WebKit’s own description, and I did not reproduce it. If two windows change the same café at the same moment, the last change is kept.
+A window that still runs an earlier version does not notice other windows. If it saves something, it erases what this version saved after it was opened, and the note then also disappears here. Close old windows and old exported files first. If two windows change the same café at the same moment, the last change is kept.
+
+Nothing was tested in Safari, Firefox or on a physical device, and the publishing workflow was not run. The statement about Safari comes from WebKit’s tracking prevention policy, and I did not reproduce it.
 
 ## Iteration 19: Backup and restore
 
