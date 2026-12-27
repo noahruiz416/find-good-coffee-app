@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { preferences } from "../public/preferences.js";
+import { createBackup, preferences, restoreBackup } from "../public/preferences.js";
 
 function profile(values = {}) {
   const warnings = [];
@@ -48,6 +48,44 @@ test("only bookmarked community snapshots persist across reloads", () => {
   assert.ok(state.tastes.has("Food"));
   settings.saveBookmarks(new Set(), state.community);
   assert.deepEqual(settings.load([], "").community, []);
+});
+
+const empty = () => ({ saved: new Set(), journal: new Map(), community: [], tastes: new Set() });
+const osm = { type: "node", id: 1, tags: { amenity: "cafe", name: "Test" }, lat: 38, lon: -121 };
+
+test("a backup restores bookmarks, notes, community cafés and tastes on a new device", () => {
+  const original = {
+    saved: new Set(["heart-burnside", "osm-node-1", "temporarily-absent"]),
+    journal: new Map([["heart-burnside", { visited: "2026-12-20", note: "Order the Ethiopia" }]]),
+    community: [{ id: "osm-node-1", osm }, { id: "osm-node-2", osm: { ...osm, id: 2 } }],
+    tastes: new Set(["Decaf"]),
+  };
+  const restored = restoreBackup(createBackup(original), empty());
+  assert.deepEqual(restored.saved, original.saved);
+  assert.deepEqual(restored.journal, original.journal);
+  assert.deepEqual(restored.community.map(cafe => cafe.id), ["osm-node-1"]);
+  assert.deepEqual(restored.tastes, original.tastes);
+});
+
+test("restoring a backup never replaces what is already on the device", () => {
+  const backup = createBackup({
+    ...empty(), saved: new Set(["a", "b"]), tastes: new Set(["Food"]),
+    journal: new Map([["a", { visited: "", note: "Old" }], ["b", { visited: "", note: "Added" }], ["c", { visited: "2026-12-01", note: "Kept" }]]),
+  });
+  const current = { ...empty(), saved: new Set(["a", "c"]), journal: new Map([["a", { visited: "", note: "New" }], ["c", { visited: "2026-12-20", note: "" }]]), tastes: new Set(["Decaf"]) };
+  const restored = restoreBackup(backup, current);
+  assert.deepEqual([...restored.saved], ["a", "c", "b"]);
+  assert.equal(restored.journal.get("a").note, "New");
+  assert.equal(restored.journal.get("b").note, "Added");
+  assert.deepEqual(restored.journal.get("c"), { visited: "2026-12-20", note: "Kept" });
+  assert.deepEqual([...restored.tastes], ["Decaf"]);
+  assert.equal(current.saved.size, 2);
+});
+
+test("files that are not backups are rejected", () => {
+  for (const text of ["", "[]", "null", '{"app":"other"}', '{"app":"good-grounds","version":2}', '{"app":"good-grounds","version":1,"saved":"x"}']) {
+    assert.throws(() => restoreBackup(text, empty()), text);
+  }
 });
 
 test("blocked browser storage leaves the guide usable", () => {

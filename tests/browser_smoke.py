@@ -106,6 +106,7 @@ def check_guide(browser, url, width):
     find("#near-me").click()
     page.evaluate("window.resolveLocation()")
     expect(find("#city-label")).to_have_text("Near me")
+    expect(find("#near-me")).to_have_text("Update")
     page.reload()
     expect(find("#city-label")).to_contain_text("Sacramento")
     if not find("#map-panel").is_visible():
@@ -183,6 +184,37 @@ def check_guide(browser, url, width):
     print(f"{width}px passed offline search, filters, map, location, bookmarks and notes")
 
 
+def check_backup(browser, url):
+    """Move saved data to a new profile, as when the web address changes."""
+    page = browser.new_page(viewport={"width": 390, "height": 800})
+    page.goto(url)
+    page.locator('[data-id="heart-burnside"] .details').click()
+    page.locator('.journal [name="note"]').fill("Order <the> Ethiopia")
+    page.locator("#panel .close").click()
+    expect(page.locator("#backup-button")).to_be_hidden()
+    page.locator("#nav-saved").click()
+    page.locator("#backup-button").click()
+    with page.expect_download() as download:
+        page.locator("#download-backup").click()
+    backup = download.value.path()
+
+    fresh = browser.new_page(viewport={"width": 320, "height": 800})
+    fresh.goto(url)
+    fresh.locator("#nav-saved").click()
+    fresh.locator("#backup-button").click()
+    fresh.locator("#backup-file").set_input_files({"name": "x.json", "mimeType": "application/json", "buffer": b"{}"})
+    expect(fresh.locator("#toast")).to_contain_text("not a Good Grounds backup")
+    fresh.locator("#backup-file").set_input_files(backup)
+    expect(fresh.locator("#toast")).to_contain_text("1 café added")
+    fresh.reload()
+    expect(fresh.locator("article")).to_have_count(1)
+    expect(fresh.locator(".note")).to_have_text("“Order <the> Ethiopia”")
+    assert fresh.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    fresh.close()
+    page.close()
+    print("Backup and restore passed")
+
+
 def check_iphone(playwright, browser, url):
     """Chromium with an iPhone profile covers our logic. It cannot test Safari itself."""
     device = {k: v for k, v in playwright.devices["iPhone 13"].items() if k != "default_browser_type"}
@@ -216,6 +248,17 @@ def check_iphone(playwright, browser, url):
     page.locator(".details").first.click()
     page.locator("#panel .share").click()
     expect(page.locator("#panel > #toast")).to_have_text("This café could not be shared.")
+    page.locator("#panel .close").click()
+
+    # iOS shares the backup file, since Home Screen apps cannot reliably download one.
+    page.evaluate("""() => {
+        navigator.canShare = () => true;
+        navigator.share = async data => { window.shared = await data.files[0].text(); };
+    }""")
+    page.locator("#nav-saved").click()
+    page.locator("#backup-button").click()
+    page.locator("#download-backup").click()
+    page.wait_for_function("window.shared?.includes('Keep me')")
     context.close()
 
     context = browser.new_context(**device)
@@ -237,5 +280,6 @@ if __name__ == "__main__":
         check_handbook_entry(browser, args.url)
         for width in (1360, 390, 320):
             check_guide(browser, args.url, width)
+        check_backup(browser, args.url)
         check_iphone(playwright, browser, args.url)
         browser.close()

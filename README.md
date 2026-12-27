@@ -23,7 +23,7 @@ The handbook explains how the guide is made and how the app works. [Start the ap
 
 Select the city name to change it. An individual city includes a map, while **All cities**, **California** and **Bay Area, CA** show wider lists. The guide remembers your last choice.
 
-**Near me** lists cafés within two miles, closest first. If there are none, **Show the nearest** sorts the whole guide by distance. Your location is held in memory only while the page is open.
+**Near me** lists cafés within two miles, closest first. If there are none, **Show the nearest** sorts the whole guide by distance. Select **Update** to refresh your location, which is held in memory only while the page is open.
 
 ### Search and filter
 
@@ -38,6 +38,8 @@ The **For you** sort order lists cafés that match **Edit my taste** first. Caf�
 Select a café to see directions, its website, what to try, and fields for your own visit and notes. Entries save as you type and also bookmark the café. Directions open Apple Maps on iPhone and iPad, and Google Maps on other devices.
 
 **Saved** holds your bookmarks and can be narrowed to **Want to try** or **Visited**. It includes a map when the cafés listed are all in one city. Removing a bookmark hides the café but keeps its visit and note on the device.
+
+Saved data belongs to one browser and one web address. To move it, open **Saved → Back up or restore** and create a backup file, then restore that file in the new location. Restoring adds missing cafés, visits and notes, and keeps the note already on the device if both have one. The file is not encrypted.
 
 ### Search OpenStreetMap
 
@@ -104,7 +106,7 @@ Installation and offline use on a phone require HTTPS. Ordinary HTTP on a local 
 uv run --locked app.py --prepare-static
 ```
 
-Open the HTTPS address in Safari on iOS (**Share → Add to Home Screen**) or Chrome on Android (**Install app** or **Add to Home screen**). On an iPhone, the **Add to Home Screen** link at the bottom of the list shows these steps. Install the app before saving cafés on iOS, because the Home Screen app keeps its own bookmarks and notes, separate from Safari.
+Open the HTTPS address in Safari on iOS (**Share → Add to Home Screen**) or Chrome on Android (**Install app** or **Add to Home screen**). On an iPhone, the **Add to Home Screen** link at the bottom of the list shows these steps. Install the app before saving cafés on iOS, because the Home Screen app keeps its own bookmarks and notes, separate from Safari. A backup file can move any you have already saved.
 
 To host with GitHub Pages, set **Settings → Pages → Source** to **GitHub Actions**, then run **Publish guide** from the Actions tab. The [publishing workflow](.github/workflows/pages.yml) only runs when started by hand. **The published site is normally public even when the repository is private.** Pages also requires a paid GitHub plan for a private repository. Without one, upload the `public/` folder to another HTTPS static host.
 
@@ -159,4 +161,4 @@ With the server running, open a second terminal in the repository. The optional 
 uv run --no-project --with playwright python tests/browser_smoke.py
 ```
 
-Pass a different localhost or HTTPS URL as the last argument if needed. The tests first open the handbook directly and confirm that it leads into the app offline. They then use fresh browser profiles at three screen widths to check the handbook examples, map loading, service worker caching, city selection, keyboard controls, search, filters, bookmarks, notes and simulated location requests offline. A final check uses an iPhone profile.
+Pass a different localhost or HTTPS URL as the last argument if needed. The tests first open the handbook directly and confirm that it leads into the app offline. They then use fresh browser profiles at three screen widths to check the handbook examples, map loading, service worker caching, city selection, keyboard controls, search, filters, bookmarks, notes and simulated location requests offline. Separate checks move a backup to a new profile and open the app with an iPhone profile.

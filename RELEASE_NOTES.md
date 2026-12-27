@@ -1,5 +1,30 @@
 # Good Grounds release notes
 
+## Iteration 18: Backup and restore
+
+**December 27, 2026 · Draft for review**
+
+Bookmarks and notes were stored in one browser with no way to move or recover them. They can now be saved to a file, which is useful before changing hosts or when moving from Safari to the Home Screen app.
+
+- **Saved → Back up or restore** creates a file with your saved cafés, visits, notes and tastes. On iPhone and iPad it opens the share sheet, where the file can be saved to Files. Other devices download it.
+- Restoring adds missing cafés and notes. If a café has a note in both places, the one on the device is kept. The file is not encrypted.
+- The installed app asks the browser not to clear its data when storage runs low. The browser may decline.
+- After you select Near me, the button reads **Update** instead of repeating the title.
+- Café names now use the correct heading level for screen readers. An accessibility audit found this one issue.
+
+The existing storage keys and formats are unchanged.
+
+**Owner review**
+
+- [ ] On an iPhone, save a café with a note, create a backup and save it to Files.
+- [ ] Restore that file in the Home Screen app and confirm that the note appears.
+
+**Checks and limits**
+
+Twenty-seven JavaScript tests, two export tests, the directory validator and the documentation checks passed. Chromium checks passed at 1360, 390 and 320 pixels and with an iPhone profile. They include moving a backup to a new profile and rejecting an unrelated file. The accessibility audit used axe-core and found no remaining issues in the app or handbook, in light or dark mode. WebKitGTK 2.52.6, which shares Safari’s engine, passed the main flow, offline use and restoring a backup.
+
+The iPhone share sheet was simulated. Saving to Files, choosing a file in the Home Screen app and the request to keep data still need a real device.
+
 ## Iteration 17: The redesign and the national directory together
 
 **December 26, 2026 · Draft for review**

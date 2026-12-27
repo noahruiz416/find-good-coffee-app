@@ -114,7 +114,8 @@ article:has(.details:active) { background: var(--fill); box-shadow: -16px 0 var(
 .details:active { opacity: 1; }
 article > div { flex: 1; min-width: 0; }
 article p { font-size: 15px; }
-.details { font-size: 26px; text-align: left; }
+article h2, .empty h2 { font-size: 26px; }
+.details { font-size: inherit; text-align: left; }
 article .muted { margin-bottom: 6px; }
 .details::after { content: ""; position: absolute; inset: 0; }
 article .bookmark { z-index: 1; margin: -8px -11px 0 0; }
@@ -123,12 +124,12 @@ article .bookmark { z-index: 1; margin: -8px -11px 0 0; }
 .visited { margin-top: 4px; color: var(--good); }
 .note { white-space: pre-line; overflow-wrap: anywhere; }
 .empty { display: grid; justify-items: start; gap: 8px; padding: 32px 0; color: var(--muted); }
-.empty h3 { color: var(--ink); font: var(--sign); font-size: 26px; }
+.empty h2 { color: var(--ink); }
 #more { width: 100%; margin-top: 20px; }
 #nearby { display: grid; justify-items: start; gap: 8px; margin-top: 20px; }
 #nearby p, #match-note { color: var(--muted); font-size: 13px; }
 #match-note { margin-top: 12px; }
-footer { display: flex; gap: 28px; margin-top: 12px; }
+footer { display: flex; flex-wrap: wrap; gap: 0 28px; margin-top: 12px; }
 .toast {
   position: fixed; z-index: 5; bottom: calc(24px + env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%);
   width: max-content; max-width: 90%; padding: 12px 20px; border-radius: 8px;

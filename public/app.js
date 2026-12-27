@@ -2,7 +2,7 @@ import { localAsset } from "./assets.js";
 import { icon } from "./icons.js";
 import { createMap } from "./map.js";
 import { cityForArea, covers, inBayArea, inCalifornia } from "./geography.js";
-import { preferences } from "./preferences.js";
+import { createBackup, preferences, restoreBackup } from "./preferences.js";
 import { allTags, branchLabel, checkDirectory, isSignal, reviewReason, sources } from "./directory.js";
 import { collectListings, normalize, radiusMiles, searchCafes, searchOpenStreetMap } from "./discovery.js";
 
@@ -315,7 +315,12 @@ function clearFilters() {
 
 function setLocating(active) {
   byId("near-me").disabled = active;
-  byId("near-me-label").textContent = active ? "Locating…" : "Near me";
+  labelNearMe();
+}
+
+// Once the title says Near me, the button only refreshes the location.
+function labelNearMe() {
+  byId("near-me-label").textContent = byId("near-me").disabled ? "Locating…" : city === "nearby" ? "Update" : "Near me";
 }
 
 function cancelLocationRequest() {
@@ -394,7 +399,7 @@ function card(cafe) {
   const opening = cafe.osm ? "Listed on OpenStreetMap. This entry has not been checked." : cafe.description.match(/^.*?[.!?](?=\s|$)/)?.[0] ?? cafe.description;
   return `<article data-id="${cafe.id}">
     <div>
-      <h3><button class="details" aria-label="${html(branchLabel(cafe))}" aria-haspopup="dialog">${html(cafe.name)}</button></h3>
+      <h2><button class="details" aria-label="${html(branchLabel(cafe))}" aria-haspopup="dialog">${html(cafe.name)}</button></h2>
       <p class="muted">${html(place.filter(Boolean).join(", "))}</p>
       <p>${html(opening)}</p>
       ${reason ? `<p class="reason">${reason}</p>` : ""}
@@ -406,7 +411,7 @@ function card(cafe) {
 }
 
 function emptyState(savedCount) {
-  const empty = (glyph, title, content) => `<div class="empty">${icon(glyph)}<h3>${title}</h3>${content}</div>`;
+  const empty = (glyph, title, content) => `<div class="empty">${icon(glyph)}<h2>${title}</h2>${content}</div>`;
   if (savedOnly && !savedCount) return empty("bookmark", "No saved cafés", "<p>Select the bookmark next to a café you want to visit.</p>");
   if (city === "nearby" && !savedOnly && !search.value && !filters.size && !signalsOnly) {
     return empty("locate", `No cafés within ${radiusMiles} miles`, '<button class="button" id="nearest">Show the nearest</button>');
@@ -426,6 +431,7 @@ function render(count = pageSize) {
   byId("city-label").textContent = nearby || !city ? cityLabel(city) : city;
   byId("result-count").textContent = countCafes(matches.length) +
     (nearby ? ` within ${radiusMiles} miles` : "");
+  labelNearMe();
   byId("nearby").hidden = !nearby;
   byId("nearby-status").textContent = onlineStatus || "Finds more cafés by sharing your approximate location.";
   byId("saved-views").hidden = !savedOnly || !savedCafes.length;
@@ -464,11 +470,63 @@ function navigate() {
   savedView = "";
   city = savedOnly ? "" : exploreCity;
   byId("city-button").hidden = byId("near-me").hidden = savedOnly;
-  byId("saved-title").hidden = !savedOnly;
+  byId("saved-title").hidden = byId("backup-button").hidden = !savedOnly;
   byId("nav-explore").setAttribute("aria-current", savedOnly ? "false" : "page");
   byId("nav-saved").setAttribute("aria-current", savedOnly ? "page" : "false");
   clearFilters();
   window.scrollTo(0, 0);
+}
+
+async function downloadBackup() {
+  const file = new File([createBackup({ saved, journal, community, tastes })], `good-grounds-${today()}.json`, { type: "application/json" });
+  // Home Screen apps on iOS cannot reliably download a file, but can share one to Files.
+  if (isIOS && navigator.canShare?.({ files: [file] })) {
+    try {
+      await navigator.share({ files: [file] });
+      return;
+    } catch (error) {
+      if (error.name === "AbortError") return;
+    }
+  }
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(file);
+  link.download = file.name;
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href), 60000);
+}
+
+async function restoreFrom(file) {
+  let restored;
+  try {
+    restored = restoreBackup(await file.text(), { saved, journal, community, tastes });
+  } catch {
+    notify("This file is not a Good Grounds backup.");
+    return;
+  }
+  const added = restored.saved.size - saved.size;
+  ({ saved, journal, community, tastes } = restored);
+  const stored = settings.saveJournal(journal) && settings.saveBookmarks(saved, community) && settings.saveTastes(tastes);
+  panel.close();
+  render();
+  if (stored) notify(added ? `Backup restored. ${countCafes(added)} added.` : "Backup restored. No new cafés were added.");
+}
+
+function openBackup() {
+  openPanel("Back up or restore", `
+    <p>A backup file holds your saved cafés, visits, notes and tastes. Use it to move them to another device, browser or web address. Anyone with the file can read your notes.</p>
+    <p>Restoring adds to what is already here. If a café has a note in both places, the one on this device is kept.</p>
+    <div class="actions">
+      <button class="button primary" id="download-backup">Back up</button>
+      <button class="button" id="choose-backup">Restore</button>
+    </div>
+    <input id="backup-file" type="file" accept=".json,application/json" aria-label="Backup file" hidden>`);
+  const field = byId("backup-file");
+  byId("download-backup").onclick = downloadBackup;
+  byId("choose-backup").onclick = () => field.click();
+  field.onchange = async () => {
+    if (field.files[0]) await restoreFrom(field.files[0]);
+    field.value = "";
+  };
 }
 
 function setupInstall() {
@@ -476,6 +534,8 @@ function setupInstall() {
   const installed = matchMedia("(display-mode: standalone)").matches || navigator.standalone;
   // Installation needs HTTPS. The portable file and LAN preview cannot offer it.
   button.hidden = !isIOS || installed || !window.isSecureContext || location.protocol === "file:";
+  // Ask the browser not to clear bookmarks and notes when storage runs low.
+  if (installed) navigator.storage?.persist?.().catch(() => {});
   window.addEventListener("beforeinstallprompt", event => {
     event.preventDefault();
     installPrompt = event;
@@ -496,7 +556,7 @@ function setupInstall() {
         <li>Tap <strong>Add to Home Screen</strong>, then <strong>Add</strong>.</li>
         <li>Open the app once while online to download the maps.</li>
       </ol>
-      <p class="muted">Do this before saving cafés. The app keeps its own list, separate from Safari.</p>`);
+      <p class="muted">Do this before saving cafés. The app keeps its own list, separate from Safari. If you have already saved cafés here, open <strong>Saved</strong>, choose <strong>Back up or restore</strong>, then restore the file in the app.</p>`);
   };
 }
 
@@ -509,8 +569,9 @@ function start() {
   byId("guide-button").onclick = () => openPanel("About", `
     <p>Good Grounds covers ${cafes.length} cafés, most of them in California. The selection is based on how each one sources, roasts and brews its coffee, and star ratings are not considered.</p>
     <p>Hours change, so please check the café’s website before a visit. Each entry shows the date its details were last checked.</p>
-    <p>Your saved cafés and notes stay on this device, and clearing this site’s data deletes them. The guide and its maps work offline once they have downloaded.</p>
+    <p>Your saved cafés and notes stay on this device, and clearing this site’s data deletes them. You can make a backup from Saved. The guide and its maps work offline once they have downloaded.</p>
     ${byId("guide-assets") ? "" : '<p><a href="./docs/index.html">Read the handbook</a></p>'}`);
+  byId("backup-button").onclick = openBackup;
   byId("city-button").onclick = chooseCity;
   byId("filter-button").onclick = () => chooseTags(false);
   byId("near-me").onclick = () => locate(true);

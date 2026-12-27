@@ -1,6 +1,51 @@
 import { allTags } from "./directory.js";
 import { mapListing, readJournal } from "./discovery.js";
 
+const savedIds = items => new Set(items.filter(id => typeof id === "string"));
+const knownTastes = items => new Set(items.filter(tag => allTags.includes(tag)));
+const listings = (items, saved) => items.map(mapListing).filter(cafe => cafe && saved.has(cafe.id));
+
+// The storage form of each setting. A backup file holds the same data.
+const encode = {
+  saved: saved => [...saved],
+  journal: journal => Object.fromEntries(journal),
+  // Bookmarked community cafés are not in the directory, so their details are kept.
+  community: (community, saved) => community.filter(cafe => cafe.osm && saved.has(cafe.id)).map(cafe => cafe.osm),
+  tastes: tastes => [...tastes],
+};
+
+export function createBackup({ saved, journal, community, tastes }) {
+  return JSON.stringify({
+    app: "good-grounds",
+    version: 1,
+    saved: encode.saved(saved),
+    journal: encode.journal(journal),
+    community: encode.community(community, saved),
+    tastes: encode.tastes(tastes),
+  }, null, 2);
+}
+
+// Add a backup to the current data. Notes and tastes already on this device are kept.
+export function restoreBackup(text, current) {
+  const data = JSON.parse(text);
+  if (data?.app !== "good-grounds" || data.version !== 1) throw new TypeError("Unrecognized backup");
+  const lists = ["saved", "community", "tastes"];
+  if (!lists.every(key => Array.isArray(data[key]))) throw new TypeError("Incomplete backup");
+  const incoming = savedIds(data.saved);
+  const journal = readJournal(data.journal);
+  for (const [id, { visited, note }] of current.journal) {
+    const old = journal.get(id);
+    journal.set(id, { visited: visited || old?.visited || "", note: note || old?.note || "" });
+  }
+  const known = new Set(current.community.map(cafe => cafe.id));
+  return {
+    saved: new Set([...current.saved, ...incoming]),
+    journal,
+    community: [...current.community, ...listings(data.community, incoming).filter(cafe => !known.has(cafe.id))],
+    tastes: current.tastes.size ? current.tastes : knownTastes(data.tastes),
+  };
+}
+
 // Keep the original storage keys and formats. Each setting is read separately, so
 // a damaged one cannot prevent the others from loading or cause them to be overwritten.
 export function preferences(notify, storage = () => window.localStorage) {
@@ -40,22 +85,22 @@ export function preferences(notify, storage = () => window.localStorage) {
 
   return {
     load(cities, defaultCity) {
-      const saved = new Set(list("saved").filter(id => typeof id === "string"));
+      const saved = savedIds(list("saved"));
       return {
         saved,
         journal: read("journal", new Map(), value => readJournal(JSON.parse(value))),
         exploreCity: read("city", defaultCity, city => cities.includes(city) ? city : defaultCity),
-        community: list("community").map(mapListing).filter(cafe => cafe && saved.has(cafe.id)),
-        tastes: new Set(list("tastes").filter(tag => allTags.includes(tag))),
+        community: listings(list("community"), saved),
+        tastes: knownTastes(list("tastes")),
       };
     },
     saveCity: city => write("city", city),
-    saveTastes: tags => write("tastes", JSON.stringify([...tags])),
-    saveJournal: journal => write("journal", JSON.stringify(Object.fromEntries(journal))),
+    saveTastes: tags => write("tastes", JSON.stringify(encode.tastes(tags))),
+    saveJournal: journal => write("journal", JSON.stringify(encode.journal(journal))),
     saveBookmarks(saved, community) {
       // Keep IDs even when a directory update temporarily omits a café.
-      const snapshots = community.filter(cafe => saved.has(cafe.id)).map(cafe => cafe.osm);
-      return write("community", JSON.stringify(snapshots)) && write("saved", JSON.stringify([...saved]));
+      return write("community", JSON.stringify(encode.community(community, saved))) &&
+        write("saved", JSON.stringify(encode.saved(saved)));
     },
   };
 }
