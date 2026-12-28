@@ -1,5 +1,6 @@
 import { allTags } from "./directory.js";
-import { mapListing, readJournal } from "./discovery.js";
+import { mapListing } from "./discovery.js";
+import { mergeJournals, readJournal } from "./journal.js";
 
 const savedIds = items => new Set(items.filter(id => typeof id === "string"));
 const knownTastes = items => new Set(items.filter(tag => allTags.includes(tag)));
@@ -31,17 +32,6 @@ const decode = {
 // value it last read or wrote is a change that could not be stored, so apply that again.
 function mergeSets(mine, base, theirs) {
   return new Set([...theirs, ...mine].filter(id => base.has(id) ? theirs.has(id) && mine.has(id) : true));
-}
-
-function mergeJournals(mine, base, theirs) {
-  const merged = new Map(theirs);
-  const text = entry => entry && JSON.stringify([entry.visited, entry.note]);
-  for (const id of new Set([...mine.keys(), ...base.keys()])) {
-    if (text(mine.get(id)) === text(base.get(id))) continue;
-    if (mine.has(id)) merged.set(id, mine.get(id));
-    else merged.delete(id);
-  }
-  return merged;
 }
 
 const combine = { saved: mergeSets, journal: mergeJournals, tastes: mergeSets };

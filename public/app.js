@@ -1,3 +1,4 @@
+import { applyJournalEdit, today } from "./journal.js";
 import { localAsset } from "./assets.js";
 import { icon } from "./icons.js";
 import { createMap } from "./map.js";
@@ -114,11 +115,6 @@ function toggleSaved(id) {
 
 const shortDate = value => new Date(value).toLocaleDateString("en-US", { dateStyle: "medium", timeZone: "UTC" });
 
-function today() {
-  const now = new Date();
-  return new Date(now - now.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
-}
-
 function journalForm(cafe) {
   const { visited = "", note = "" } = journal.get(cafe.id) ?? {};
   return `<form class="journal rows" data-cafe="${cafe.id}">
@@ -181,12 +177,11 @@ function editJournal(event, cafe) {
   // Typing a date passes through incomplete values. Keep the last complete one.
   if (event.target === visited && (!visited.value || !visited.validity.valid)) return;
   visited.parentElement.hidden = !been.checked;
-  const date = visited.value && visited.validity.valid ? visited.value : journal.get(cafe.id)?.visited;
-  const entry = { visited: been.checked ? date || today() : "", note: note.value.trim() };
-  if (entry.visited || entry.note) {
-    journal.set(cafe.id, entry);
-    saved.add(cafe.id);
-  } else journal.delete(cafe.id);
+  applyJournalEdit(journal, saved, cafe.id, {
+    been: been.checked,
+    visited: visited.validity.valid ? visited.value : "",
+    note: note.value,
+  });
   showBookmark(cafe.id);
   if (settings.saveJournal(journal)) settings.saveBookmarks(saved, community);
 }

@@ -1,14 +1,24 @@
 # Good Grounds release notes
 
+## Iteration 25 (draft, 2026-12-28)
+
+The rules for editing visits and notes now live in [journal.js](../public/journal.js). The storage keys and backup format are unchanged. To review the change, record a visit, clear it and confirm the café remains bookmarked.
+
+All 33 Node tests and both export tests passed. Chromium checks covered offline navigation, notes in two windows, backups and an emulated iPhone. A physical iPhone was not tested.
+
+## Iteration 24 (draft, 2026-12-28)
+
+The contributor guide and security policy now live in `.github/`. Release notes live in `docs/`. To review the move, open each link from the README and check the handbook instructions for a café edit. Local links and the offline inventory passed inspection. Browser behavior was not tested.
+
 ## Iteration 23 (draft, 2026-12-28)
 
-The [coding map](agents/README.md) links to source files, the handoff and the writing guide. To review it, follow the map from AGENTS.md and open the links for a café edit. Local links and the documentation check were verified. Browser tests were omitted because application files did not change.
+The [coding map](../agents/README.md) links to source files, the handoff and the writing guide. To review it, follow the map from AGENTS.md and open the links for a café edit. Local links and the documentation check were verified. Browser tests were omitted because application files did not change.
 
 ## Iteration 22: Keeping personal files out of Git
 
 **December 28, 2026 · Draft for review**
 
-The [contributor guide](CONTRIBUTING.md#what-belongs-in-git) explains which files belong in the offline guide. The optional commit hook and the publishing workflow check the Git index. CI also scans the fetched history for credentials. A scan cannot verify distribution rights or identify every private note.
+The [contributor guide](../.github/CONTRIBUTING.md#what-belongs-in-git) explains which files belong in the offline guide. The optional commit hook and the publishing workflow check the Git index. CI also scans the fetched history for credentials. A scan cannot verify distribution rights or identify every private note.
 
 The path tests, workflow lint, directory check, 32 Node tests, 2 Python tests and both documentation commands passed. No browser or iPhone test was run. To review the exclusions, run `sh .github/test-files.sh`. It checks a fictional backup and a draft directory in a temporary Git index.
 
@@ -16,7 +26,7 @@ The path tests, workflow lint, directory check, 32 Node tests, 2 Python tests an
 
 **December 28, 2026 · Draft for review**
 
-The [contributor guide](CONTRIBUTING.md) explains how to check a correction without changing saved café IDs. The [security policy](SECURITY.md) covers private reports. The pull request form asks for sources and dates. Git now ignores local `.env` files and common key and certificate files. The publishing workflow no longer saves checkout credentials.
+The [contributor guide](../.github/CONTRIBUTING.md) explains how to check a correction without changing saved café IDs. The [security policy](../.github/SECURITY.md) covers private reports. The pull request form asks for sources and dates. Git now ignores local `.env` files and common key and certificate files. The publishing workflow no longer saves checkout credentials.
 
 The directory check, 32 Node tests, 2 Python tests and both documentation commands passed. Browser and iPhone tests were not run. No café entries changed.
 
@@ -36,7 +46,7 @@ Saved cafés and notes exist only in the browser, so this iteration looked for w
 - Removing the bookmark of a community café also deletes its details, which leaves its visit and note stored but out of view. The app now asks first if the café has a visit or a note.
 - The README and the Home Screen instructions now mention that Safari deletes a site’s saved data after seven days of Safari use without interaction with the site. According to WebKit, Home Screen apps are exempt.
 
-The existing storage keys, storage formats and backup format are unchanged. No café entries were edited. The README, HANDOFF.md and this entry were also reworded in places to follow the owner’s writing guide, without changing any facts. The guide is now in [WRITING_STYLE.md](agents/WRITING_STYLE.md). `AGENTS.md` requires it for future work, and the writing style skill keeps only the rules for this project.
+The existing storage keys, storage formats and backup format are unchanged. No café entries were edited. The README, HANDOFF.md and this entry were also reworded in places to follow the owner’s writing guide, without changing any facts. The guide is now in [WRITING_STYLE.md](../agents/WRITING_STYLE.md). `AGENTS.md` requires it for future work, and the writing style skill keeps only the rules for this project.
 
 **Owner review**
 
@@ -86,7 +96,7 @@ The iPhone share sheet was simulated. Saving to Files, choosing a file in the Ho
 
 Different AI tools can now continue each other's work in this repository. The app is unchanged.
 
-- [HANDOFF.md](agents/HANDOFF.md) records the current state, the work in progress, what comes next and what an agent should know before making changes.
+- [HANDOFF.md](../agents/HANDOFF.md) records the current state, the work in progress, what comes next and what an agent should know before making changes.
 - `AGENTS.md` now explains how to check for overlapping work before starting and what to write down before finishing. The owner's other active projects use the same steps.
 - A small setting makes Gemini CLI read `AGENTS.md`, which it does not do by default.
 
@@ -129,7 +139,7 @@ Safari, a physical iPhone and the publishing workflow remain unchecked for this 
 
 I revised the writing throughout the repository to be more formal and consistent. This covers the README, release notes, café notes, app text and code comments.
 
-- A [writing style skill](.claude/skills/writing-style/SKILL.md) records the rules, and `AGENTS.md` now requires it for future work.
+- A [writing style skill](../.claude/skills/writing-style/SKILL.md) records the rules, and `AGENTS.md` now requires it for future work.
 - The README explains finding a café in short sections instead of one long list.
 - Of the 108 café recommendations, 69 previously began with “Ask”. That number is now 25. Several descriptions were also reworded, without adding new claims about any café.
 - In the app, “Been there” is now “Visited”, and messages use complete sentences.
@@ -239,7 +249,7 @@ The café directory, maps and existing bookmarks are unchanged.
 
 **Owner review**
 
-- [ ] Choose a host. For GitHub Pages, follow [Use on a phone](README.md#use-on-a-phone). The published site is public.
+- [ ] Choose a host. For GitHub Pages, follow [Use on a phone](../README.md#use-on-a-phone). The published site is public.
 - [ ] On an iPhone, open the HTTPS address in Safari, follow the tip and launch the app from the Home Screen. Check the tab bar and the top of the page.
 - [ ] In the installed app, mark a café visited, add a note, close the app fully and reopen it.
 - [ ] After one complete online load, switch on airplane mode and open a city map.
@@ -291,9 +301,9 @@ Each link opens a business source. For roasters that publish one location list, 
 
 **December 14, 2026 · Draft for review**
 
-- The project’s engineering rules are now recorded in [AGENTS.md](AGENTS.md). The [architecture chapter](public/docs/architecture.html) shows how they apply to maps, recommendations and browser settings.
+- The project’s engineering rules are now recorded in [AGENTS.md](../AGENTS.md). The [architecture chapter](../public/docs/architecture.html) shows how they apply to maps, recommendations and browser settings.
 - Map coverage and projection are now separate from drawing. Browser preferences are read separately, so corrupt community data no longer hides unrelated taste settings. Existing keys and bookmark IDs stay the same. Portable exports now pick up new app modules automatically.
-- A [Codex docs gardener](.codex/agents/docs-gardener.toml) was added for editorial review. A local pre-commit hook refreshes coverage and the offline inventory from staged files and asks for review when they change. Enable it per checkout as described in the [README](README.md#design-and-documentation). GitHub Actions checks pushes and pull requests without editing the branch.
+- A [Codex docs gardener](../.codex/agents/docs-gardener.toml) was added for editorial review. A local pre-commit hook refreshes coverage and the offline inventory from staged files and asks for review when they change. Enable it per checkout as described in the [README](../README.md#design-and-documentation). GitHub Actions checks pushes and pull requests without editing the branch.
 
 **Checks.** All 21 Node tests and two Python export tests passed. Chromium passed offline checks at 320, 390 and 1360 pixels. The exported HTML retained a bookmark after reload using an offline browser test route. Browser policy blocked direct file navigation. A temporary repository test confirmed the gardener detected stale counts and broken links, regenerated output and preserved unstaged edits.
 
@@ -415,7 +425,7 @@ Choose **California** for a statewide list or type a city into the location pick
 
 **Checks and limits**
 
-All 88 records passed the directory validator. The 50 additions cite 93 distinct source pages. All 121 distinct website and citation URLs loaded during review. Names and street addresses were checked against business sources and pins matched to [OpenStreetMap data via OpenFreeMap](README.md#review-café-data). Seasonal offerings, event schedules and current opening status can change. This is a selection of cafés, with gaps in rural communities and suburbs.
+All 88 records passed the directory validator. The 50 additions cite 93 distinct source pages. All 121 distinct website and citation URLs loaded during review. Names and street addresses were checked against business sources and pins matched to [OpenStreetMap data via OpenFreeMap](../README.md#review-café-data). Seasonal offerings, event schedules and current opening status can change. This is a selection of cafés, with gaps in rural communities and suburbs.
 
 Fourteen JavaScript tests and two export tests passed. Browser checks covered offline maps, statewide paging, city search, saves and the portable HTML contents at three screen widths. The cloud browser restricts direct navigation to local files. Device-specific download behavior remains unverified.
 
@@ -423,7 +433,7 @@ Fourteen JavaScript tests and two export tests passed. Browser checks covered of
 
 **December 13, 2026 · Draft for review**
 
-The [portable export](README.md#open-a-single-file) packages the full guide as one HTML file. It uses the same café records, maps and app code as the served version. Basic viewers that disable JavaScript can show the directory by city. All 38 records and bookmark IDs are unchanged.
+The [portable export](../README.md#open-a-single-file) packages the full guide as one HTML file. It uses the same café records, maps and app code as the served version. Basic viewers that disable JavaScript can show the directory by city. All 38 records and bookmark IDs are unchanged.
 
 The separate review PDF includes the Sacramento and Bay Area screenshots, the 20 cafés from iteration 4, 39 source links and 20 map pins. The workbook remains available for recording decisions. Chromatic’s suite and Voyager’s by-the-cup menu still need confirmation.
 
@@ -475,7 +485,7 @@ The guide grew from 18 to 38 cafés, with eight additions in Sacramento and 12 i
 
 **Checks and limits**
 
-All 38 records passed validation and all 13 automated tests passed. The 20 additions have 39 cited pages. All 50 distinct URLs across their websites and citations returned HTTP 200. I checked addresses against business pages, using [Visit San Jose](https://www.sanjose.org/listings/academic-coffee) for Academic and Milka’s website metadata for its street number. I matched pins to [OpenStreetMap points via OpenFreeMap](README.md#review-café-data). I did not visit the cafés or confirm daily availability.
+All 38 records passed validation and all 13 automated tests passed. The 20 additions have 39 cited pages. All 50 distinct URLs across their websites and citations returned HTTP 200. I checked addresses against business pages, using [Visit San Jose](https://www.sanjose.org/listings/academic-coffee) for Academic and Milka’s website metadata for its street number. I matched pins to [OpenStreetMap points via OpenFreeMap](../README.md#review-café-data). I did not visit the cafés or confirm daily availability.
 
 Desktop and mobile browser checks covered offline maps for all 12 cities, source links, regional paging, search, saved cafés and simulated nearby locations. The public Overpass endpoint denied requests from this environment. Online search and retry behavior were tested with simulated responses. The new directory and maps work independently of that service.
 
@@ -491,7 +501,7 @@ Eleven of the 18 guide entries have at least one recorded specialty signal. Gree
 
 **Community discovery**
 
-A separate online search, which runs only on request, uses a rounded location. OpenStreetMap results are labeled as community listings and can be saved for offline use. The app highlights explicit coffee practices and identifies listings whose specialty details are unknown. Outside the three bundled city maps, results use a list and directions. The [candidate review command](README.md#collect-candidates-for-editorial-review) also works from a local export. No new businesses were added to the curated directory.
+A separate online search, which runs only on request, uses a rounded location. OpenStreetMap results are labeled as community listings and can be saved for offline use. The app highlights explicit coffee practices and identifies listings whose specialty details are unknown. Outside the three bundled city maps, results use a list and directions. The [candidate review command](../README.md#collect-candidates-for-editorial-review) also works from a local export. No new businesses were added to the curated directory.
 
 **Owner review**
 
@@ -511,10 +521,10 @@ All 18 cafés and their IDs are unchanged. Portland has eight listings, San Fran
 
 **What changed**
 
-- The browser and [directory checker](tools/check-data.mjs) now use the same checks for duplicate IDs and addresses, required fields, tags, dates, links, and map coverage. An invalid listing no longer prevents the rest of the directory from loading. If two entries conflict, the first valid one is shown.
+- The browser and [directory checker](../tools/check-data.mjs) now use the same checks for duplicate IDs and addresses, required fields, tags, dates, links, and map coverage. An invalid listing no longer prevents the rest of the directory from loading. If two entries conflict, the first valid one is shown.
 - A missing listing keeps its bookmark. The bookmark reappears when the same ID returns.
 - Records dated in the future or at least 90 days old get a review reminder. The 90-day interval is a suggested starting point.
-- [Compare a proposed update](README.md#review-café-data) before replacing the current directory. The comparison reports added cafés, changed fields, and removed IDs.
+- [Compare a proposed update](../README.md#review-café-data) before replacing the current directory. The comparison reports added cafés, changed fields, and removed IDs.
 
 **Owner review**
 
