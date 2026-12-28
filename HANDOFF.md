@@ -2,13 +2,13 @@
 
 The current state of this repository, for the next person or agent. [AGENTS.md](AGENTS.md) explains when to read and update it.
 
-**Updated:** 2026-12-27
+**Updated:** 2026-12-28
 
 ## State
 
 The guide covers 194 cafés in 82 cities. [RELEASE_NOTES.md](RELEASE_NOTES.md) records what changed in each iteration, what was tested and what the owner still needs to review. Every entry is a draft until the owner approves it.
 
-Iterations 18 to 20 are on `claude/sharp-maxwell-ig09au` and are not merged into `main`. That branch contains everything in `claude/youthful-allen-b9fidb` (pull request 5) and `claude/youthful-ramanujan-gfixta`, so merging it covers all three.
+Iterations 18 through 20 are on `main`. Drafts 21 and 22 cover contributor instructions and file checks on `codex/open-source-readiness`. See the release notes for tests and limitations.
 
 ## In progress
 
@@ -18,7 +18,7 @@ Iterations 18 to 20 are on `claude/sharp-maxwell-ig09au` and are not merged into
 
 ## Next
 
-1. The owner reviews and merges `claude/sharp-maxwell-ig09au`.
+1. Review the rights to the code, directory, maps and font before publication. Confirm a private reporting channel.
 2. The owner turns on GitHub Pages and runs the **Publish guide** workflow, or uploads `public/` to another HTTPS host.
 3. Test the published guide on an iPhone, including installation, Near me, offline use, and saving and restoring a backup file.
 4. Recheck the café entries against their sources. Every entry was last checked between December 12 and 14, 2026, and the app marks them **Due for review** from March 12, 2027.

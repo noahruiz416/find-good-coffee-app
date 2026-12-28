@@ -1,5 +1,23 @@
 # Good Grounds release notes
 
+## Iteration 22: Keeping personal files out of Git
+
+**December 28, 2026 · Draft for review**
+
+The [contributor guide](CONTRIBUTING.md#what-belongs-in-git) explains which files belong in the offline guide. The optional commit hook and the publishing workflow check the Git index. CI also scans the fetched history for credentials. A scan cannot verify distribution rights or identify every private note.
+
+The path tests, workflow lint, directory check, 32 Node tests, 2 Python tests and both documentation commands passed. No browser or iPhone test was run. To review the exclusions, run `sh .github/test-files.sh`. It checks a fictional backup and a draft directory in a temporary Git index.
+
+## Iteration 21: Reviewing contributions to the guide
+
+**December 28, 2026 · Draft for review**
+
+The [contributor guide](CONTRIBUTING.md) explains how to check a correction without changing saved café IDs. The [security policy](SECURITY.md) covers private reports. The pull request form asks for sources and dates. Git now ignores local `.env` files and common key and certificate files. The publishing workflow no longer saves checkout credentials.
+
+The directory check, 32 Node tests, 2 Python tests and both documentation commands passed. Browser and iPhone tests were not run. No café entries changed.
+
+Before publishing, review the source notices, confirm how to receive private reports and test the instructions from a clean checkout. The project license remains undecided.
+
 ## Iteration 20: Protecting saved cafés and notes
 
 **December 27, 2026 · Draft for review**

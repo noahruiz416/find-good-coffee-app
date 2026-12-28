@@ -20,6 +20,9 @@ jobs:
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: sh .github/check-files.sh
       - run: node --test
       - run: node tools/check-data.mjs
       - run: python3 app.py --prepare-static

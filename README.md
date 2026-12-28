@@ -164,3 +164,10 @@ uv run --no-project --with playwright python tests/browser_smoke.py
 ```
 
 Pass a different localhost or HTTPS URL as the last argument if needed. The tests first open the handbook directly and confirm that it leads into the app offline. They then use fresh browser profiles at three screen widths to check the handbook examples, map loading, service worker caching, city selection, keyboard controls, search, filters, bookmarks, notes and simulated location requests offline. Separate checks move a backup to a new profile, reject one that does not fit, save from two windows at once, look for the warnings about full notes and community cafés, and open the app with an iPhone profile.
+
+
+## Contributing and reuse
+
+The [contributor guide](CONTRIBUTING.md) covers local checks, test data and the review of third-party material. See the [security policy](SECURITY.md) to report a vulnerability privately.
+
+Licensing is pending a rights review. This repository does not yet grant an open-source license. Existing third-party terms still apply.
