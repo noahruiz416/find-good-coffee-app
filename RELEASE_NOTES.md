@@ -1,5 +1,9 @@
 # Good Grounds release notes
 
+## Iteration 23 (draft, 2026-12-28)
+
+The [coding map](agents/README.md) links to source files, the handoff and the writing guide. To review it, follow the map from AGENTS.md and open the links for a café edit. Local links and the documentation check were verified. Browser tests were omitted because application files did not change.
+
 ## Iteration 22: Keeping personal files out of Git
 
 **December 28, 2026 · Draft for review**
@@ -32,7 +36,7 @@ Saved cafés and notes exist only in the browser, so this iteration looked for w
 - Removing the bookmark of a community café also deletes its details, which leaves its visit and note stored but out of view. The app now asks first if the café has a visit or a note.
 - The README and the Home Screen instructions now mention that Safari deletes a site’s saved data after seven days of Safari use without interaction with the site. According to WebKit, Home Screen apps are exempt.
 
-The existing storage keys, storage formats and backup format are unchanged. No café entries were edited. The README, HANDOFF.md and this entry were also reworded in places to follow the owner’s writing guide, without changing any facts. The guide is now in [WRITING_STYLE.md](WRITING_STYLE.md). `AGENTS.md` requires it for future work, and the writing style skill keeps only the rules for this project.
+The existing storage keys, storage formats and backup format are unchanged. No café entries were edited. The README, HANDOFF.md and this entry were also reworded in places to follow the owner’s writing guide, without changing any facts. The guide is now in [WRITING_STYLE.md](agents/WRITING_STYLE.md). `AGENTS.md` requires it for future work, and the writing style skill keeps only the rules for this project.
 
 **Owner review**
 
@@ -82,7 +86,7 @@ The iPhone share sheet was simulated. Saving to Files, choosing a file in the Ho
 
 Different AI tools can now continue each other's work in this repository. The app is unchanged.
 
-- [HANDOFF.md](HANDOFF.md) records the current state, the work in progress, what comes next and what an agent should know before making changes.
+- [HANDOFF.md](agents/HANDOFF.md) records the current state, the work in progress, what comes next and what an agent should know before making changes.
 - `AGENTS.md` now explains how to check for overlapping work before starting and what to write down before finishing. The owner's other active projects use the same steps.
 - A small setting makes Gemini CLI read `AGENTS.md`, which it does not do by default.
 
