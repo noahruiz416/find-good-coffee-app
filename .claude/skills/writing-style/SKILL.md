@@ -5,7 +5,7 @@ description: House writing style for Good Grounds. Use when writing or editing t
 
 # Writing style
 
-Follow [WRITING_STYLE.md](../../../WRITING_STYLE.md) in the root of the repository. It describes the owner's voice and applies to everything written here. The rules below are only for this project.
+Follow [agents/WRITING_STYLE.md](../../../agents/WRITING_STYLE.md). It describes the owner's voice and applies to everything written here. The rules below are only for this project.
 
 - Keep technical terms, commands, button labels and quoted text exactly as they appear.
 - In café notes, vary the recommendation instead of beginning each one with "Ask". Consecutive entries should not share the same opening.

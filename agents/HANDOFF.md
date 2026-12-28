@@ -1,12 +1,12 @@
 # Handoff
 
-The current state of this repository, for the next person or agent. [AGENTS.md](AGENTS.md) explains when to read and update it.
+The current state of this repository, for the next person or agent. [AGENTS.md](../AGENTS.md) explains when to read and update it.
 
 **Updated:** 2026-12-28
 
 ## State
 
-The guide covers 194 cafés in 82 cities. [RELEASE_NOTES.md](RELEASE_NOTES.md) records what changed in each iteration, what was tested and what the owner still needs to review. Every entry is a draft until the owner approves it.
+The guide covers 194 cafés in 82 cities. [RELEASE_NOTES.md](../RELEASE_NOTES.md) records what changed in each iteration, what was tested and what the owner still needs to review. Every entry is a draft until the owner approves it.
 
 Iterations 18 through 20 are on `main`. Drafts 21 and 22 cover contributor instructions and file checks on `codex/open-source-readiness`. See the release notes for tests and limitations.
 
