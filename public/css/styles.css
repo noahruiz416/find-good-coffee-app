@@ -1,7 +1,7 @@
 /* Barlow comes from California's highway signs and license plates. Most of the guide does too. */
 @font-face {
   font-family: "Barlow Condensed";
-  src: url("./fonts/barlow-condensed-600.woff2") format("woff2");
+  src: url("../fonts/barlow-condensed-600.woff2") format("woff2");
   font-weight: 600;
   font-display: swap;
 }

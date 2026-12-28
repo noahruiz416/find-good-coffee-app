@@ -38,23 +38,23 @@ def export_guide():
     # Data URLs have no parent directory. Give the modules a common namespace
     # so the browser can resolve their imports without a web server.
     imports = {}
-    for path in sorted(PUBLIC.glob("*.js")):
-        if path.name in {"sw.js", "register-sw.js", "precache.js"}:
+    for path in sorted((PUBLIC / "js").glob("*.js")):
+        if path.name == "register-sw.js":
             continue
         source = path.read_text(encoding="utf-8")
         source = source.replace('from "./', 'from "guide/')
         imports[f"guide/{path.name}"] = data_url("text/javascript", source.encode())
 
-    resources = [PUBLIC / "data/cafes.json", PUBLIC / "map.css", *sorted((PUBLIC / "maps").glob("*.*"))]
+    resources = [PUBLIC / "data/cafes.json", PUBLIC / "css/map.css", *sorted((PUBLIC / "maps").glob("*.*"))]
     assets = {"./" + path.relative_to(PUBLIC).as_posix(): asset(path) for path in resources}
     page = (PUBLIC / "index.html").read_text(encoding="utf-8")
     # The local copy is already offline. Omit installation tags.
-    omit = ('rel="manifest"', 'rel="preload"', 'src="./register-sw.js"')
+    omit = ('rel="manifest"', 'rel="preload"', 'src="./js/register-sw.js"')
     page = "\n".join(line for line in page.splitlines() if not any(tag in line for tag in omit))
-    styles = (PUBLIC / "styles.css").read_text(encoding="utf-8")
-    font = "./fonts/barlow-condensed-600.woff2"
-    styles = styles.replace(font, asset(PUBLIC / font))
-    page = page.replace('<link rel="stylesheet" href="./styles.css">', f"<style>{styles}</style>")
+    styles = (PUBLIC / "css/styles.css").read_text(encoding="utf-8")
+    font = "fonts/barlow-condensed-600.woff2"
+    styles = styles.replace(f"../{font}", asset(PUBLIC / font))
+    page = page.replace('<link rel="stylesheet" href="./css/styles.css">', f"<style>{styles}</style>")
     for path in (PUBLIC / "icons").iterdir():
         page = page.replace(f"./icons/{path.name}", asset(path))
     license_text = (PUBLIC / "fonts/Barlow-LICENSE.txt").read_text(encoding="utf-8")
@@ -62,7 +62,7 @@ def export_guide():
   <script type="importmap">{json.dumps({"imports": imports})}</script>
   <script type="module">import "guide/app.js";</script>
   <template id="font-license">{html.escape(license_text)}</template>"""
-    page = page.replace('<script type="module" src="./app.js"></script>', scripts)
+    page = page.replace('<script type="module" src="./js/app.js"></script>', scripts)
     start = page.index("<noscript>")
     return page[:start] + reading_copy() + page[page.index("</noscript>") + len("</noscript>"):]
 

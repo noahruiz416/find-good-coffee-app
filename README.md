@@ -140,16 +140,22 @@ After reviewing the changes, update `public/data/cafes.json`, run the checks aga
 
 ## Design and documentation
 
-Read the [engineering rules](AGENTS.md), the [writing style guide](agents/WRITING_STYLE.md), the [project rules for writing](.claude/skills/writing-style/SKILL.md) and the [architecture chapter](public/docs/architecture.html) before making changes.
+Read the [engineering rules](AGENTS.md) and the [architecture chapter](public/docs/architecture.html) before making changes. The repository is organized as follows:
 
-The [docs gardener](.codex/agents/docs-gardener.toml) is a set of instructions for an AI agent that reviews changed behavior, examples and release notes. A separate script derives the marked coverage text in the README and handbook from validated listings, checks local links and refreshes the offline inventory. It requires Node.js 22.12 or newer and Python 3.11 or newer.
+- `app.py` starts the guide locally and refreshes the offline inventory.
+- `public/` is the website, and everything in it is published. `js/` and `css/` hold the interface, `data/` and `maps/` hold the directory and the street maps, and `docs/` holds the handbook. `sw.js` and `precache.js` stay at the top so that offline use covers the whole site.
+- `tools/` checks, collects and exports data.
+- `tests/` holds the Node, Python and browser tests.
+- `docs/` holds the release notes.
+
+A script derives the marked coverage text in the README and handbook from validated listings, checks local links and refreshes the offline inventory. It requires Node.js 22.12 or newer and Python 3.11 or newer.
 
 ```sh
 node tools/garden.mjs --write
 node tools/garden.mjs --check
 ```
 
-If you have no existing hook manager, enable the [pre-commit hook](.githooks/pre-commit) in a new checkout with `git config --local core.hooksPath .githooks`. Review and stage any refreshed files before retrying a commit. The hook works from a temporary copy of the staged files and leaves unstaged edits untouched. GitHub Actions runs read-only checks on pushes and pull requests. Neither the hook nor GitHub Actions runs an AI model or approves release notes.
+If you have no existing hook manager, enable the [pre-commit hook](.github/hooks/pre-commit) in a new checkout with `git config --local core.hooksPath .github/hooks`. Review and stage any refreshed files before retrying a commit. The hook works from a temporary copy of the staged files and leaves unstaged edits untouched. GitHub Actions runs read-only checks on pushes and pull requests. Neither the hook nor GitHub Actions approves release notes.
 
 ## Verify locally
 
@@ -164,7 +170,6 @@ uv run --no-project --with playwright python tests/browser_smoke.py
 ```
 
 Pass a different localhost or HTTPS URL as the last argument if needed. The tests first open the handbook directly and confirm that it leads into the app offline. They then use fresh browser profiles at three screen widths to check the handbook examples, map loading, service worker caching, city selection, keyboard controls, search, filters, bookmarks, notes and simulated location requests offline. Separate checks move a backup to a new profile, reject one that does not fit, save from two windows at once, look for the warnings about full notes and community cafés, and open the app with an iPhone profile.
-
 
 ## Contributing and reuse
 

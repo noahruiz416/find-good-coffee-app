@@ -1,12 +1,20 @@
 # Good Grounds release notes
 
+## Iteration 27 (draft, 2026-12-28)
+
+The scripts of the app now live in `public/js/` and its styles in `public/css/`, so that the top of `public/` holds only the page, the manifest and the offline files. The app behaves as before, and the storage keys, café IDs and backup format are unchanged. Instructions for one person’s own coding agents were removed. Because of this, earlier entries name some of those files without a link. The handbook now links to this repository under its current name.
+
+The directory check, 33 Node tests, 2 Python tests and both documentation commands passed. The Chromium checks passed at 1360, 390 and 320 pixels, including offline use, backups, two windows and an emulated iPhone. A browser that had the previous release installed moved to this one offline with its saved café intact, and the single-file export opened without errors. A physical iPhone was not tested.
+
+To review the change, open the guide, wait for it to finish caching, close every window and open it again offline. Then export a single-file copy and open it.
+
 ## Iteration 26 (draft, 2026-12-28)
 
 The [contributor guide](../.github/CONTRIBUTING.md#branches-and-pull-requests) now explains how to submit changes from a fork and when to remove a merged branch. Review the instructions for solo and team work. Documentation, offline inventory and file checks ran. The app did not change, so browser tests were skipped.
 
 ## Iteration 25 (draft, 2026-12-28)
 
-The rules for editing visits and notes now live in [journal.js](../public/journal.js). The storage keys and backup format are unchanged. To review the change, record a visit, clear it and confirm the café remains bookmarked.
+The rules for editing visits and notes now live in [journal.js](../public/js/journal.js). The storage keys and backup format are unchanged. To review the change, record a visit, clear it and confirm the café remains bookmarked.
 
 All 33 Node tests and both export tests passed. Chromium checks covered offline navigation, notes in two windows, backups and an emulated iPhone. A physical iPhone was not tested.
 
@@ -16,7 +24,7 @@ The contributor guide and security policy now live in `.github/`. Release notes 
 
 ## Iteration 23 (draft, 2026-12-28)
 
-The [coding map](../agents/README.md) links to source files, the handoff and the writing guide. To review it, follow the map from AGENTS.md and open the links for a café edit. Local links and the documentation check were verified. Browser tests were omitted because application files did not change.
+The coding map links to source files, the handoff and the writing guide. To review it, follow the map from AGENTS.md and open the links for a café edit. Local links and the documentation check were verified. Browser tests were omitted because application files did not change.
 
 ## Iteration 22: Keeping personal files out of Git
 
@@ -50,7 +58,7 @@ Saved cafés and notes exist only in the browser, so this iteration looked for w
 - Removing the bookmark of a community café also deletes its details, which leaves its visit and note stored but out of view. The app now asks first if the café has a visit or a note.
 - The README and the Home Screen instructions now mention that Safari deletes a site’s saved data after seven days of Safari use without interaction with the site. According to WebKit, Home Screen apps are exempt.
 
-The existing storage keys, storage formats and backup format are unchanged. No café entries were edited. The README, HANDOFF.md and this entry were also reworded in places to follow the owner’s writing guide, without changing any facts. The guide is now in [WRITING_STYLE.md](../agents/WRITING_STYLE.md). `AGENTS.md` requires it for future work, and the writing style skill keeps only the rules for this project.
+The existing storage keys, storage formats and backup format are unchanged. No café entries were edited. The README, HANDOFF.md and this entry were also reworded in places to follow the owner’s writing guide, without changing any facts. The guide is now in `WRITING_STYLE.md`. `AGENTS.md` requires it for future work, and the writing style skill keeps only the rules for this project.
 
 **Owner review**
 
@@ -100,7 +108,7 @@ The iPhone share sheet was simulated. Saving to Files, choosing a file in the Ho
 
 Different AI tools can now continue each other's work in this repository. The app is unchanged.
 
-- [HANDOFF.md](../agents/HANDOFF.md) records the current state, the work in progress, what comes next and what an agent should know before making changes.
+- `HANDOFF.md` records the current state, the work in progress, what comes next and what an agent should know before making changes.
 - `AGENTS.md` now explains how to check for overlapping work before starting and what to write down before finishing. The owner's other active projects use the same steps.
 - A small setting makes Gemini CLI read `AGENTS.md`, which it does not do by default.
 
@@ -143,7 +151,7 @@ Safari, a physical iPhone and the publishing workflow remain unchecked for this 
 
 I revised the writing throughout the repository to be more formal and consistent. This covers the README, release notes, café notes, app text and code comments.
 
-- A [writing style skill](../.claude/skills/writing-style/SKILL.md) records the rules, and `AGENTS.md` now requires it for future work.
+- A writing style skill records the rules, and `AGENTS.md` now requires it for future work.
 - The README explains finding a café in short sections instead of one long list.
 - Of the 108 café recommendations, 69 previously began with “Ask”. That number is now 25. Several descriptions were also reworded, without adding new claims about any café.
 - In the app, “Been there” is now “Visited”, and messages use complete sentences.
@@ -307,7 +315,7 @@ Each link opens a business source. For roasters that publish one location list, 
 
 - The project’s engineering rules are now recorded in [AGENTS.md](../AGENTS.md). The [architecture chapter](../public/docs/architecture.html) shows how they apply to maps, recommendations and browser settings.
 - Map coverage and projection are now separate from drawing. Browser preferences are read separately, so corrupt community data no longer hides unrelated taste settings. Existing keys and bookmark IDs stay the same. Portable exports now pick up new app modules automatically.
-- A [Codex docs gardener](../.codex/agents/docs-gardener.toml) was added for editorial review. A local pre-commit hook refreshes coverage and the offline inventory from staged files and asks for review when they change. Enable it per checkout as described in the [README](../README.md#design-and-documentation). GitHub Actions checks pushes and pull requests without editing the branch.
+- A Codex docs gardener was added for editorial review. A local pre-commit hook refreshes coverage and the offline inventory from staged files and asks for review when they change. Enable it per checkout as described in the [README](../README.md#design-and-documentation). GitHub Actions checks pushes and pull requests without editing the branch.
 
 **Checks.** All 21 Node tests and two Python export tests passed. Chromium passed offline checks at 320, 390 and 1360 pixels. The exported HTML retained a bookmark after reload using an offline browser test route. Browser policy blocked direct file navigation. A temporary repository test confirmed the gardener detected stale counts and broken links, regenerated output and preserved unstaged edits.
 
