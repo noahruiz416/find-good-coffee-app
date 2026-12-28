@@ -1,6 +1,6 @@
 # Using Good Grounds
 
-[Run the app](../README.md#run-on-desktop) · [Open the handbook](http://127.0.0.1:8765/docs/)
+[Run the app](../README.md#quick-start) · [Open the handbook](http://127.0.0.1:8765/docs/)
 
 ## Find a café
 
