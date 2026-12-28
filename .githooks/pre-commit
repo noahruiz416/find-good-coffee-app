@@ -3,6 +3,11 @@
 
 import subprocess
 import tempfile
+import shutil
+
+subprocess.run(["sh", ".github/check-files.sh"], check=True)
+if shutil.which("gitleaks"):
+    subprocess.run(["gitleaks", "git", "--staged", "--redact", "--no-banner"], check=True)
 from pathlib import Path
 
 

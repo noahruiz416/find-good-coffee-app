@@ -1,5 +1,13 @@
 # Good Grounds release notes
 
+## Iteration 22: Keeping personal files out of Git
+
+**December 28, 2026 · Draft for review**
+
+The [contributor guide](CONTRIBUTING.md#what-belongs-in-git) explains which files belong in the offline guide. The optional commit hook and the publishing workflow check the Git index. CI also scans the fetched history for credentials. A scan cannot verify distribution rights or identify every private note.
+
+The path tests, workflow lint, directory check, 32 Node tests, 2 Python tests and both documentation commands passed. No browser or iPhone test was run. To review the exclusions, run `sh .github/test-files.sh`. It checks a fictional backup and a draft directory in a temporary Git index.
+
 ## Iteration 21: Reviewing contributions to the guide
 
 **December 28, 2026 · Draft for review**
