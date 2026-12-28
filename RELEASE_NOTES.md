@@ -1,5 +1,15 @@
 # Good Grounds release notes
 
+## Iteration 21: Reviewing contributions to the guide
+
+**December 28, 2026 · Draft for review**
+
+The [contributor guide](CONTRIBUTING.md) explains how to check a correction without changing saved café IDs. The [security policy](SECURITY.md) covers private reports. The pull request form asks for sources and dates. Git now ignores local `.env` files and common key and certificate files. The publishing workflow no longer saves checkout credentials.
+
+The directory check, 32 Node tests, 2 Python tests and both documentation commands passed. Browser and iPhone tests were not run. No café entries changed.
+
+Before publishing, review the source notices, confirm how to receive private reports and test the instructions from a clean checkout. The project license remains undecided.
+
 ## Iteration 20: Protecting saved cafés and notes
 
 **December 27, 2026 · Draft for review**
