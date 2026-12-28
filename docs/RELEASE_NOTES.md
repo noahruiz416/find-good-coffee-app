@@ -1,5 +1,9 @@
 # Good Grounds release notes
 
+## Iteration 32 (draft, 2026-12-28)
+
+The README diagram follows an offline café search from the cached directory to a matching card and pin. Review it in light and dark mode. Both versions passed local Chromium layout checks. The map is illustrative and does not show directions.
+
 ## Iteration 31 (draft, 2026-12-28)
 
 New visitors search all cities immediately. The city picker keeps the query and filters when widening to All cities. To check, search for `Dart Coffee Co.` in a fresh profile. Choose Portland and reload to confirm it stays selected. Search again, then choose All cities to see the Santa Barbara result without retyping.

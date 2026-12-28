@@ -12,7 +12,7 @@ Search by city, coffee style or a detail like “pandan.” The browser searches
 The [directory](public/data/cafes.json) covers **194 cafés in 82 cities** with 78 offline street maps. California accounts for 132 locations in 63 cities, including 37 in the Bay Area.
 <!-- /garden:coverage -->
 
-![The service worker caches the directory and maps. Browser search filters the directory into café cards and map pins. Personal notes stay in local storage.](docs/images/how-it-works.svg)
+![Good Grounds caches its files for offline use, searches cafés in the browser and shows matching cards and city map pins. Notes and bookmarks stay in separate browser storage.](docs/images/how-it-works.svg)
 
 - [Quick start](#quick-start) · Try a search or read the [user guide](docs/USAGE.md).
 - [How it works](#how-it-works) · Trace a query through the [browser app](public/docs/architecture.html).
