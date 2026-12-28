@@ -78,6 +78,14 @@ def check_guide(browser, url, width):
     expect(find("#panel")).to_be_hidden()
     expect(find("#city-label")).to_contain_text("Pasadena")
 
+    # The map includes matches beyond the first page of cards.
+    choose_city("San Francisco")
+    expect(find("#more")).to_be_visible()
+    total = int(find("#result-count").inner_text().split()[0])
+    expect(find(".coffee-carto-pin")).to_have_count(total)
+    find("#more").click()
+    expect(find(".coffee-carto-pin")).to_have_count(total)
+
     # Check the empty-string scope on reload and return from a later page.
     choose_city("")
     page.reload()

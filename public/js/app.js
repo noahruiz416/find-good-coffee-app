@@ -505,18 +505,18 @@ function render(count = pageSize) {
 
   const note = byId("match-note");
   const personal = sort.value === "personal";
-  const credit = places.some(c => c.osm);
+  const credit = matches.some(c => c.osm);
   note.hidden = !personal && !credit;
   note.innerHTML = (personal ? '<button class="link" id="edit-taste">Edit my taste</button> ' : "") +
     (credit ? '<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>' : "");
 
   // A map needs one city. Saved cafés get one when they are all in the same place.
-  const mapCity = nearby ? cityForArea(position) : savedOnly ? places[0] && cityForArea(places[0]) : city;
-  const canMap = mapCity && !regions.has(mapCity) && places.every(cafe => covers(mapCity, cafe));
+  const mapCity = nearby ? cityForArea(position) : savedOnly ? matches[0] && cityForArea(matches[0]) : city;
+  const canMap = mapCity && !regions.has(mapCity) && matches.every(cafe => covers(mapCity, cafe));
   mapToggle.hidden = !canMap;
   mapToggle.setAttribute("aria-pressed", showMap);
   byId("map-panel").hidden = !showMap || !canMap;
-  if (canMap) map.setPlaces(places, mapCity, nearby ? position : null);
+  if (canMap) map.setPlaces(matches, mapCity, nearby ? position : null);
   cards.innerHTML = places.length ? places.map(card).join("") : emptyState(savedCafes.length);
 }
 
