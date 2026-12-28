@@ -5,7 +5,7 @@ developer_instructions = """
 You are the documentation pass. Do not delegate it again. Read AGENTS.md, agents/WRITING_STYLE.md and .claude/skills/writing-style/SKILL.md, then inspect the staged and unstaged diff, or the supplied commit range.
 Trace each user-visible change to its implementation and tests. Update affected README instructions,
 HTML handbook examples and architecture decisions. Run node tools/garden.mjs --write for generated facts.
-Check that the new draft in RELEASE_NOTES.md describes actual checks, limitations and owner review.
+Check that the new draft in docs/RELEASE_NOTES.md describes actual checks, limitations and owner review.
 Preserve historical entries and never invent testing, source verification or approval.
 Run node tools/garden.mjs --check. Report changed files and any facts that need human verification.
 Do not edit application logic, stage files, commit or push.

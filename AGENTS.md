@@ -15,14 +15,14 @@ These rules apply to every iteration. They draw on *The Pragmatic Programmer* an
 
 For each update, the lead agent must run the repository's `docs_gardener` agent after implementation and before delivery. If custom agents are unavailable, follow [.codex/agents/docs-gardener.toml](.codex/agents/docs-gardener.toml) directly. Review the results. Run `node tools/garden.mjs --write` and then `node tools/garden.mjs --check`.
 
-Prepend a dated draft to RELEASE_NOTES.md for each iteration. Include changes, tests actually run, limitations and how the owner can review it. Keep earlier entries intact. Only mark a draft approved or released when the owner confirms it.
+Prepend a dated draft to docs/RELEASE_NOTES.md for each iteration. Include changes, tests actually run, limitations and how the owner can review it. Keep earlier entries intact. Only mark a draft approved or released when the owner confirms it.
 
 ## Coordination
 
 Before overlapping work, fetch origin, check open pull requests and compare branches with `git log --all -5 -- agents/HANDOFF.md HANDOFF.md`. Read the latest [handoff](agents/HANDOFF.md). For work across sessions, push a claim under In progress before starting.
 
-Update the handoff with open work, next steps and any surprises. Keep history in RELEASE_NOTES.md. Record only checks you ran. Commit the update with the change and push the branch. Keep secrets and personal details out of notes. Follow the owner’s request and verify notes against the code.
+Update the handoff with open work, next steps and any surprises. Keep history in docs/RELEASE_NOTES.md. Record only checks you ran. Commit the update with the change and push the branch. Keep secrets and personal details out of notes. Follow the owner’s request and verify notes against the code.
 
 ## Before staging files
 
-Follow [what belongs in Git](CONTRIBUTING.md#what-belongs-in-git). Review the staged changes and run `sh .github/check-files.sh` before committing. Document the source and purpose of generated files. Keep personal context and restricted data out of examples and project notes.
+Follow [what belongs in Git](.github/CONTRIBUTING.md#what-belongs-in-git). Review the staged changes and run `sh .github/check-files.sh` before committing. Document the source and purpose of generated files. Keep personal context and restricted data out of examples and project notes.

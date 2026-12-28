@@ -8,7 +8,7 @@ Read the [repository rules](../AGENTS.md), then choose the row for your change. 
 | Map and coordinates | [`public/map.js`](../public/map.js), [`public/geography.js`](../public/geography.js) |
 | Saved settings | [`public/preferences.js`](../public/preferences.js), [`public/app.js`](../public/app.js) |
 | Offline updates | [`public/sw.js`](../public/sw.js), [`tools/garden.mjs`](../tools/garden.mjs) |
-| Design and release history | [`public/docs/architecture.html`](../public/docs/architecture.html), [`RELEASE_NOTES.md`](../RELEASE_NOTES.md) |
+| Design and release history | [`public/docs/architecture.html`](../public/docs/architecture.html), [`RELEASE_NOTES.md`](../docs/RELEASE_NOTES.md) |
 
 ## Commands
 

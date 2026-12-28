@@ -6,7 +6,7 @@ Good Grounds is a guide to specialty coffee for desktop and mobile. It covers ca
 The [directory](public/data/cafes.json) covers **194 cafés in 82 cities** with 78 offline street maps. California accounts for 132 locations in 63 cities, including 37 in the Bay Area.
 <!-- /garden:coverage -->
 
-The [release notes](RELEASE_NOTES.md) record changes, test results and review checklists.
+The [release notes](docs/RELEASE_NOTES.md) record changes, test results and review checklists.
 
 ## Read the handbook
 
@@ -168,6 +168,6 @@ Pass a different localhost or HTTPS URL as the last argument if needed. The test
 
 ## Contributing and reuse
 
-The [contributor guide](CONTRIBUTING.md) covers local checks, test data and the review of third-party material. See the [security policy](SECURITY.md) to report a vulnerability privately.
+The [contributor guide](.github/CONTRIBUTING.md) covers local checks, test data and the review of third-party material. See the [security policy](.github/SECURITY.md) to report a vulnerability privately.
 
 Licensing is pending a rights review. This repository does not yet grant an open-source license. Existing third-party terms still apply.

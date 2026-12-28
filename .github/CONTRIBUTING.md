@@ -21,13 +21,13 @@ Start a branch from `main` and keep the change focused on one problem. Include a
 
 For a café correction, include the business link, what you checked and when. Keep the existing café ID so saved places still resolve. To compare a proposed directory before replacing the bundled one, run `node tools/check-data.mjs /path/to/draft.json`. A valid pin can still be on the wrong block.
 
-After a change to the directory or handbook, run `node tools/garden.mjs --write`, review the diff and repeat the checks. For delivery changes, try the served and portable versions offline. Record what you tested and what still needs review in a draft in [the release notes](RELEASE_NOTES.md).
+After a change to the directory or handbook, run `node tools/garden.mjs --write`, review the diff and repeat the checks. For delivery changes, try the served and portable versions offline. Record what you tested and what still needs review in a draft in [the release notes](../docs/RELEASE_NOTES.md).
 
 ## Code and data rights
 
 The repository has no project license yet. The owner is reviewing rights before granting reuse. Check with the owner before submitting code for distribution. Include the source and license of any third-party material.
 
-Keep the OpenStreetMap attribution and ODbL notices for map and directory data. Review the provenance of café notes separately. The [Barlow font license](public/fonts/Barlow-LICENSE.txt) applies to the font. Leave unpublished material outside `public/`, since the publishing workflow uploads that directory.
+Keep the OpenStreetMap attribution and ODbL notices for map and directory data. Review the provenance of café notes separately. The [Barlow font license](../public/fonts/Barlow-LICENSE.txt) applies to the font. Leave unpublished material outside `public/`, since the publishing workflow uploads that directory.
 
 ## What belongs in Git
 

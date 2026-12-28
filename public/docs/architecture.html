@@ -48,7 +48,7 @@ node --test
 python3 -m unittest discover -s tests
 python3 app.py --prepare-static
 python3 app.py --no-open</pre>
-<p>Visit <code>http://127.0.0.1:8765/</code> and check the new pin, tags, sources and saved state, then reload offline. Record the checks and anything still uncertain in <code>RELEASE_NOTES.md</code>.</p>
+<p>Visit <code>http://127.0.0.1:8765/</code> and check the new pin, tags, sources and saved state, then reload offline. Record the checks and anything still uncertain in <code>docs/RELEASE_NOTES.md</code>.</p>
 <p>The command below gathers candidates from a saved map export. It prints suggestions without changing the directory. Omitting the last argument makes a live request.</p>
 <pre>node tools/discover.mjs 38.5747 -121.4776 overpass.json</pre>
 <p><a href="https://github.com/noahruiz416/find-good-coffee-app">Source and setup instructions on GitHub</a></p>
