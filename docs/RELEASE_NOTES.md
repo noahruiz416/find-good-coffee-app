@@ -1,5 +1,13 @@
 # Good Grounds release notes
 
+## Iteration 28 (draft, 2026-12-28)
+
+Four cafés could disappear when searching for their full names because the guide interpreted “Co.” as Colorado. A phrase can now match a whole word in a café name as well as a state code. The README opens with a local setup and a runnable search example. The [user guide](USAGE.md) covers filters, backups and location privacy.
+
+To review, select **All cities**, search for `Dart Coffee Co.`, then search for `CO` alone. The first should include the California business and the second should list only Colorado results.
+
+All 194 directory entries passed validation, and the new search test found each café by its full name. All 35 Node tests, both Python tests, the documentation checks and the README search example passed. These checks do not verify business details or live map services.
+
 ## Iteration 27 (draft, 2026-12-28)
 
 The scripts of the app now live in `public/js/` and its styles in `public/css/`, so that the top of `public/` holds only the page, the manifest and the offline files. The app behaves as before, and the storage keys, café IDs and backup format are unchanged. Instructions for one person’s own coding agents were removed. Because of this, earlier entries name some of those files without a link. The handbook now links to this repository under its current name.
