@@ -27,7 +27,7 @@ class PortableGuideTest(unittest.TestCase):
 
     def test_all_maps_and_directory_are_included(self):
         assets = json.loads(re.search(r'id="guide-assets">(.+?)</script>', self.page).group(1))
-        for path in [PUBLIC / "data/cafes.json", PUBLIC / "map.css", *(PUBLIC / "maps").glob("*")]:
+        for path in [PUBLIC / "data/cafes.json", PUBLIC / "css/map.css", *(PUBLIC / "maps").glob("*")]:
             key = "./" + path.relative_to(PUBLIC).as_posix()
             self.assertEqual(path.read_bytes(), unpack(assets[key]), key)
         reading_copy = self.page.split("<noscript>")[1].split("</noscript>")[0]
@@ -40,5 +40,5 @@ class PortableGuideTest(unittest.TestCase):
         for url in imports.values():
             for name in re.findall(r'''from\s+["']([^"']+)["']''', unpack(url).decode()):
                 self.assertIn(name, imports)
-        self.assertNotRegex(self.page, r'(?:src=|href=|url\()"\./')
+        self.assertNotRegex(self.page, r'(?:src=|href=|url\()"\.\.?/')
         self.assertNotIn("register-sw.js", self.page)

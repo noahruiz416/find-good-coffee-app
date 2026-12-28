@@ -53,7 +53,7 @@ export function createMap(container, { onSelect } = {}) {
     const css = element("link", "", document.head);
     css.rel = "stylesheet";
     css.dataset.coffeeCarto = "";
-    css.href = localAsset("./map.css");
+    css.href = localAsset("./css/map.css");
   }
 
   const map = element("div", "coffee-carto", container);

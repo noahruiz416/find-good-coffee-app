@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { isDeepStrictEqual } from "node:util";
-import { checkDirectory, reviewReason, sources } from "../public/directory.js";
+import { checkDirectory, reviewReason, sources } from "../public/js/directory.js";
 
 const current = new URL("../public/data/cafes.json", import.meta.url);
 const read = file => JSON.parse(readFileSync(file, "utf8"));

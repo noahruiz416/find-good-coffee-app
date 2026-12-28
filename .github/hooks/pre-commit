@@ -1,15 +1,14 @@
 #!/usr/bin/env python3
-"""Garden the staged snapshot without mixing in unrelated working-tree edits."""
+"""Refresh generated facts in the staged snapshot without mixing in unrelated working-tree edits."""
 
+import shutil
 import subprocess
 import tempfile
-import shutil
-
-subprocess.run(["sh", ".github/check-files.sh"], check=True)
-if shutil.which("gitleaks"):
-    subprocess.run(["gitleaks", "git", "--staged", "--redact", "--no-banner"], check=True)
 from pathlib import Path
 
+subprocess.run(["sh", ".github/scripts/check-files.sh"], check=True)
+if shutil.which("gitleaks"):
+    subprocess.run(["gitleaks", "git", "--staged", "--redact", "--no-banner"], check=True)
 
 with tempfile.TemporaryDirectory() as directory:
     subprocess.run(["git", "checkout-index", "--all", f"--prefix={directory}/"], check=True)

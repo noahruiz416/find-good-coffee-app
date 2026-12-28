@@ -1,7 +1,7 @@
 // Read-only discovery for editors. Keep community candidates outside the published guide.
 import { readFileSync } from "node:fs";
-import { checkDirectory, isSignal } from "../public/directory.js";
-import { collectListings, distance, searchOpenStreetMap } from "../public/discovery.js";
+import { checkDirectory, isSignal } from "../public/js/directory.js";
+import { collectListings, distance, searchOpenStreetMap } from "../public/js/discovery.js";
 
 const read = file => JSON.parse(readFileSync(file, "utf8"));
 const [lat, lng, file] = process.argv.slice(2);

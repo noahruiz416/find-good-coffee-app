@@ -1,6 +1,6 @@
 // These exercises use guide data only. They never read or write personal settings.
-import { branchLabel, checkDirectory, isSignal, sources } from "../directory.js";
-import { recommend } from "../discovery.js";
+import { branchLabel, checkDirectory, isSignal, sources } from "../js/directory.js";
+import { recommend } from "../js/discovery.js";
 
 const byId = id => document.getElementById(id);
 function element(tag, text) {

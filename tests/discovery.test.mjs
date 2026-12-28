@@ -1,9 +1,9 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
-import { isSignal } from "../public/directory.js";
-import { cityForArea } from "../public/geography.js";
-import { collectListings, distance, mapListing, recommend, searchCafes, searchOpenStreetMap } from "../public/discovery.js";
+import { isSignal } from "../public/js/directory.js";
+import { cityForArea } from "../public/js/geography.js";
+import { collectListings, distance, mapListing, recommend, searchCafes, searchOpenStreetMap } from "../public/js/discovery.js";
 
 const cafes = JSON.parse(readFileSync(new URL("../public/data/cafes.json", import.meta.url)));
 const [heart, coava, proud] = cafes;

@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { applyJournalEdit, readJournal } from "../public/journal.js";
+import { applyJournalEdit, readJournal } from "../public/js/journal.js";
 
 test("journal keeps valid visits and notes and drops damaged entries", () => {
   const journal = readJournal({

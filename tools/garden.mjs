@@ -3,8 +3,8 @@ import { execFileSync } from "node:child_process";
 import { existsSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { checkDirectory, sources } from "../public/directory.js";
-import { inBayArea, inCalifornia } from "../public/geography.js";
+import { checkDirectory, sources } from "../public/js/directory.js";
+import { inBayArea, inCalifornia } from "../public/js/geography.js";
 
 process.chdir(fileURLToPath(new URL("../", import.meta.url)));
 const mode = process.argv[2];

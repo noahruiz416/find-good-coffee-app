@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { createBackup, NewerBackup, preferences, restoreBackup } from "../public/preferences.js";
+import { createBackup, NewerBackup, preferences, restoreBackup } from "../public/js/preferences.js";
 
 function profile(values = {}, capacity = Infinity) {
   const warnings = [];
