@@ -1,5 +1,9 @@
 # Good Grounds release notes
 
+## Iteration 30 (draft, 2026-12-28)
+
+The map now includes every match within a single map area, even when the list has more pages. Select San Francisco and check that all 13 pins appear before and after Show more. Directory, manifest, Node, Python and offline Chromium checks passed at desktop and phone widths. Physical phones were not tested.
+
 ## Iteration 29 (draft, 2026-12-28)
 
 The README now shows how the offline cache feeds search and where personal data lives. Follow the links under How It Works to inspect each module. Local links and the manifest passed validation. The SVG was checked in Chromium in light and dark mode. GitHub rendering was not tested.
