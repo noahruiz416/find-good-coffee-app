@@ -317,7 +317,9 @@ function chooseCity() {
     option.onclick = () => {
       selectCity(option.dataset.city);
       panel.close();
-      clearFilters();
+      // Widening the search should work just like the “Search all cities” button.
+      if (city === "") showFromTop();
+      else clearFilters();
     };
   }
 }
@@ -634,7 +636,7 @@ function setupInstall() {
 function start() {
   cities = [...new Set(cafes.map(cafe => cafe.city))].sort();
   cities.unshift("", ...[...regions.keys()].filter(name => cafes.some(regions.get(name))));
-  ({ saved, journal, community, tastes, exploreCity } = settings.load(cities, cafes[0].city));
+  ({ saved, journal, community, tastes, exploreCity } = settings.load(cities, ""));
   if (tastes.size) sort.value = "personal";
 
   byId("guide-button").onclick = () => openPanel("About", `

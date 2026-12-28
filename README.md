@@ -28,7 +28,9 @@ cd get-good-coffee
 python3 app.py --no-open
 ```
 
-Open [localhost](http://127.0.0.1:8765/), select **All cities** and try `Dart Coffee Co.`. Press Ctrl+C to stop the server. To launch a browser automatically, use `python3 app.py` or [uv](https://docs.astral.sh/uv/) with `uv run --locked app.py`.
+Open [the guide](http://127.0.0.1:8765/) and search for `Dart Coffee Co.`. A first visit starts in **All cities**. If the guide remembers a different city, tap its name and select **All cities** to keep your search and widen the results. For a map, tap **All cities**, choose **Santa Barbara** and select the map icon if the map is hidden.
+
+Press Ctrl+C to stop the server. To launch a browser automatically, use `python3 app.py` or [uv](https://docs.astral.sh/uv/) with `uv run --locked app.py`.
 
 > [!IMPORTANT]
 > Bookmarks and notes live in one browser profile at one address and port. Use **Saved → Back up or restore** before moving. Backup files contain plain text.

@@ -1,5 +1,11 @@
 # Good Grounds release notes
 
+## Iteration 31 (draft, 2026-12-28)
+
+New visitors search all cities immediately. The city picker keeps the query and filters when widening to All cities. To check, search for `Dart Coffee Co.` in a fresh profile. Choose Portland and reload to confirm it stays selected. Search again, then choose All cities to see the Santa Barbara result without retyping.
+
+Directory, documentation, manifest, Node and Python checks passed. Tested the search flow offline in Chromium. Physical phones were not tested.
+
 ## Iteration 30 (draft, 2026-12-28)
 
 The map now includes every match within a single map area, even when the list has more pages. Select San Francisco and check that all 13 pins appear before and after Show more. Directory, manifest, Node, Python and offline Chromium checks passed at desktop and phone widths. Physical phones were not tested.
