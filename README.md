@@ -1,14 +1,24 @@
 # Good Grounds
 
-Find specialty cafés, compare tasting notes and save places to visit. The guide runs as a static web app with offline maps and browser-local bookmarks.
+[![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-0f766e)](app.py)
+[![JavaScript](https://img.shields.io/badge/client-JavaScript-6d28d9)](public/js)
+[![Offline guide](https://img.shields.io/badge/maps-offline-59636e)](docs/USAGE.md)
 
-[User guide](docs/USAGE.md) · [Architecture](public/docs/architecture.html) · [Contributing](.github/CONTRIBUTING.md) · [Release notes](docs/RELEASE_NOTES.md)
+**Find specialty cafés, compare tasting notes and save places to visit.**
+
+Search by city, coffee style or a detail like “pandan.” The browser searches a bundled directory and draws pins on offline street maps. Your bookmarks and notes stay in your browser profile.
 
 <!-- garden:coverage -->
 The [directory](public/data/cafes.json) covers **194 cafés in 82 cities** with 78 offline street maps. California accounts for 132 locations in 63 cities, including 37 in the Bay Area.
 <!-- /garden:coverage -->
 
-## Run on desktop
+![The service worker caches the directory and maps. Browser search filters the directory into café cards and map pins. Personal notes stay in local storage.](docs/images/how-it-works.svg)
+
+- [Quick start](#quick-start) · Try a search or read the [user guide](docs/USAGE.md).
+- [How it works](#how-it-works) · Trace a query through the [browser app](public/docs/architecture.html).
+- [Design and documentation](#design-and-documentation) · Run search on its own and [verify changes](#verify-locally).
+
+## Quick Start
 
 Use Python 3.11 or newer. The app needs no third-party runtime packages, build step or API keys.
 
@@ -22,6 +32,13 @@ Open [localhost](http://127.0.0.1:8765/), select **All cities** and try `Dart Co
 
 > [!IMPORTANT]
 > Bookmarks and notes live in one browser profile at one address and port. Use **Saved → Back up or restore** before moving. Backup files contain plain text.
+
+## How It Works
+
+1. **Load the guide.** [The app](public/js/app.js) reads [cafes.json](public/data/cafes.json) and [checks the directory](public/js/directory.js). The [service worker](public/sw.js) caches the guide for offline visits.
+2. **Follow a query.** For `Dart Coffee Co.`, [searchCafes](public/js/discovery.js) can match “Co.” in the name. Search for `CO` alone to filter by Colorado. The list and [map](public/js/map.js) use the same search results.
+3. **Save a place.** [Preferences](public/js/preferences.js) store personal data separately from the guide. Keep a café’s ID stable when editing its name so existing bookmarks still point to it.
+
 
 ## Design and documentation
 

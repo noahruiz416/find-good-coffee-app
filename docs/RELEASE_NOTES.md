@@ -1,5 +1,9 @@
 # Good Grounds release notes
 
+## Iteration 29 (draft, 2026-12-28)
+
+The README now shows how the offline cache feeds search and where personal data lives. Follow the links under How It Works to inspect each module. Local links and the manifest passed validation. The SVG was checked in Chromium in light and dark mode. GitHub rendering was not tested.
+
 ## Iteration 28 (draft, 2026-12-28)
 
 Four cafés could disappear when searching for their full names because the guide interpreted “Co.” as Colorado. A phrase can now match a whole word in a café name as well as a state code. The README opens with a local setup and a runnable search example. The [user guide](USAGE.md) covers filters, backups and location privacy.
