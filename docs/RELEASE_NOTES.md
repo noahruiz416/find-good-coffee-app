@@ -4,6 +4,8 @@
 
 The scripts of the app now live in `public/js/` and its styles in `public/css/`, so that the top of `public/` holds only the page, the manifest and the offline files. The app behaves as before, and the storage keys, café IDs and backup format are unchanged. Instructions for one person’s own coding agents were removed. Because of this, earlier entries name some of those files without a link. The handbook now links to this repository under its current name.
 
+The documentation and code now call the generated `precache.js` a precache manifest, which earlier entries call the offline inventory. The ranking chapter names the distance measure, the great-circle distance. Neither the file nor the ranking changed.
+
 The directory check, 33 Node tests, 2 Python tests and both documentation commands passed. The Chromium checks passed at 1360, 390 and 320 pixels, including offline use, backups, two windows and an emulated iPhone. A browser that had the previous release installed moved to this one offline with its saved café intact, and the single-file export opened without errors. A physical iPhone was not tested.
 
 To review the change, open the guide, wait for it to finish caching, close every window and open it again offline. Then export a single-file copy and open it.
