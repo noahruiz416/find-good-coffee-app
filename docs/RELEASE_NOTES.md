@@ -1,5 +1,11 @@
 # Good Grounds release notes
 
+## Iteration 25 (draft, 2026-12-28)
+
+The rules for editing visits and notes now live in [journal.js](../public/journal.js). The storage keys and backup format are unchanged. To review the change, record a visit, clear it and confirm the café remains bookmarked.
+
+All 33 Node tests and both export tests passed. Chromium checks covered offline navigation, notes in two windows, backups and an emulated iPhone. A physical iPhone was not tested.
+
 ## Iteration 24 (draft, 2026-12-28)
 
 The contributor guide and security policy now live in `.github/`. Release notes live in `docs/`. To review the move, open each link from the README and check the handbook instructions for a café edit. Local links and the offline inventory passed inspection. Browser behavior was not tested.

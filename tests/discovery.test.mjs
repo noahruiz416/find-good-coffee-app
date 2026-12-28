@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import test from "node:test";
 import { isSignal } from "../public/directory.js";
 import { cityForArea } from "../public/geography.js";
-import { collectListings, distance, mapListing, readJournal, recommend, searchCafes, searchOpenStreetMap } from "../public/discovery.js";
+import { collectListings, distance, mapListing, recommend, searchCafes, searchOpenStreetMap } from "../public/discovery.js";
 
 const cafes = JSON.parse(readFileSync(new URL("../public/data/cafes.json", import.meta.url)));
 const [heart, coava, proud] = cafes;
@@ -121,18 +121,4 @@ test("a failed online search is distinguishable from zero results", async t => {
   t.mock.method(globalThis, "fetch", async () => new Response(null, { status: 429 }));
   await assert.rejects(searchOpenStreetMap(point), /429/);
   assert.deepEqual(collectListings({ elements: [] }, point, cafes), []);
-});
-
-test("journal keeps valid visits and notes and drops damaged entries", () => {
-  const journal = readJournal({
-    heart: { visited: "2026-12-20", note: "Washed Ethiopia" },
-    coava: { visited: "2026-99-99", note: "Try the flight" },
-    empty: { visited: "", note: "" },
-    broken: null,
-  });
-  assert.deepEqual([...journal], [
-    ["heart", { visited: "2026-12-20", note: "Washed Ethiopia" }],
-    ["coava", { visited: "", note: "Try the flight" }],
-  ]);
-  for (const value of [null, [], "text"]) assert.equal(readJournal(value).size, 0);
 });

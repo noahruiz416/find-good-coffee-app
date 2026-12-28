@@ -27,16 +27,6 @@ export function recommend(places, tastes, bookmarks) {
   );
 }
 
-// Visits and notes stay on this device, keyed by café id. Ignore damaged entries.
-export function readJournal(value) {
-  const entries = value && typeof value === "object" && !Array.isArray(value) ? Object.entries(value) : [];
-  return new Map(entries.flatMap(([id, entry]) => {
-    const visited = /^\d{4}-\d{2}-\d{2}$/.test(entry?.visited) && Number.isFinite(Date.parse(entry.visited)) ? entry.visited : "";
-    const note = typeof entry?.note === "string" ? entry.note : "";
-    return visited || note ? [[id, { visited, note }]] : [];
-  }));
-}
-
 function searchable(text) {
   return normalize(text).replace(/['’]/g, "").replace(/[+&]/g, " and ")
     .replace(/[^\p{L}\p{N}]+/gu, " ").replace(/\bpourover\b/g, "pour over").trim();

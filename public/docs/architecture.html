@@ -31,6 +31,7 @@
 <ul>
 <li>To add a city, put its map definition in <code>geography.js</code> and its files in <code>maps/</code>. The validator and the map use the same definition, so a second list of cities is unnecessary.</li>
 <li>To change how cafés are ranked, edit and test <code>discovery.js</code>. The handbook and the app call the same function, so the result can be tried in the <a href="discovery.html">ranking chapter</a>.</li>
+<li>Edit <code>journal.js</code> to change how visits and notes are validated, edited or merged across windows. A visit or note saves the café. Clearing both leaves the bookmark in place.</li>
 <li>To change how bookmarks, notes or preferences are saved, edit <code>preferences.js</code>. The interface does not need to know the storage keys or formats. Each setting is read separately, and a damaged one is copied before it can be replaced. Older saved IDs must remain readable.</li>
 </ul>
 <p>After editing, run <code>node tools/garden.mjs --write</code>. It recalculates coverage and refreshes the offline inventory. Review the changed behavior and the draft release notes before committing, because automated checks cannot tell whether an explanation still makes sense to a reader.</p>
