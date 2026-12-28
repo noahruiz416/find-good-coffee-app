@@ -55,7 +55,7 @@ for (const [path, text] of updates) {
 if (mode === "--write") {
   execFileSync("python3", ["app.py", "--prepare-static"]);
 } else {
-  const expected = execFileSync("python3", ["-c", "import app; print(app.offline_inventory(), end='')"], { encoding: "utf8" });
-  if (read("public/precache.js") !== expected) throw new Error("Stale offline inventory. Run node tools/garden.mjs --write");
+  const expected = execFileSync("python3", ["-c", "import app; print(app.precache_manifest(), end='')"], { encoding: "utf8" });
+  if (read("public/precache.js") !== expected) throw new Error("Stale precache manifest. Run node tools/garden.mjs --write");
 }
-console.log("Checked directory coverage, local documentation links and offline inventory.");
+console.log("Checked directory coverage, local documentation links and the precache manifest.");

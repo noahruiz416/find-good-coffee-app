@@ -17,8 +17,8 @@ from urllib.parse import quote
 PUBLIC = Path(__file__).resolve().parent / "public"
 
 
-def offline_inventory():
-    """A content change anywhere in the guide creates a new, atomic offline release."""
+def precache_manifest():
+    """The files the service worker caches. The release ID is a content hash, so any change creates a new, atomic release."""
     files = []
     digest = hashlib.sha256()
     for path in sorted(PUBLIC.rglob("*")):
@@ -40,7 +40,7 @@ def offline_inventory():
 
 
 def prepare_static():
-    content = offline_inventory()
+    content = precache_manifest()
     target = PUBLIC / "precache.js"
     if target.exists() and target.read_text(encoding="utf-8") == content:
         return

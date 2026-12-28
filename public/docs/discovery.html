@@ -39,7 +39,7 @@
 <li>A café with any specialty tag is placed ahead of one with none. Additional tags do not add to this step.</li>
 <li>If your location is available, the closer café comes first. Any remaining ties keep the guide’s original order.</li>
 </ol>
-<p><strong>Nearest</strong> ignores taste. Distance is measured in a straight line, so the actual trip may be longer.</p>
+<p><strong>Nearest</strong> ignores taste. Distance is the great-circle distance, from the haversine formula, so the actual trip may be longer.</p>
 <h2>What leaves your device</h2>
 <p><strong>Near me</strong> asks your browser for permission and compares your location with guide entries and available community listings within two miles. The location is held in memory, and only a city you choose yourself is saved.</p>
 <p>The app sends coordinates to <a href="https://overpass-api.de/">Overpass</a> only when you request an online search. They are rounded to two decimal places, which still discloses your approximate area. The request adds 800 meters to cover rounding error, and the browser then checks the exact two-mile radius. If the search times out, local results remain available.</p>

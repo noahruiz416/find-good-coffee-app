@@ -118,7 +118,7 @@ Good Grounds installs as a Home Screen web app and is not available from the App
 
 Open the app or any handbook chapter online over HTTPS or localhost. Once the service worker finishes installing, the app, handbook, directory, local maps and font are cached together. Bookmarks to `/docs/` and individual chapters also work offline, including those with query parameters. Community search, café websites, and directions need a connection. Check hours and availability with each business.
 
-The [launcher](app.py) refreshes [the offline inventory](public/precache.js) on startup. After editing the frontend or directory, rerun `--prepare-static` **before distributing the static files**, and close other app windows so the browser can activate the new release. Keep the files together when serving from a subdirectory.
+The [launcher](app.py) regenerates [the precache manifest](public/precache.js) on startup. The manifest lists every file that the service worker caches, with a hash of their contents as the release ID. After editing the frontend or directory, rerun `--prepare-static` **before distributing the static files**, and close other app windows so the browser can activate the new release. Keep the files together when serving from a subdirectory.
 
 ## Review café data
 
@@ -136,19 +136,19 @@ node --test
 
 The first command checks the bundled directory. The second checks a proposed replacement and prints additions, field changes, and removed IDs without writing files. An invalid directory produces a nonzero exit code. Review reminders are advisory. A pin inside the city map can still be on the wrong block, and a well-formed link may be out of date.
 
-After reviewing the changes, update `public/data/cafes.json`, run the checks again, and refresh the offline inventory with `uv run --locked app.py --prepare-static`. Include the changes and any unresolved questions in the release notes.
+After reviewing the changes, update `public/data/cafes.json`, run the checks again, and refresh the precache manifest with `uv run --locked app.py --prepare-static`. Include the changes and any unresolved questions in the release notes.
 
 ## Design and documentation
 
 Read the [engineering rules](AGENTS.md) and the [architecture chapter](public/docs/architecture.html) before making changes. The repository is organized as follows:
 
-- `app.py` starts the guide locally and refreshes the offline inventory.
+- `app.py` starts the guide locally and refreshes the precache manifest.
 - `public/` is the website, and everything in it is published. `js/` and `css/` hold the interface, `data/` and `maps/` hold the directory and the street maps, and `docs/` holds the handbook. `sw.js` and `precache.js` stay at the top so that offline use covers the whole site.
 - `tools/` checks, collects and exports data.
 - `tests/` holds the Node, Python and browser tests.
 - `docs/` holds the release notes.
 
-A script derives the marked coverage text in the README and handbook from validated listings, checks local links and refreshes the offline inventory. It requires Node.js 22.12 or newer and Python 3.11 or newer.
+A script derives the marked coverage text in the README and handbook from validated listings, checks local links and refreshes the precache manifest. It requires Node.js 22.12 or newer and Python 3.11 or newer.
 
 ```sh
 node tools/garden.mjs --write
