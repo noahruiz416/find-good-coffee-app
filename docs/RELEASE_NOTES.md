@@ -1,5 +1,9 @@
 # Good Grounds release notes
 
+## Iteration 26 (draft, 2026-12-28)
+
+The [contributor guide](../.github/CONTRIBUTING.md#branches-and-pull-requests) now explains how to submit changes from a fork and when to remove a merged branch. Review the instructions for solo and team work. Documentation, offline inventory and file checks ran. The app did not change, so browser tests were skipped.
+
 ## Iteration 25 (draft, 2026-12-28)
 
 The rules for editing visits and notes now live in [journal.js](../public/journal.js). The storage keys and backup format are unchanged. To review the change, record a visit, clear it and confirm the café remains bookmarked.
