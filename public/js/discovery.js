@@ -55,12 +55,14 @@ export function searchCafes(directory, {
   const inScope = region ?? (cafe => !city || nearby || cafe.city === city);
   const required = [...filters];
   const terms = searchable(query).split(" ").filter(Boolean);
-  // Match state codes in the directory exactly to avoid matching "or" in "origin".
-  const state = terms.find(term => term.length === 2 &&
-    directory.some(cafe => cafe.state === term.toUpperCase()))?.toUpperCase();
+  // A standalone state code is a filter. In a phrase it can also be a
+  // whole word in a name ("Coffee Co."), never a substring of "coffee".
+  const codes = terms.filter(term => term.length === 2 &&
+    directory.some(cafe => cafe.state === term.toUpperCase()));
   let matches = directory.filter(cafe =>
     inScope(cafe) &&
-    (!state || cafe.state === state) &&
+    codes.every(code => cafe.state === code.toUpperCase() ||
+      (terms.length > 1 && searchable(cafe.name).split(" ").includes(code))) &&
     (!signalsOnly || cafe.tags.some(isSignal)) &&
     required.every(tag => cafe.tags.includes(tag)) &&
     matchesTerms(cafe, terms)

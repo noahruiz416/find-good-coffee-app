@@ -28,6 +28,22 @@ test("all search terms must match across fields, independent of order, accents a
   assert.deepEqual(searchCafes([cafe], { query: " — " }), [cafe]);
 });
 
+test("every café can be found by its full name, even if a word is a state code", () => {
+  for (const cafe of cafes) {
+    assert.ok(searchCafes(cafes, { query: cafe.name }).includes(cafe), cafe.name);
+  }
+});
+
+test("Co. in a name can be combined with a state filter", () => {
+  const shop = { ...heart, name: "Example Coffee Co.", state: "CA" };
+  const denver = { ...shop, city: "Denver", state: "CO" };
+  const directory = [shop, denver];
+  for (const query of ["Example Co CA", "CA co. example"]) {
+    assert.deepEqual(searchCafes(directory, { query }), [shop]);
+  }
+  assert.deepEqual(searchCafes(directory, { query: "co" }), [denver]);
+});
+
 test("a state code is case insensitive and a city or region still limits matches", () => {
   const california = { ...heart, city: "Sacramento", state: "CA", description: "Single origin" };
   const directory = [california, heart];
