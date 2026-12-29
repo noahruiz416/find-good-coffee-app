@@ -31,6 +31,12 @@ def check_handbook_entry(browser, url):
     print("Handbook-first offline navigation passed")
 
 
+def choose_city(page, name):
+    page.locator("#city-button").click()
+    page.locator(f'[data-city="{name}"]').click()
+    expect(page.locator("#city-label")).to_have_text(name or "All cities")
+
+
 def check_guide(browser, url, width):
     page = browser.new_page(viewport={"width": width, "height": 800}, has_touch=width < 800)
     errors = []
@@ -40,15 +46,28 @@ def check_guide(browser, url, width):
     search = find("#search")
     academic = find('[data-id="academic-second"]')
 
-    def choose_city(name):
-        find("#city-button").click()
-        find(f'[data-city="{name}"]').click()
-        expect(find("#city-label")).to_have_text(name or "All cities")
-
     page.goto(url, timeout=30000)
     page.wait_for_function("!!navigator.serviceWorker?.controller", timeout=30000)
     expect(find("#data-warning")).to_be_hidden()
     page.context.set_offline(True)
+
+    # A first visit should support the hint and the README example immediately.
+    expect(find("#city-label")).to_have_text("All cities")
+    search.fill("horchata")
+    expect(find("article").first).to_be_visible()
+    search.fill("Dart Coffee Co.")
+    expect(find("article").first).to_contain_text("Dart Coffee Co.")
+
+    # An explicit city still survives reload. Widening via the picker keeps the query.
+    choose_city(page, "Portland")
+    page.reload()
+    expect(find("#city-label")).to_have_text("Portland")
+    search.fill("Dart Coffee Co.")
+    expect(find("#search-all")).to_be_visible()
+    choose_city(page, "")
+    expect(search).to_have_value("Dart Coffee Co.")
+    expect(find("article").first).to_contain_text("Dart Coffee Co.")
+    search.clear()
 
     # The handbook uses the cached directory and ranking code, even offline.
     find("#guide-button").click()
@@ -79,7 +98,7 @@ def check_guide(browser, url, width):
     expect(find("#city-label")).to_contain_text("Pasadena")
 
     # The map includes matches beyond the first page of cards.
-    choose_city("San Francisco")
+    choose_city(page, "San Francisco")
     expect(find("#more")).to_be_visible()
     total = int(find("#result-count").inner_text().split()[0])
     expect(find(".coffee-carto-pin")).to_have_count(total)
@@ -87,7 +106,7 @@ def check_guide(browser, url, width):
     expect(find(".coffee-carto-pin")).to_have_count(total)
 
     # Check the empty-string scope on reload and return from a later page.
-    choose_city("")
+    choose_city(page, "")
     page.reload()
     expect(find("#city-label")).to_have_text("All cities")
     expect(find("#view-toggle")).to_be_hidden()
@@ -106,7 +125,7 @@ def check_guide(browser, url, width):
     }""")
     find("#near-me").click()
     expect(find("#near-me")).to_have_text("Locating…")
-    choose_city("Sacramento")
+    choose_city(page, "Sacramento")
     page.evaluate("window.resolveLocation()")
     expect(find("#city-label")).to_contain_text("Sacramento")
     expect(find("#near-me")).to_be_enabled()
@@ -146,7 +165,7 @@ def check_guide(browser, url, width):
     academic.locator(".bookmark").click()
 
     # Saved shows everything, with a map when it is all in one city.
-    choose_city("Sacramento")
+    choose_city(page, "Sacramento")
     find("#nav-saved").click()
     expect(find("#saved-title")).to_be_visible()
     expect(find("#city-button")).to_be_hidden()
@@ -158,7 +177,7 @@ def check_guide(browser, url, width):
     expect(find("#city-label")).to_have_text("Sacramento")
 
     # Notes save as you type, bookmark the café, and survive a reload.
-    choose_city("Portland")
+    choose_city(page, "Portland")
     heart = find('[data-id="heart-burnside"]')
     heart.locator(".details").click()
     find('.journal [name="been"]').check()
@@ -214,6 +233,7 @@ def check_backup(browser, url):
     """Move saved data to a new profile, as when the web address changes."""
     page = browser.new_page(viewport={"width": 390, "height": 800})
     page.goto(url)
+    choose_city(page, "Portland")
     page.locator('[data-id="heart-burnside"] .details').click()
     page.locator('.journal [name="note"]').fill("Order <the> Ethiopia")
     page.locator("#panel .close").click()
@@ -263,7 +283,7 @@ def check_two_windows(browser, url):
     first, second = context.new_page(), context.new_page()
     for page in (first, second):
         page.goto(url)
-        page.locator("article").first.wait_for()
+        choose_city(page, "Portland")
     heart, other = '[data-id="heart-burnside"]', '[data-id="good-coffee-slabtown"]'
 
     # The second window has the same café open while the first one adds a note.
@@ -314,6 +334,7 @@ def check_easily_lost(browser, url):
     """Say so when a note is full or when a community café would take its note out of view."""
     page = browser.new_page()
     page.goto(url)
+    choose_city(page, "Portland")
     page.locator('[data-id="heart-burnside"] .details').click()
     page.locator('.journal [name="note"]').focus()
     expect(page.locator(".journal [role=status]")).to_be_hidden()
@@ -355,6 +376,7 @@ def check_iphone(playwright, browser, url):
     expect(page.locator("#city-search")).not_to_be_focused()
     page.locator("#panel .close").click()
 
+    choose_city(page, "Portland")
     # One damaged item must not hide or destroy the others.
     page.evaluate("""() => {
         localStorage['good-grounds.saved'] = '["heart-burnside"';

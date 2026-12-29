@@ -6,13 +6,13 @@
 
 ### Choose a location
 
-Select the city name to change it. An individual city includes a map, while **All cities**, **California** and **Bay Area, CA** show wider lists. The guide remembers your last choice.
+The guide starts in **All cities**. Select the city name to change it. An individual city includes a map, while **All cities**, **California** and **Bay Area, CA** show wider lists. The guide remembers your last choice.
 
 **Near me** lists cafés within two miles, closest first. If there are none, **Show the nearest** sorts the whole guide by distance. Select **Update** to refresh your location, which is held in memory only while the page is open.
 
 ### Search and filter
 
-Search accepts names, places, tags and tasting notes in any order, such as `pandan San Jose` or `Sacramento pour over`. Press `/` to move to the search field. If a city has no match, **Search all cities** keeps your query and filters.
+Search accepts names, places, tags and tasting notes in any order, such as `pandan San Jose` or `Sacramento pour over`. Press `/` to move to the search field. Choosing **All cities** keeps your query and filters, just like **Search all cities** when a city has no match.
 
 Results must match every filter you select, and the button shows how many cafés will appear. **Any sign of specialty coffee** requires at least one tag that describes how a café sources, roasts or brews. **Multi-roaster** covers cafés that describe serving several roasters. Tags help with discovery and do not certify quality.
 

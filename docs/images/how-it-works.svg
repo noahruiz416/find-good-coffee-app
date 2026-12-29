@@ -1,65 +1,65 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1020 470" role="img" aria-labelledby="t d">
-  <title id="t">How Good Grounds works</title>
-  <desc id="d">The service worker caches the directory and maps. Browser search filters the directory into café cards and map pins. Personal notes stay in local storage.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 575" role="img" aria-labelledby="title desc">
+  <title id="title">Good Grounds offline guide</title>
+  <desc id="desc">The service worker caches the guide. Browser search filters the bundled directory for cards and city map pins. The illustrated map is schematic. Bookmarks and notes are stored separately by café ID.</desc>
   <style>
-    svg { --bg:#fff; --box:#f6f8fa; --line:#afb8c1; --text:#1f2328; --soft:#59636e; --teal:#0f766e; --violet:#6d28d9 }
-    @media (prefers-color-scheme:dark) {
-      svg { --bg:#0d1117; --box:#161b22; --line:#4b535d; --text:#e6edf3; --soft:#9da7b1; --teal:#2dd4bf; --violet:#b196ff }
+    svg { --bg:#fcf6eb;--panel:#fffdfa;--ink:#38241c;--sub:#675349;--line:#e1cfb9;--a:#9b421f;--b:#216355;--tint:#f4dec0;--tint2:#dceee6 }
+    @media (prefers-color-scheme: dark) {
+      svg { --bg:#201b18;--panel:#302721;--ink:#fff2dd;--sub:#d3c1aa;--line:#705543;--a:#ffb080;--b:#86d8bf;--tint:#513828;--tint2:#1b3b34 }
     }
-    text { font: 16px -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif; fill:var(--soft); text-anchor:middle }
-    .label { font-size:15px; font-weight:700; letter-spacing:1.2px; text-anchor:start }
-    .name { font-size:19px; font-weight:600; fill:var(--text) }
-    .file { font:15px ui-monospace,Consolas,monospace }
-    .card { fill:var(--box); stroke:var(--line) }
-    path { stroke:var(--soft); stroke-width:2; fill:none; stroke-linejoin:round }
-    .teal { fill:var(--teal) }
-    .violet { fill:var(--violet) }
+    text { fill:var(--ink); font: 18px Arial, sans-serif }
+    .header { font-size:30px; font-weight:700; letter-spacing:-.7px }
+    .name { font-size:22px; font-weight:700 }
+    .label { font-size:15px; font-weight:700; letter-spacing:1.6px }
+    .small { font-size:16px; fill:var(--sub) }
+    .code { font: 16px monospace; fill:var(--sub) }
+    .a { fill:var(--a) }
+    .b { fill:var(--b) }
+    .wire { stroke:var(--sub); stroke-width:2; fill:none; marker-end:url(#arrow) }
+    .icon { stroke-width:2.5; stroke-linejoin:round; stroke-linecap:round; fill:none }
   </style>
-  <rect width="1020" height="470" rx="16" fill="var(--bg)"/>
-  <text x="28" y="42" class="label teal">01   WHEN THE WEB APP INSTALLS</text>
-  <g transform="translate(28 60)">
-    <rect class="card" width="284" height="118" rx="12"/>
-    <text x="142" y="33" class="name">Static files</text>
-    <text x="142" y="61">Cafés, maps and app code</text>
-    <text x="142" y="94" class="file teal">public/</text>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0 0 10 5 0 10Z" fill="var(--sub)"/>
+    </marker>
+  </defs>
+  <rect width="1000" height="575" rx="20" fill="var(--bg)"/>
+  <text x="38" y="51" class="header">How the café guide works offline</text>
+  <path d="M61 115V374" fill="none" stroke="var(--line)" stroke-width="3"/>
+  <circle cx="61" cy="115" r="22" fill="var(--a)"/>
+  <text x="61" y="122" text-anchor="middle" style="fill:var(--bg);font-weight:700">1</text>
+  <text x="102" y="121" class="name">Install the guide</text>
+  <text x="102" y="152">sw.js caches the directory,</text>
+  <text x="102" y="177">maps and app files.</text>
+  <circle cx="61" cy="238" r="22" fill="var(--a)"/>
+  <text x="61" y="245" text-anchor="middle" style="fill:var(--bg);font-weight:700">2</text>
+  <text x="102" y="244" class="name">Search in the browser</text>
+  <text x="102" y="275">discovery.js filters cafés by</text>
+  <text x="102" y="300">city, words and tags.</text>
+  <circle cx="61" cy="361" r="22" fill="var(--a)"/>
+  <text x="61" y="368" text-anchor="middle" style="fill:var(--bg);font-weight:700">3</text>
+  <text x="102" y="367" class="name">Explore matches</text>
+  <text x="102" y="398">app.js lists café cards.</text>
+  <text x="102" y="423">map.js plots a city’s pins.</text>
+  <rect x="435" y="87" width="526" height="354" rx="22" fill="var(--panel)" stroke="var(--line)" />
+  <rect x="457" y="109" width="482" height="54" rx="27" fill="var(--bg)" stroke="var(--line)" />
+  <path class="icon" stroke="var(--a)" d="M483 134a9 9 0 1 0 18 0a9 9 0 1 0-18 0 M499 141l9 9"/>
+  <text x="525" y="143">Dart Coffee Co.</text>
+  <text x="783" y="142" class="small">Santa Barbara</text>
+  <clipPath id="map"><rect x="457" y="181" width="482" height="165" rx="12"/></clipPath>
+  <g clip-path="url(#map)">
+  <rect x="457" y="181" width="482" height="165" rx="12" fill="var(--tint)" stroke="var(--tint)" />
+    <path fill="var(--tint2)" d="M457 280Q574 247 639 305T939 296V346H457Z"/>
+  <path d="M454 194L660 330M498 177L718 324M593 164L829 320M683 164L900 308M780 174L953 287M875 170L950 221M443 252L640 173M514 281L788 167M621 306L941 174M760 314L965 230" fill="none" stroke="var(--panel)" stroke-width="7"/>
+  <path d="M435 235Q617 229 689 268T949 249" fill="none" stroke="var(--panel)" stroke-width="15"/>
+  <path d="M435 235Q617 229 689 268T949 249" fill="none" stroke="var(--line)" stroke-width="3"/>
+    <path d="M698 281C688 269 670 249 670 232a28 28 0 0 1 56 0c0 17-18 37-28 49Z" fill="var(--a)" stroke="var(--panel)" stroke-width="3"/>
+    <circle cx="698" cy="232" r="10" fill="var(--panel)"/>
   </g>
-  <path transform="translate(320 119)" d="M0 0H39 M32 -6L39 0L32 6"/>
-  <g transform="translate(368 60)">
-    <rect class="card" width="284" height="118" rx="12"/>
-    <text x="142" y="33" class="name">Service worker</text>
-    <text x="142" y="61">Cache files for offline use</text>
-    <text x="142" y="94" class="file teal">sw.js</text>
-  </g>
-  <path transform="translate(660 119)" d="M0 0H39 M32 -6L39 0L32 6"/>
-  <g transform="translate(708 60)">
-    <rect class="card" width="284" height="118" rx="12"/>
-    <text x="142" y="33" class="name">Browser cache</text>
-    <text x="142" y="61">Keep a copy of the guide</text>
-    <text x="142" y="94" class="file teal">Cache Storage</text>
-  </g>
-  <text x="28" y="254" class="label violet">02   WHEN YOU SEARCH</text>
-  <g transform="translate(28 272)">
-    <rect class="card" width="284" height="118" rx="12"/>
-    <text x="142" y="33" class="name">Search criteria</text>
-    <text x="142" y="61">Choose a city, tags or words</text>
-    <text x="142" y="94" class="file violet">app.js</text>
-  </g>
-  <path transform="translate(320 331)" d="M0 0H39 M32 -6L39 0L32 6"/>
-  <g transform="translate(368 272)">
-    <rect class="card" width="284" height="118" rx="12"/>
-    <text x="142" y="33" class="name">Find cafés</text>
-    <text x="142" y="61">Filter and sort the directory</text>
-    <text x="142" y="94" class="file violet">discovery.js</text>
-  </g>
-  <path transform="translate(660 331)" d="M0 0H39 M32 -6L39 0L32 6"/>
-  <g transform="translate(708 272)">
-    <rect class="card" width="284" height="118" rx="12"/>
-    <text x="142" y="33" class="name">Cards and map</text>
-    <text x="142" y="61">Show the same matches</text>
-    <text x="142" y="94" class="file violet">app.js + map.js</text>
-  </g>
-  <path d="M850 178V214H510V263 M504 256L510 263L516 256"/>
-  <text x="680" y="204">Read the bundled directory</text>
-  <path d="M28 413H992" style="stroke:var(--line);stroke-width:1"/>
-  <text x="510" y="446">Bookmarks and notes live separately in localStorage. A stable café ID connects them to the directory.</text>
+  <path class="icon" stroke="var(--a)" d="M468 377h34v12a17 17 0 0 1-34 0z M502 380h5a7 7 0 0 1 0 14h-5 M466 412h42"/>
+  <text x="532" y="394" class="name">Dart Coffee Co.</text>
+  <text x="532" y="418" class="small">Café card and matching pin</text>
+  <path class="icon" stroke="var(--b)" d="M901 377h22v31l-11-8-11 8z"/>
+  <rect x="38" y="468" width="923" height="80" rx="15" fill="var(--tint2)" stroke="var(--tint2)" />
+  <text x="61" y="501" class="name b">Your bookmarks and notes</text>
+  <text x="61" y="528" class="small">A stable café ID links each entry in localStorage to the directory. The offline cache is separate.</text>
 </svg>
