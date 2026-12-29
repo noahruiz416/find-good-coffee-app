@@ -27,8 +27,29 @@ def check_handbook_entry(browser, url):
     expect(page.locator("h1")).to_contain_text("Designing")
     page.locator('header a[href="../index.html"]').click()
     expect(page.locator("#city-button")).to_be_visible()
+    status = page.locator("#offline-status")
+    expect(status).to_have_text("Ready offline")
+    # Losing one map should invalidate the status even with a controller.
+    assert page.evaluate("""async () => {
+        const key = (await caches.keys()).find(name => name.startsWith("good-grounds:"));
+        const cache = await caches.open(key);
+        const map = (await cache.keys()).find(request => request.url.endsWith(".svg") && request.url.includes("/maps/"));
+        return cache.delete(map);
+    }""")
+    page.reload()
+    expect(status).to_contain_text("Offline copy incomplete")
     page.close()
-    print("Handbook-first offline navigation passed")
+    print("Handbook-first offline navigation and cache loss passed")
+
+
+def check_without_offline_storage(browser, url):
+    page = browser.new_page()
+    page.add_init_script("Object.defineProperty(navigator, 'serviceWorker', {value: undefined})")
+    page.goto(url)
+    expect(page.locator("#offline-status")).to_contain_text("Offline storage unavailable")
+    expect(page.locator("article").first).to_be_visible()
+    page.close()
+    print("Browser without offline storage passed")
 
 
 def choose_city(page, name):
@@ -48,6 +69,7 @@ def check_guide(browser, url, width):
 
     page.goto(url, timeout=30000)
     page.wait_for_function("!!navigator.serviceWorker?.controller", timeout=30000)
+    expect(find("#offline-status")).to_have_text("Ready offline")
     expect(find("#data-warning")).to_be_hidden()
     page.context.set_offline(True)
 
@@ -55,6 +77,9 @@ def check_guide(browser, url, width):
     expect(find("#city-label")).to_have_text("All cities")
     search.fill("horchata")
     expect(find("article").first).to_be_visible()
+    search.press("Escape")
+    expect(search).to_have_value("")
+    expect(find("#clear-search")).to_be_hidden()
     search.fill("Dart Coffee Co.")
     expect(find("article").first).to_contain_text("Dart Coffee Co.")
 
@@ -156,6 +181,11 @@ def check_guide(browser, url, width):
         find("#panel " + selector).check()
     find("#panel form .primary").click()
     expect(find("#filter-count")).to_have_text("3")
+    find("#clear-search").click()
+    expect(search).to_be_focused()
+    expect(search).to_have_value("")
+    expect(find("#filter-count")).to_have_text("3")
+    search.fill("pandan san jose")
     find("#filter-button").click()
     find("#panel form .actions button").first.click()
     expect(find("#panel form .primary")).to_have_text("Show 1 café")
@@ -223,6 +253,7 @@ def check_guide(browser, url, width):
     find("#near-me").click()
     find("#nearest").click()
     expect(find("article").first).to_contain_text("Truckee")
+    expect(find("#offline-status")).to_have_text("Ready offline")
     expect(find("#data-warning")).to_be_hidden()
     assert not errors, errors
     page.close()
@@ -422,6 +453,7 @@ if __name__ == "__main__":
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch(executable_path=os.getenv("CHROMIUM_PATH") or shutil.which("chromium"))
         check_handbook_entry(browser, args.url)
+        check_without_offline_storage(browser, args.url)
         for width in (1360, 390, 320):
             check_guide(browser, args.url, width)
         check_backup(browser, args.url)

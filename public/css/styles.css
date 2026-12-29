@@ -93,8 +93,10 @@ main { display: grid; gap: 14px; padding: 16px 0 40px; }
 .title { justify-content: space-between; min-height: 44px; }
 #city-button { display: flex; align-items: center; gap: 6px; font: inherit; text-align: left; }
 .search { position: relative; flex: 1; }
-.search [data-icon] { position: absolute; top: 11px; left: 12px; color: var(--muted); }
-.search input { padding-left: 42px; }
+.search > [data-icon] { pointer-events: none; position: absolute; top: 11px; left: 12px; color: var(--muted); }
+#search { padding-inline: 42px 44px; }
+#search::-webkit-search-cancel-button { display: none; }
+#clear-search { position: absolute; top: 0; right: 0; margin: 0; color: var(--muted); }
 #filter-count { position: absolute; top: 2px; right: 0; min-width: 18px; border-radius: 9px; background: var(--brand); color: #fff; font-size: 12px; line-height: 18px; text-align: center; }
 .toolbar .icon-button, .listbar .icon-button { margin-right: -11px; }
 .listbar { min-height: 44px; margin-block: -6px; color: var(--muted); font-size: 15px; }
@@ -129,6 +131,7 @@ article .bookmark { z-index: 1; margin: -8px -11px 0 0; }
 #nearby { display: grid; justify-items: start; gap: 8px; margin-top: 20px; }
 #nearby p, #match-note { color: var(--muted); font-size: 13px; }
 #match-note { margin-top: 12px; }
+#offline-status { color: var(--muted); font-size: 14px; align-self: center; }
 footer { display: flex; flex-wrap: wrap; gap: 0 28px; margin-top: 12px; }
 .toast {
   position: fixed; z-index: 5; bottom: calc(24px + env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%);

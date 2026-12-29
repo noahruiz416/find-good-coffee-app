@@ -18,13 +18,13 @@
 </nav>
 <main>
 <h1>Designing the guide</h1>
-<p class="lead">The interface is meant for someone standing on a sidewalk who wants to know where to find a particular kind of coffee and what to order there.</p>
+<p class="lead">On a phone, the list opens first. You can read a café’s neighborhood and a short note without opening a pin or waiting for a map.</p>
 <h2>What each entry shows</h2>
 <article><h3>Camellia Coffee Roasters</h3>
 <p class="muted">R Street Corridor, Sacramento</p>
 <p>Camellia brought its roastery and café together on R Street.</p>
 </article>
-<p>An entry in the list gives the name, the neighborhood and the first sentence of the café’s note. The city is included when a list covers more than one. If you have visited the café or written a note, those details appear as well.</p>
+<p>Each card shows the first sentence of the café’s note, along with any visit or note you’ve saved. If the results span several cities, the card includes the city too.</p>
 <p>Selecting an entry opens the address, directions, website, full note, a recommendation, tags, sources and your own notes. Several branches of one company can share a name, so map pins and screen reader labels also include the street address.</p>
 <h2>Tags</h2>
 <p>Nine tags describe documented specialty practices.</p>
@@ -39,7 +39,7 @@
 <h2>Phones and larger screens</h2>
 <p>On a wide screen the map sits beside the list. On a phone it starts hidden so that the search field and first café are within reach, and the map button shows it. A statewide list can span hundreds of miles, so the map is available only when the list fits one city’s map.</p>
 <h2>Keyboard use</h2>
-<p>Press <kbd>/</kbd> to move to the search field. In the city picker, type Pasadena and press Enter. Open a café, press Escape, then save it. Focus stays on that café if it remains in the list. Otherwise it moves to a nearby bookmark or the page title.</p>
+<p>Press <kbd>/</kbd> to search. In the search field, <kbd>Escape</kbd> clears the words and keeps the city and filters. In the city picker, type Pasadena and press Enter to select it. When you close a café with Escape, focus returns to its card if it’s still visible. Otherwise focus moves to a nearby bookmark or the page title.</p>
 <h2>Where to change the design</h2>
 <p>The page structure is in <code>public/index.html</code>, and the colors, type and responsive rules are in <code>public/css/styles.css</code>. Icons come from <code>public/js/icons.js</code>. The list and detail templates in <code>app.js</code> read the same record, so one address correction updates both.</p>
 </main>

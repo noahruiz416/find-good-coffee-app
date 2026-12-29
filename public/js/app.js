@@ -491,6 +491,7 @@ function render(count = pageSize) {
   shown = count;
   const places = matches.slice(0, shown);
   const nearby = city === "nearby" && !savedOnly;
+  byId("clear-search").hidden = !search.value;
   byId("more").hidden = matches.length <= shown;
   byId("city-label").textContent = nearby || !city ? cityLabel(city) : city;
   byId("result-count").textContent = countCafes(matches.length) +
@@ -639,6 +640,7 @@ function start() {
   ({ saved, journal, community, tastes, exploreCity } = settings.load(cities, ""));
   if (tastes.size) sort.value = "personal";
 
+  if (byId("guide-assets")) byId("offline-status").textContent = "Offline file";
   byId("guide-button").onclick = () => openPanel("About", `
     <p>Good Grounds covers ${cafes.length} cafés, most of them in California. The selection is based on how each one sources, roasts and brews its coffee, and star ratings are not considered.</p>
     <p>Hours change, so please check the café’s website before a visit. Each entry shows the date its details were last checked.</p>
@@ -664,9 +666,20 @@ function start() {
     showMap = !showMap;
     render(shown);
   };
+  function clearSearch() {
+    search.value = "";
+    search.focus();
+    render();
+  }
+  byId("clear-search").onclick = clearSearch;
   search.oninput = () => render();
   search.onkeydown = event => {
-    if (event.key === "Enter" && !event.isComposing) search.blur();
+    if (event.isComposing) return;
+    if (event.key === "Enter") search.blur();
+    if (event.key === "Escape" && search.value) {
+      event.preventDefault();
+      clearSearch();
+    }
   };
   sort.onchange = () => sort.value === "distance" && !position ? locate(false) : render();
   document.querySelector(".skip-link").onclick = event => {

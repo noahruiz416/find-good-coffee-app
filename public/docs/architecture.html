@@ -18,7 +18,7 @@
 </nav>
 <main>
 <h1>Architecture and offline use</h1>
-<p class="lead">Good Grounds is a static website. Python can serve it and generate its precache manifest, the list of files that the service worker stores for offline use, while the browser handles search, ranking, maps and saved data.</p>
+<p class="lead">Search, ranking and maps run in the browser. Python serves the files and lists what the browser needs to download for offline use. You can also serve the same files from a static host.</p>
 <h2>How a page loads</h2>
 <ol>
 <li><code>index.html</code> loads <code>app.js</code>. The scripts are in <code>public/js/</code> and the styles are in <code>public/css/</code>. The asset resolver in <code>assets.js</code> points to local files, or to data embedded in a portable export.</li>
@@ -27,18 +27,21 @@
 <li><code>geography.js</code> converts latitude and longitude to Web Mercator coordinates relative to a local map. Each map pairs an SVG street drawing with JSON labels. <code>map.js</code> draws the labels on a canvas and places selectable buttons over it.</li>
 </ol>
 <h2>Where to make a change</h2>
-<p>The <a href="https://github.com/noahruiz416/get-good-coffee/blob/main/AGENTS.md">engineering rules</a> draw on two books. <em>The Pragmatic Programmer</em> encourages keeping knowledge in one place and making changes reversible. <em>A Philosophy of Software Design</em> explains how a small interface can hide complex decisions. The following examples show how they apply here.</p>
+<p>The app and handbook share the same search code. If a ranking looks wrong in both places, start with <code>discovery.js</code>. The <a href="https://github.com/noahruiz416/get-good-coffee/blob/main/AGENTS.md">engineering notes</a> explain the storage and compatibility rules.</p>
 <ul>
 <li>To add a city, put its map definition in <code>geography.js</code> and its files in <code>maps/</code>. The validator and the map use the same definition, so a second list of cities is unnecessary.</li>
 <li>To change how cafés are ranked, edit and test <code>discovery.js</code>. The handbook and the app call the same function, so the result can be tried in the <a href="discovery.html">ranking chapter</a>.</li>
 <li>Edit <code>journal.js</code> to change how visits and notes are validated, edited or merged across windows. A visit or note saves the café. Clearing both leaves the bookmark in place.</li>
 <li>To change how bookmarks, notes or preferences are saved, edit <code>preferences.js</code>. The interface does not need to know the storage keys or formats. Each setting is read separately, and a damaged one is copied before it can be replaced. Older saved IDs must remain readable.</li>
 </ul>
-<p>After editing, run <code>node tools/garden.mjs --write</code>. It recalculates coverage and refreshes the precache manifest. Review the changed behavior and the draft release notes before committing, because automated checks cannot tell whether an explanation still makes sense to a reader.</p>
+<p>Run <code>node tools/garden.mjs --write</code> after editing. Check the coverage counts and offline manifest in the diff, then try the change before writing the release notes.</p>
 <h2>Offline use</h2>
-<p>For the served guide, the launcher writes the precache manifest, <code>precache.js</code>, with a SHA-256 hash of the public files as the release ID. On localhost or HTTPS, <code>sw.js</code> stores the listed files in a versioned browser cache. Open the app or any handbook chapter online first. Once installation finishes, both are available offline, including chapters bookmarked with query parameters. Close other guide tabs to let a pending update activate.</p>
+<p>On localhost or HTTPS, open the guide or a handbook chapter while online. The launcher writes <code>precache.js</code> with a release ID derived from the files’ SHA-256 hash. The service worker in <code>sw.js</code> downloads those files into a cache for that release.</p>
+<p>The app shows <strong>Ready offline</strong> once the worker serving this window finds every listed file in the cache. Bookmarked chapters work offline even with query parameters. Close all guide and handbook tabs to activate a waiting update.</p>
 <p>For a portable copy, <code>tools/export-guide.py</code> embeds the app, directory, font and maps in one file, which must be rebuilt after a change. It omits the handbook and service worker. A viewer with scripts disabled can still show the text directory.</p>
-<p>The service worker cache holds the app’s files. Browser local storage separately holds bookmarks, visits and notes, saved community listings, taste preferences and the last city chosen. Clearing site data can erase both. A backup file, created from Saved, holds the bookmarks, visits, notes, saved community listings and tastes in the same format, and <code>preferences.js</code> also reads and writes it. A restored backup is stored in full or not at all. Each save writes a complete list, so the app first takes in what another tab or the installed app has stored, and keeps any change of its own that could not be stored. A different host, browser profile or local file path can have separate storage.</p>
+<h2>What a backup includes</h2>
+<p>Clearing site data can erase both the downloaded guide and your personal data. Use <strong>Saved → Back up or restore</strong> before switching hosts, browser profiles or local file paths. The backup includes bookmarks, visits, notes, saved community listings and taste preferences. The last city stays in browser storage.</p>
+<p>Each save writes a complete list. Before writing, the app merges changes from other tabs with any unsaved edits here. <code>preferences.js</code> reads and writes the backup in the same format and rolls back a restore if it cannot save the full list.</p>
 <h2>Example of a data change</h2>
 <p>From the repository root, copy the complete directory to a draft outside <code>public/</code>. Edit one entry and run the comparison. These checks require Python 3.11 or newer and Node.js 22.12 or newer.</p>
 <pre>cp public/data/cafes.json draft.json
