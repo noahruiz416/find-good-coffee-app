@@ -34,9 +34,10 @@
       <button id="near-me" class="link"><span data-icon="locate"></span><span id="near-me-label" aria-live="polite">Near me</span></button>
     </div>
     <div class="toolbar">
-      <label class="search"><span data-icon="search"></span>
+      <div class="search"><span data-icon="search"></span>
         <input id="search" type="search" placeholder="Try “horchata”" aria-label="Search cafés" autocomplete="off" enterkeyhint="search" aria-keyshortcuts="/">
-      </label>
+        <button id="clear-search" class="icon-button" aria-label="Clear search" hidden><span data-icon="x"></span></button>
+      </div>
       <button id="filter-button" class="icon-button" aria-label="Filters" aria-haspopup="dialog"><span data-icon="sliders"></span><b id="filter-count" hidden></b></button>
     </div>
     <div id="saved-views" class="segments" role="group" aria-label="Saved cafés" hidden>
@@ -64,6 +65,7 @@
           <button id="backup-button" class="link" aria-haspopup="dialog" hidden>Back up or restore</button>
           <button id="install-button" class="link" aria-haspopup="dialog" hidden>Add to Home Screen</button>
           <button id="guide-button" class="link" aria-haspopup="dialog">About</button>
+          <p id="offline-status" role="status">Checking offline access…</p>
         </footer>
       </div>
     </div>

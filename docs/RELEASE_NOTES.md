@@ -1,5 +1,13 @@
 # Good Grounds release notes
 
+## Iteration 33 (draft, 2026-12-29)
+
+The footer displays Ready offline only after the worker serving this window confirms that all release files are cached. It also explains when offline storage is unavailable or a downloaded update is waiting for open windows to close. The portable guide identifies itself as an offline file.
+
+Try a search with filters, then press Escape or select Clear search. The city and filters stay in place. To review offline readiness, load the guide on localhost, wait for Ready offline and reload without a connection.
+
+The directory, manifest, Node and Python checks passed. Chromium verified offline navigation, detection of a missing cached map and browsing without a service worker. Physical phones were not tested.
+
 ## Iteration 32 (draft, 2026-12-28)
 
 The README diagram follows an offline café search from the cached directory to a matching card and pin. Review it in light and dark mode. Both versions passed local Chromium layout checks. The map is illustrative and does not show directions.

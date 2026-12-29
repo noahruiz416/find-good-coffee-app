@@ -24,6 +24,19 @@ self.addEventListener("activate", (event) => {
   })());
 });
 
+self.addEventListener("message", event => {
+  if (event.data !== "check-offline" || !event.ports[0]) return;
+  event.waitUntil((async () => {
+    try {
+      const cache = await caches.open(cacheName);
+      const stored = new Set((await cache.keys()).map(request => request.url));
+      event.ports[0].postMessage(GOOD_GROUNDS_FILES.every(file => stored.has(new URL(file, scope).href)));
+    } catch {
+      event.ports[0].postMessage(false);
+    }
+  })());
+});
+
 self.addEventListener("fetch", (event) => {
   const request = event.request;
   if (request.method !== "GET" || !request.url.startsWith(scope)) return;
