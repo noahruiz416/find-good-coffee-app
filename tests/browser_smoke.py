@@ -379,6 +379,7 @@ def check_easily_lost(browser, url):
     }""")
     page.reload()
     page.locator("#nav-saved").click()
+    expect(page.locator("article")).to_have_count(1)
     page.once("dialog", lambda dialog: dialog.dismiss())
     page.locator("article .bookmark").click()
     expect(page.locator("article")).to_have_count(1)

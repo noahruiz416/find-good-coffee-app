@@ -1,5 +1,11 @@
 # Good Grounds release notes
 
+## Iteration 34 (draft, 2026-12-29)
+
+The data change example in the architecture chapter now ends with `node tools/garden.mjs --write`. The previous command, `python3 app.py --prepare-static`, refreshed the offline manifest and left the coverage counts out of date. The contributor guide now asks for Node.js 22.12 or later, like the README. The browser suite could fail at random because it clicked a bookmark before the saved list had opened, so it now waits for the list. The app and the café entries did not change.
+
+The directory, manifest, Node and Python checks passed on Node.js 22, and the browser suite passed in Chromium. Physical phones were not tested. To review, follow the example in the architecture chapter with a draft directory and check that `node tools/garden.mjs --check` passes.
+
 ## Iteration 33 (draft, 2026-12-29)
 
 The footer displays Ready offline only after the worker serving this window confirms that all release files are cached. It also explains when offline storage is unavailable or a downloaded update is waiting for open windows to close. The portable guide identifies itself as an offline file.

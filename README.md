@@ -1,5 +1,8 @@
 # Good Grounds
 
+[![Version](https://img.shields.io/badge/dynamic/toml?url=https%3A%2F%2Fraw.githubusercontent.com%2Fnoahruiz416%2Fget-good-coffee%2Fmain%2Fpyproject.toml&query=%24.project.version&label=version&color=59636e)](docs/RELEASE_NOTES.md)
+[![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-0f766e)](pyproject.toml)
+
 Good Grounds is a café directory you can use offline. Search for a drink or a tasting note, pick a city to see its map, and keep a list of places to try.
 
 <!-- garden:coverage -->

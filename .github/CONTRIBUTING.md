@@ -4,7 +4,7 @@ For a bug, include the commit, operating system, steps to reproduce, expected re
 
 ## Check a clean checkout
 
-Use Node.js 24 and Python 3.11 or later. From the repository root, run the following checks.
+Use Node.js 22.12 or later and Python 3.11 or later. From the repository root, run the following checks.
 
 ```sh
 node tools/check-data.mjs
